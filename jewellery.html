@@ -1,57 +1,457 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Aurum Jewels – 3D demo by pixel3d.studio</title>
-<style>
-:root{--bg:#100B1A;--tx:#F6F0FF;--mu:#B3A8C9;--ac:#E9C46A;--bt:#2A1B05;--sh:#8A6A1F;--cd:#1B1428;--bd:#33284A;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
-.wrap{max-width:980px;margin:0 auto;padding:0 20px}
-.demo{background:#0B0E20;color:#fff;font-size:13px;text-align:center;padding:8px 12px}.demo a{color:#67E8F9}
-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
-.logo{font-weight:800;font-size:20px;color:var(--ac)}
-.btn{display:inline-block;padding:13px 24px;border-radius:12px;background:var(--ac);color:var(--bt);text-decoration:none;font-weight:700;border:0;font-size:16px;box-shadow:0 6px 0 var(--sh),0 14px 24px rgba(0,0,0,.25);transition:transform .15s,box-shadow .15s}
-.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--sh)}
-.btn.g{background:transparent;color:var(--tx);border:2px solid var(--ac);box-shadow:none}
-nav .btn{padding:9px 16px;font-size:14px}
-.hero{display:grid;gap:10px;align-items:center;padding:20px 0 50px}
-@media(min-width:780px){.hero{grid-template-columns:1.1fr 1fr}}
-h1{font-size:clamp(34px,7vw,56px);line-height:1.1;margin:0 0 14px}h1 em{font-style:normal;color:var(--ac)}
-.lead{color:var(--mu);font-size:18px;margin:0 0 24px}
-.cta{display:flex;gap:14px;flex-wrap:wrap}
-.stage{height:330px;perspective:800px;position:relative;display:flex;align-items:center;justify-content:center;touch-action:pan-y;cursor:grab}
-.stage:after{content:"";position:absolute;bottom:20px;width:210px;height:24px;border-radius:50%;background:rgba(0,0,0,.4);filter:blur(12px)}
-.obj{position:relative;width:0;height:0;transform-style:preserve-3d}.obj div{position:absolute}
-section{padding:38px 0}
-h2{font-size:30px;margin:0 0 6px}.sub{color:var(--mu);margin:0 0 24px}
-.grid{display:grid;gap:16px}@media(min-width:700px){.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}}
-.card{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:20px;transition:transform .2s;transform-style:preserve-3d}
-.card h3{margin:0 0 4px;font-size:18px}.card p{margin:0;color:var(--mu);font-size:15px}
-.pr{font-size:26px;font-weight:800;color:var(--ac);margin:6px 0}.ic{font-size:36px;margin-bottom:8px}
-.ban{background:var(--cd);border:2px dashed var(--ac);border-radius:18px;padding:26px;text-align:center;margin:30px 0}
-footer{padding:20px 0 40px;text-align:center;color:var(--mu);font-size:14px}
-.sp{position:absolute;color:#E9C46A;font-size:22px;animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{opacity:.15;transform:scale(.6)}}@media(prefers-reduced-motion:reduce){.sp{animation:none}}
-</style></head><body>
-<div class="demo">Demo website by <b>pixel3d.studio</b> · Sample content · <a href="index.html">Back to pixel3d.studio</a></div>
-<div class="wrap">
-<nav><div class="logo">💎 Aurum Jewels</div><a class="btn" href="#collections">Collections</a></nav>
-<header class="hero"><div><h1>Timeless jewellery, <em>crafted with love</em></h1><p class="lead">Gold, diamond and silver pieces for every moment. Explore our collections and enquire on WhatsApp.</p><div class="cta"><a class="btn" href="#collections">Explore collections</a><a class="btn g" href="#more">Why Aurum</a></div></div><div class="stage" id="st"><span class="sp" style="left:18%;top:20%">✦</span><span class="sp" style="right:16%;top:34%;animation-delay:.8s">✦</span><span class="sp" style="left:30%;bottom:22%;animation-delay:1.5s;font-size:16px">✦</span><div class="obj" id="ob"></div></div></header>
-<section id="more"><h2>Why Aurum</h2><p class="sub">Quality you can trust, designs you will love.</p><div class="grid g3"><div class="card"><div class="ic">✅</div><h3>Certified purity</h3><p>Every piece is tested and certified.</p></div><div class="card"><div class="ic">🎨</div><h3>Custom designs</h3><p>Tell us your idea and we will craft it.</p></div><div class="card"><div class="ic">🎁</div><h3>Gift ready</h3><p>Beautiful packaging for every occasion.</p></div></div></section><section id="collections"><h2>Our collections</h2><p class="sub">Sample collections. Enquire for designs and prices.</p><div class="grid g4"><div class="card"><div class="ic">💍</div><h3>Rings</h3><p>Engagement, daily wear and statement rings.</p></div><div class="card"><div class="ic">📿</div><h3>Necklaces</h3><p>Light chains to bridal sets.</p></div><div class="card"><div class="ic">✨</div><h3>Earrings</h3><p>Studs, jhumkas and drops.</p></div><div class="card"><div class="ic">👑</div><h3>Bangles</h3><p>Classic gold and modern designs.</p></div></div></section><section><h2>Visit our store</h2><div class="card"><p>📍 Sample address, Pune &nbsp;·&nbsp; 🕙 Open 10 AM – 9 PM &nbsp;·&nbsp; 📞 Enquire on WhatsApp</p></div></section>
-<div class="ban"><h2>Want a 3D website like this?</h2><p class="sub">This is a demo made by pixel3d.studio. Your business can have one too.</p><a class="btn" href="https://wa.me/918800002250?text=Hi%20Bhavesh%2C%20I%20saw%20your%20Jewellery%20demo%20on%20pixel3d.studio%20and%20want%20a%20similar%203D%20website%20for%20my%20business." target="_blank" rel="noopener">Get my website</a></div>
-</div>
-<footer>© 💎 Aurum Jewels · Demo by pixel3d.studio</footer>
-<script>
-var ob=document.getElementById("ob"),st=document.getElementById("st"),ry=30,dr=false,lx=0,rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-function sl(css,p){var d=document.createElement("div");d.style.cssText=css;(p||ob).appendChild(d);return d}
-function fr(a){return "rotateX(-55deg) rotateY("+a+"deg)"}
-for(var i=0;i<40;i++){sl("width:12px;height:26px;left:-6px;top:-13px;background:linear-gradient(#F6DC8C,#C79A2C);transform:rotateY("+i*9+"deg) translateZ(62px)")}
-var g=sl("width:0;height:0;transform:translateY(-72px)");g.style.transformStyle="preserve-3d";
-var gm=sl("width:0;height:0;transform:rotateX(35deg) rotateZ(45deg)",g);gm.style.transformStyle="preserve-3d";
-["rotateY(0deg)","rotateY(90deg)","rotateY(180deg)","rotateY(-90deg)","rotateX(90deg)","rotateX(-90deg)"].forEach(function(t,k){sl("width:64px;height:64px;left:-32px;top:-32px;border:1px solid rgba(255,255,255,.75);background:linear-gradient(135deg,rgba(103,232,249,"+(.55+k%3*.12)+"),rgba(196,160,255,.55));transform:"+t+" translateZ(32px)",gm)});
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aurum Jewels – 3D demo by pixel3d.studio</title>
+  <script src="assets/experience.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f9f4eb;
+      --surface: #fffbf4;
+      --text: #2b211b;
+      --muted: #6b584b;
+      --border: #dbc9b6;
+      --accent: #755028;
+      --action: #63421f;
+      --action-text: #fff8ef;
+      --panel: #ead7bf;
+      --panel-shine: #f8e8cf;
+      --metal: #a77844;
+      --shadow: #38231126;
+      --focus: #906236;
+    }
 
-(function lp(){if(!dr&&!rm)ry+=.6;ob.style.transform=fr(ry);requestAnimationFrame(lp)})();
-st.addEventListener("pointerdown",function(e){dr=true;lx=e.clientX;try{st.setPointerCapture(e.pointerId)}catch(x){}});
-st.addEventListener("pointermove",function(e){if(dr){ry+=(e.clientX-lx)*.7;lx=e.clientX}});
-["pointerup","pointercancel"].forEach(function(t){st.addEventListener(t,function(){dr=false})});
-document.querySelectorAll(".card").forEach(function(c){
-c.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform="perspective(800px) rotateX("+(-y*9)+"deg) rotateY("+(x*9)+"deg) translateZ(8px)"});
-c.addEventListener("pointerleave",function(){c.style.transform=""});
-});
-</script></body></html>
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #211914;
+      --surface: #2e231d;
+      --text: #fff1dd;
+      --muted: #d6bfa8;
+      --border: #594435;
+      --accent: #f2c98d;
+      --action: #f0cc9a;
+      --action-text: #2b1a10;
+      --panel: #483022;
+      --panel-shine: #61432e;
+      --metal: #d5aa69;
+      --shadow: #120b0780;
+      --focus: #eabe81;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--text);
+      font-family: system-ui, sans-serif;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2, h3, .brand { font-family: Georgia, serif; font-weight: 400; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+
+    .demo-strip {
+      padding: .65rem max(1.25rem, env(safe-area-inset-left));
+      background: #352317;
+      color: #f8ead5;
+      text-align: center;
+      font-size: .875rem;
+    }
+
+    .demo-strip a { text-underline-offset: .2em; }
+
+    .wrap {
+      width: min(72rem, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .8rem 1.5rem;
+      padding-block: 1.05rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      letter-spacing: -.045em;
+    }
+
+    .nav-actions, .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .65rem;
+    }
+
+    .nav-link {
+      min-height: 2.75rem;
+      padding: .55rem .3rem;
+      color: var(--accent);
+      font-size: .9rem;
+      text-underline-offset: .3em;
+    }
+
+    .site-nav .theme-toggle {
+      min-height: 2.75rem;
+      padding: .5rem .85rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: .85rem;
+      cursor: pointer;
+    }
+
+    .site-nav .theme-toggle[hidden] { display: none; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, .95fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(2rem, 6vw, 6rem);
+      padding-block: clamp(2.5rem, 6vw, 5.75rem) clamp(3rem, 7vw, 6.75rem);
+    }
+
+    h1 {
+      max-width: 10ch;
+      font-size: clamp(3.15rem, 7vw, 6.5rem);
+      letter-spacing: -.078em;
+      line-height: .97;
+    }
+
+    h1 em { color: var(--accent); font-weight: inherit; }
+
+    .hero-copy p {
+      max-width: 37ch;
+      margin-block: 1.5rem 1.65rem;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.65vw, 1.17rem);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3rem;
+      padding: .7rem 1.15rem;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: var(--action);
+      color: var(--action-text);
+      font-size: .9rem;
+      font-weight: 650;
+      text-decoration: none;
+      transition: transform .2s, background-color .2s;
+    }
+
+    .button.secondary {
+      border-color: var(--border);
+      background: transparent;
+      color: var(--text);
+    }
+
+    @media (hover: hover) {
+      .button:hover { transform: translateY(-3px); }
+    }
+
+    .showcase {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1 / 1.06;
+      min-width: 0;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 32% 22%, var(--panel-shine), transparent 64%), var(--panel);
+      border: 1px solid var(--border);
+      border-radius: min(24%, 9rem) min(24%, 9rem) 1.4rem 1.4rem;
+      perspective: 1100px;
+    }
+
+    .showcase-frame {
+      display: grid;
+      place-items: center;
+      position: relative;
+      width: 85%;
+      aspect-ratio: 1;
+      transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+      transition: transform .28s ease-out;
+      transform-style: preserve-3d;
+    }
+
+    .showcase-orbit {
+      pointer-events: none;
+      position: absolute;
+      inset: 7% -1%;
+      border: 1px solid var(--metal);
+      border-radius: 50%;
+      opacity: .42;
+      transform: rotateY(-20deg) rotateZ(-19deg) translateZ(-14px) scale(1.06);
+    }
+
+    .showcase-orbit::after {
+      position: absolute;
+      top: 8%;
+      left: 18%;
+      width: .55rem;
+      height: .55rem;
+      border-radius: 50%;
+      background: var(--metal);
+      box-shadow: 0 0 1rem var(--metal);
+      content: "";
+    }
+
+    .showcase-photo {
+      display: block;
+      position: relative;
+      width: 77%;
+      height: 88%;
+      object-fit: cover;
+      object-position: center;
+      border: 1px solid #f1d7ad;
+      border-radius: 44% 44% .75rem .75rem;
+      box-shadow: 0 1.25rem 3rem var(--shadow);
+      transform: translateZ(38px);
+      animation: portrait-float 6.6s ease-in-out infinite;
+    }
+
+    @keyframes portrait-float {
+      50% { transform: translate3d(0, -.65rem, 44px) rotateY(-3deg); }
+    }
+
+    .jewel-sculpture {
+      position: absolute;
+      inset-inline-end: -3%;
+      inset-block-end: 1%;
+      width: 38%;
+      aspect-ratio: .95;
+      pointer-events: none;
+      transform-style: preserve-3d;
+      transform: translateZ(65px) rotateY(-15deg) rotateZ(9deg);
+      animation: jewel-turn 7.8s ease-in-out infinite;
+    }
+
+    .jewel-band {
+      position: absolute;
+      inset: 30% 9% 8%;
+      border: clamp(5px, 1vw, 10px) solid #bf8340;
+      border-block-start-color: #f8deb0;
+      border-inline-end-color: #c68538;
+      border-block-end-color: #86501e;
+      border-radius: 50%;
+      box-shadow: 0 .15rem 0 #754923, inset 0 -.12rem .18rem #603812, 0 .55rem 1rem #26140c53;
+      transform: translateZ(2px) rotateX(34deg) rotateZ(-8deg);
+    }
+
+    .jewel-setting {
+      position: absolute;
+      inset: 26% 31% 50%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff1cf 12%, #d1a263 42%, #9a6029 61%, #edc58d 89%);
+      box-shadow: 0 .2rem .45rem #28170c54;
+      transform: translateZ(12px) rotateX(19deg);
+    }
+
+    .jewel-stone {
+      position: absolute;
+      inset: 4% 21% 43%;
+      clip-path: polygon(24% 3%, 76% 3%, 100% 37%, 50% 100%, 0 37%);
+      background:
+        linear-gradient(165deg, #ffffffb8 7%, transparent 40%, #32211428 90%),
+        conic-gradient(from 40deg at 51% 60%, #e5ddd4 0deg 48deg, #fff9f0 50deg 88deg, #a69686 90deg 132deg, #e7ddd2 134deg 166deg, #fcf9f0 168deg 218deg, #bcb4ac 220deg 280deg, #fdf6e5 282deg 322deg, #b6a597 324deg);
+      transform: translateZ(24px) rotateX(-12deg);
+    }
+
+    @keyframes jewel-turn {
+      50% { transform: translate3d(-2%, -.6rem, 72px) rotateY(16deg) rotateZ(-5deg); }
+    }
+
+    main section:not(.hero) { padding-block: clamp(2.4rem, 5vw, 4.25rem); }
+    .collection-section, .location { border-top: 1px solid var(--border); }
+    section { scroll-margin-top: 1rem; }
+
+    h2 {
+      font-size: clamp(2.1rem, 4.5vw, 3.75rem);
+      line-height: 1.05;
+      letter-spacing: -.052em;
+    }
+
+    .section-intro {
+      margin-block: .65rem 1.5rem;
+      color: var(--muted);
+    }
+
+    .collection-list, .benefits, .store-info {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .collection-list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .75rem;
+    }
+
+    .collection-list li {
+      min-width: 0;
+      padding: clamp(1rem, 2.3vw, 1.8rem);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      background: var(--surface);
+    }
+
+    .collection-list li::before {
+      display: block;
+      width: 1.5rem;
+      height: 2px;
+      margin-bottom: 1.25rem;
+      background: var(--metal);
+      content: "";
+    }
+
+    h3 { font-size: 1.58rem; line-height: 1.2; }
+    .collection-list p, .benefits p { margin-top: .45rem; color: var(--muted); font-size: .95rem; }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem 1.5rem;
+    }
+
+    .benefits li { padding-top: .9rem; border-top: 1px solid var(--border); }
+
+    .store-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .7rem 1.2rem;
+      margin-top: 1rem;
+      color: var(--muted);
+    }
+
+    .demo-cta {
+      margin-block: 1rem 3rem;
+      padding-inline: clamp(1.3rem, 5vw, 3.75rem);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      background: var(--surface);
+    }
+
+    .demo-cta .section-intro { margin-bottom: 1.15rem; }
+
+    footer {
+      padding: 1.3rem 1.25rem max(1.3rem, env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+      font-size: .85rem;
+    }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+      h1 { max-width: 12ch; }
+      .showcase { width: min(100%, 28rem); justify-self: center; }
+      .collection-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 460px) {
+      .wrap { width: calc(100% - 2rem); }
+      .benefits { grid-template-columns: 1fr; }
+      .nav-actions { gap: .4rem; }
+      .collection-list h3 { font-size: 1.38rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .button, .showcase-frame, .showcase-photo, .showcase-orbit {
+        animation: none;
+        transition: none;
+        transform: none;
+      }
+
+      .showcase-orbit { transform: rotateZ(-18deg) scale(1.065); }
+      .jewel-sculpture { animation: none; transform: rotateZ(9deg); }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/experience.css">
+</head>
+<body>
+  <div class="demo-strip">Demo by <strong>pixel3d.studio</strong> · Sample content · <a href="index.html">Back to pixel3d.studio</a></div>
+  <div class="wrap">
+    <nav class="site-nav" aria-label="Main navigation">
+      <span class="brand">Aurum Jewels</span>
+      <div class="nav-actions">
+        <a class="nav-link" href="#collections">Collections</a>
+        <button class="theme-toggle" type="button" data-theme-toggle hidden><span data-theme-label>Dark mode</span></button>
+      </div>
+    </nav>
+    <main>
+      <header class="hero">
+        <div class="hero-copy">
+          <h1>Timeless jewellery, <em>crafted with love</em></h1>
+          <p>Gold, diamond and silver pieces for every moment. Explore our collections and enquire on WhatsApp.</p>
+          <div class="actions">
+            <a class="button" href="#collections">Explore collections</a>
+            <a class="button secondary" href="#more">Why Aurum</a>
+          </div>
+        </div>
+        <figure class="showcase" data-depth-scene>
+          <div class="showcase-frame">
+            <span class="showcase-orbit" aria-hidden="true"></span>
+            <img class="showcase-photo" src="assets/jewellery-still-life.jpg" alt="A gold diamond ring displayed on stone and wine-coloured velvet" fetchpriority="high" decoding="async">
+            <div class="jewel-sculpture" aria-hidden="true">
+              <span class="jewel-band"></span>
+              <span class="jewel-setting"></span>
+              <span class="jewel-stone"></span>
+            </div>
+          </div>
+        </figure>
+      </header>
+
+      <section class="collection-section" id="collections">
+        <h2>Our collections</h2>
+        <p class="section-intro">Sample collections. Enquire for designs and prices.</p>
+        <ul class="collection-list">
+          <li><h3>Rings</h3><p>Engagement, daily wear and statement rings.</p></li>
+          <li><h3>Necklaces</h3><p>Light chains to bridal sets.</p></li>
+          <li><h3>Earrings</h3><p>Studs, jhumkas and drops.</p></li>
+          <li><h3>Bangles</h3><p>Classic gold and modern designs.</p></li>
+        </ul>
+      </section>
+
+      <section id="more">
+        <h2>Why Aurum</h2>
+        <p class="section-intro">Quality you can trust, designs you will love.</p>
+        <ul class="benefits">
+          <li><h3>Certified purity</h3><p>Every piece is tested and certified.</p></li>
+          <li><h3>Custom designs</h3><p>Tell us your idea and we will craft it.</p></li>
+          <li><h3>Gift ready</h3><p>Beautiful packaging for every occasion.</p></li>
+        </ul>
+      </section>
+
+      <section class="location">
+        <h2>Visit our store</h2>
+        <ul class="store-info">
+          <li>Sample address, Pune</li>
+          <li>Open 10 AM – 9 PM</li>
+          <li>Enquire on WhatsApp</li>
+        </ul>
+      </section>
+
+      <section class="demo-cta">
+        <h2>Want a 3D website like this?</h2>
+        <p class="section-intro">This is a demo made by pixel3d.studio. Your business can have one too.</p>
+        <a class="button" href="https://wa.me/918800002250?text=Hi%20Bhavesh%2C%20I%20saw%20your%20Jewellery%20demo%20on%20pixel3d.studio%20and%20want%20a%20similar%203D%20website%20for%20my%20business." target="_blank" rel="noopener">Get my website</a>
+      </section>
+    </main>
+  </div>
+  <footer>© Aurum Jewels · Demo by pixel3d.studio</footer>
+</body>
+</html>

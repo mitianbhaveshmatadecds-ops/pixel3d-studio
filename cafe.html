@@ -1,58 +1,349 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Brew &amp; Bean Café – 3D demo by pixel3d.studio</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brew &amp; Bean Café – 3D demo by pixel3d.studio</title>
+<script src="assets/experience.js"></script>
 <style>
-:root{--bg:#FBF4EA;--tx:#2B1B10;--mu:#7A6552;--ac:#B4541A;--bt:#fff;--sh:#7A3410;--cd:#fff;--bd:#EBDCC8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
-.wrap{max-width:980px;margin:0 auto;padding:0 20px}
-.demo{background:#0B0E20;color:#fff;font-size:13px;text-align:center;padding:8px 12px}.demo a{color:#67E8F9}
-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
-.logo{font-weight:800;font-size:20px;color:var(--ac)}
-.btn{display:inline-block;padding:13px 24px;border-radius:12px;background:var(--ac);color:var(--bt);text-decoration:none;font-weight:700;border:0;font-size:16px;box-shadow:0 6px 0 var(--sh),0 14px 24px rgba(0,0,0,.25);transition:transform .15s,box-shadow .15s}
-.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--sh)}
-.btn.g{background:transparent;color:var(--tx);border:2px solid var(--ac);box-shadow:none}
-nav .btn{padding:9px 16px;font-size:14px}
-.hero{display:grid;gap:10px;align-items:center;padding:20px 0 50px}
-@media(min-width:780px){.hero{grid-template-columns:1.1fr 1fr}}
-h1{font-size:clamp(34px,7vw,56px);line-height:1.1;margin:0 0 14px}h1 em{font-style:normal;color:var(--ac)}
-.lead{color:var(--mu);font-size:18px;margin:0 0 24px}
-.cta{display:flex;gap:14px;flex-wrap:wrap}
-.stage{height:330px;perspective:800px;position:relative;display:flex;align-items:center;justify-content:center;touch-action:pan-y;cursor:grab}
-.stage:after{content:"";position:absolute;bottom:20px;width:210px;height:24px;border-radius:50%;background:rgba(0,0,0,.4);filter:blur(12px)}
-.obj{position:relative;width:0;height:0;transform-style:preserve-3d}.obj div{position:absolute}
-section{padding:38px 0}
-h2{font-size:30px;margin:0 0 6px}.sub{color:var(--mu);margin:0 0 24px}
-.grid{display:grid;gap:16px}@media(min-width:700px){.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}}
-.card{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:20px;transition:transform .2s;transform-style:preserve-3d}
-.card h3{margin:0 0 4px;font-size:18px}.card p{margin:0;color:var(--mu);font-size:15px}
-.pr{font-size:26px;font-weight:800;color:var(--ac);margin:6px 0}.ic{font-size:36px;margin-bottom:8px}
-.ban{background:var(--cd);border:2px dashed var(--ac);border-radius:18px;padding:26px;text-align:center;margin:30px 0}
-footer{padding:20px 0 40px;text-align:center;color:var(--mu);font-size:14px}
-.stm{position:absolute;top:34px;width:12px;height:64px;border-radius:50%;background:rgba(122,101,82,.35);filter:blur(7px);animation:rise 3.2s ease-in infinite}@keyframes rise{0%{transform:translateY(30px);opacity:0}30%{opacity:.8}100%{transform:translateY(-30px);opacity:0}}@media(prefers-reduced-motion:reduce){.stm{animation:none}}
-</style></head><body>
-<div class="demo">Demo website by <b>pixel3d.studio</b> · Sample content · <a href="index.html">Back to pixel3d.studio</a></div>
+:root {
+  color-scheme: light;
+  --background: #fbf5eb;
+  --surface: #fffdf8;
+  --panel: #f3e7d8;
+  --ink: #311e18;
+  --muted: #6b4b3f;
+  --accent: #8f3b27;
+  --on-accent: #fff8ed;
+  --line: #dfc9b6;
+  --shade: 0 15px 38px #4c261215;
+  --theme-control-bg: var(--surface);
+  --theme-control-text: var(--ink);
+  --theme-control-border: var(--line);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #1e1512;
+  --surface: #2a1e19;
+  --panel: #392820;
+  --ink: #fff1df;
+  --muted: #d9bda8;
+  --accent: #ffba93;
+  --on-accent: #391b0e;
+  --line: #674637;
+  --shade: 0 15px 38px #0004;
+}
+*, *::before, *::after { box-sizing: border-box }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font: 1rem/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+.wrap { width: min(100% - 2rem, 68rem); margin-inline: auto }
+.demo {
+  margin: 0;
+  padding: .6rem 1rem;
+  border-bottom: 1px solid #856454;
+  background: #312119;
+  color: #fff1df;
+  text-align: center;
+  font-size: .8rem;
+}
+.demo a { color: #ffccad; text-underline-offset: .2em }
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  padding-block: 1.15rem;
+  border-bottom: 1px solid var(--line);
+}
+.logo {
+  color: var(--ink);
+  font: bold clamp(1.55rem, 3vw, 2rem)/1 Georgia, serif;
+  letter-spacing: -.045em;
+}
+.nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.85rem;
+  padding: .65rem 1.2rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  text-decoration: none;
+  font-weight: 700;
+  line-height: 1.25;
+  transition: transform .18s ease;
+}
+.btn:hover { transform: translateY(-2px) }
+.btn:active { transform: translateY(0) }
+.btn.g { background: transparent; color: var(--ink) }
+nav .btn { min-height: 2.5rem; font-size: .875rem }
+.hero {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  padding-block: clamp(2.8rem, 8vw, 6.25rem);
+}
+h1, h2, h3, .pr { font-family: Georgia, serif }
+h1 {
+  max-width: 11ch;
+  margin: 0 0 1rem;
+  font-size: clamp(2.75rem, 7vw, 5.3rem);
+  line-height: .98;
+  letter-spacing: -.07em;
+}
+h1 em { display: block; color: var(--accent); font-weight: normal }
+.lead-line { color: var(--accent); font: italic 1.25rem/1.3 Georgia, serif; margin: 0 0 .55rem }
+.lead { max-width: 38ch; margin: 0 0 1.5rem; color: var(--muted); font-size: 1.125rem }
+.cta { display: flex; flex-wrap: wrap; gap: .7rem }
+.scene {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  margin: 0 0 1rem;
+  aspect-ratio: 1.2;
+  perspective: 900px;
+}
+.photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: 2rem 2rem 2rem .5rem;
+  background: var(--panel);
+  box-shadow: var(--shade);
+  object-fit: cover;
+  object-position: center;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform .25s ease-out;
+}
+.latte {
+  position: absolute;
+  right: 0;
+  bottom: -5%;
+  z-index: 1;
+  width: clamp(9rem, 46%, 17.5rem);
+  aspect-ratio: 1;
+  perspective: 700px;
+  transform: translateZ(52px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.latte-motion {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: latte-hover 7s ease-in-out infinite;
+}
+.saucer, .cup, .coffee, .handle, .steam, .roast-bean { position: absolute }
+.saucer {
+  inset: 51% 1% 9%;
+  border: 2px solid #f4d7bf;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 49% 22%, #fff1df 15%, #ebc09e 49%, #fff6e9 57%, #d3a082 71%);
+  box-shadow: 0 .42rem 0 #9f543f, 0 .85rem .9rem #180d09a3;
+  transform: translateZ(-8px);
+}
+.cup {
+  inset: 29% 21% 27%;
+  border-radius: 12% 12% 42% 42% / 14% 14% 70% 70%;
+  background: linear-gradient(97deg, #a9563d 2%, #f3bd98 32%, #eaa883 52%, #c16e51 78%, #824130 100%);
+  box-shadow: inset 0 -12px 14px #562b2555, 0 7px 10px #39190d78;
+  transform: translateZ(5px);
+}
+.handle {
+  top: 44%;
+  right: 8%;
+  width: 27%;
+  height: 27%;
+  border: clamp(6px, .85vw, 12px) solid #ce8263;
+  border-radius: 48% 50% 57% 46%;
+  box-shadow: inset 1px 3px #efb394, 2px 4px 4px #60302090;
+  transform: rotate(-23deg) translateZ(-2px);
+}
+.coffee {
+  inset: 17% 21% 54%;
+  border: clamp(4px, .6vw, 8px) solid #f7cfad;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 48% 45%, #d48844 5%, #ba672f 60%, #914220 75%);
+  box-shadow: inset 0 4px 5px #672e1d, 0 3px 4px #642a2373;
+  transform: translateZ(7px);
+}
+.leaf {
+  position: absolute;
+  left: 26%;
+  width: 48%;
+  height: 25%;
+  border-radius: 70% 8% 70% 8%;
+  background: #f9dfae;
+  transform: rotate(40deg);
+}
+.leaf:nth-child(1) { top: 23%; scale: .7 1 }
+.leaf:nth-child(2) { top: 38%; scale: .9 1 }
+.leaf:nth-child(3) { top: 54% }
+.coffee::after {
+  content: "";
+  position: absolute;
+  left: 49%;
+  top: 17%;
+  width: 3%;
+  height: 63%;
+  border-radius: 99px;
+  background: #ffe5b6;
+  transform: rotate(-7deg);
+}
+.steam {
+  left: 50%;
+  top: -1%;
+  width: 14%;
+  height: 32%;
+  border-left: 5px solid #fff6e7bb;
+  border-radius: 50%;
+  filter: blur(2.6px);
+  opacity: 0;
+  animation: steam-rise 4.8s ease-out infinite;
+}
+.steam + .steam { left: 40%; animation-delay: 1.8s }
+.roast-bean {
+  width: 14%;
+  height: 10%;
+  border-radius: 56% 44% 57% 43%;
+  background: radial-gradient(ellipse at 35% 25%, #a85c36, #5a2b1b 55%, #2f1713 86%);
+  box-shadow: inset 0 1px 2px #d3845d, 0 4px 8px #1f100dbf;
+  transform: rotate(var(--turn)) translateZ(var(--depth));
+}
+.roast-bean::after {
+  content: "";
+  position: absolute;
+  inset: 14% 43%;
+  border-right: 2px solid #e5a277cc;
+  border-radius: 50%;
+  box-shadow: 1px 0 #3b1b12;
+}
+.roast-bean:nth-child(1) { bottom: 19%; left: -6%; --turn: -24deg; --depth: 17px }
+.roast-bean:nth-child(2) { bottom: 6%; left: 4%; --turn: 35deg; --depth: 23px }
+.roast-bean:nth-child(3) { bottom: 10%; right: 1%; --turn: -36deg; --depth: 29px }
+@keyframes latte-hover {
+  0%, 100% { transform: translateY(0) rotateX(7deg) rotateY(-9deg) rotateZ(-6deg) }
+  50% { transform: translateY(-12px) rotateX(-7deg) rotateY(10deg) rotateZ(3deg) }
+}
+@keyframes steam-rise {
+  0% { transform: translateY(.35rem) scale(.8); opacity: 0 }
+  36% { opacity: .85 }
+  100% { transform: translateY(-1.5rem) translateX(.5rem) scale(1.4); opacity: 0 }
+}
+section { padding-block: 2.2rem }
+h2 { margin: 0 0 .3rem; font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.1; letter-spacing: -.05em }
+.sub { margin: 0 0 1.35rem; color: var(--muted) }
+.grid { display: grid; gap: .8rem }
+.card {
+  padding: 1.15rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: var(--shade);
+}
+.card h3 { margin: 0; font-size: 1.35rem; letter-spacing: -.03em }
+.card p { margin: .35rem 0 0; color: var(--muted) }
+.pr { color: var(--accent); font-size: 1.45rem; font-weight: bold }
+.icon { display: block; margin: 0 0 .55rem; font-size: 1.5rem; line-height: 1.2 }
+.ban {
+  padding: clamp(1.4rem, 7vw, 3.4rem);
+  margin: 2rem 0;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: var(--panel);
+  text-align: center;
+}
+footer { padding: 1.4rem 1rem 2.5rem; color: var(--muted); text-align: center; font-size: .875rem }
+@media (min-width: 36rem) {
+  .g3 { grid-template-columns: repeat(3, 1fr) }
+  .g4 { grid-template-columns: repeat(2, 1fr) }
+}
+@media (min-width: 49rem) {
+  .hero { grid-template-columns: .9fr 1.1fr }
+  .g4 { grid-template-columns: repeat(4, 1fr) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+}
+@media (prefers-reduced-motion: reduce) {
+  .latte-motion, .steam { animation: none }
+  .photo, .btn, .latte { transform: none; transition: none }
+}
+</style>
+<link rel="stylesheet" href="assets/experience.css">
+</head>
+<body>
+<p class="demo">Demo website by <b>pixel3d.studio</b> · Sample content · <a href="index.html">Back to pixel3d.studio</a></p>
 <div class="wrap">
-<nav><div class="logo">☕ Brew &amp; Bean</div><a class="btn" href="#menu">View menu</a></nav>
-<header class="hero"><div><h1>Fresh coffee, <em>made with love</em></h1><p class="lead">Small-batch coffee, warm snacks and cosy corners in the heart of the city. Drop in, relax and stay a while.</p><div class="cta"><a class="btn" href="#menu">See our menu</a><a class="btn g" href="#more">Why us</a></div></div><div class="stage" id="st"><span class="stm" style="left:calc(50% - 34px)"></span><span class="stm" style="left:calc(50% - 4px);animation-delay:1s"></span><span class="stm" style="left:calc(50% + 26px);animation-delay:2s"></span><div class="obj" id="ob"></div></div></header>
-<section id="more"><h2>Why you will love us</h2><p class="sub">Great coffee, cosy corners and friendly faces.</p><div class="grid g3"><div class="card"><div class="ic">🫘</div><h3>Fresh beans</h3><p>Roasted in small batches every week.</p></div><div class="card"><div class="ic">🛋️</div><h3>Cosy seating</h3><p>Soft lights, quiet corners and comfy chairs.</p></div><div class="card"><div class="ic">📶</div><h3>Free Wi-Fi</h3><p>Work, study or just scroll in peace.</p></div></div></section><section id="menu"><h2>Our menu</h2><p class="sub">Sample items and prices.</p><div class="grid g4"><div class="card"><div class="ic">☕</div><h3>Cappuccino</h3><div class="pr">₹150</div><p>Rich espresso with creamy milk foam.</p></div><div class="card"><div class="ic">🧊</div><h3>Cold coffee</h3><div class="pr">₹170</div><p>Chilled, thick and perfectly sweet.</p></div><div class="card"><div class="ic">🥪</div><h3>Paneer sandwich</h3><div class="pr">₹180</div><p>Grilled, crispy and full of flavour.</p></div><div class="card"><div class="ic">🍫</div><h3>Choco brownie</h3><div class="pr">₹120</div><p>Warm brownie with chocolate sauce.</p></div></div></section><section><h2>Visit us</h2><div class="card"><p>📍 Sample address, Pune &nbsp;·&nbsp; 🕗 Open daily 8 AM – 10 PM &nbsp;·&nbsp; 📞 Table booking on WhatsApp</p></div></section>
-<div class="ban"><h2>Want a 3D website like this?</h2><p class="sub">This is a demo made by pixel3d.studio. Your business can have one too.</p><a class="btn" href="https://wa.me/918800002250?text=Hi%20Bhavesh%2C%20I%20saw%20your%20Caf%C3%A9%20demo%20on%20pixel3d.studio%20and%20want%20a%20similar%203D%20website%20for%20my%20business." target="_blank" rel="noopener">Get my website</a></div>
+<nav aria-label="Café navigation">
+  <div class="logo">Brew &amp; Bean</div>
+  <div class="nav-actions">
+    <button class="theme-toggle" type="button" data-theme-toggle hidden><span data-theme-label>Dark mode</span></button>
+    <a class="btn" href="#menu">View menu</a>
+  </div>
+</nav>
+<main>
+  <header class="hero">
+    <div>
+      <h1>Brew &amp; Bean <em>Café</em></h1>
+      <p class="lead-line">Fresh coffee, made with love</p>
+      <p class="lead">Small-batch coffee, warm snacks and cosy corners in the heart of the city. Drop in, relax and stay a while.</p>
+      <div class="cta"><a class="btn" href="#menu">See our menu</a><a class="btn g" href="#more">Why us</a></div>
+    </div>
+    <figure class="scene" data-depth-scene>
+      <img class="photo" src="assets/cafe-interior.jpg" alt="A cappuccino on a wooden table in a sunlit café" width="1448" height="1086" fetchpriority="high">
+      <div class="latte" aria-hidden="true">
+        <div class="latte-motion">
+          <span class="roast-bean"></span><span class="roast-bean"></span><span class="roast-bean"></span>
+          <span class="saucer"></span><span class="handle"></span><span class="cup"></span>
+          <span class="coffee"><span class="leaf"></span><span class="leaf"></span><span class="leaf"></span></span>
+          <span class="steam"></span><span class="steam"></span>
+        </div>
+      </div>
+    </figure>
+  </header>
+  <section id="more">
+    <h2>Why you will love us</h2>
+    <p class="sub">Great coffee, cosy corners and friendly faces.</p>
+    <div class="grid g3">
+      <article class="card"><span class="icon" aria-hidden="true">🫘</span><h3>Fresh beans</h3><p>Roasted in small batches every week.</p></article>
+      <article class="card"><span class="icon" aria-hidden="true">🛋️</span><h3>Cosy seating</h3><p>Soft lights, quiet corners and comfy chairs.</p></article>
+      <article class="card"><span class="icon" aria-hidden="true">📶</span><h3>Free Wi-Fi</h3><p>Work, study or just scroll in peace.</p></article>
+    </div>
+  </section>
+  <section id="menu">
+    <h2>Our menu</h2>
+    <p class="sub">Sample items and prices.</p>
+    <div class="grid g4">
+      <article class="card"><h3>Cappuccino</h3><div class="pr">₹150</div><p>Rich espresso with creamy milk foam.</p></article>
+      <article class="card"><h3>Cold coffee</h3><div class="pr">₹170</div><p>Chilled, thick and perfectly sweet.</p></article>
+      <article class="card"><h3>Paneer sandwich</h3><div class="pr">₹180</div><p>Grilled, crispy and full of flavour.</p></article>
+      <article class="card"><h3>Choco brownie</h3><div class="pr">₹120</div><p>Warm brownie with chocolate sauce.</p></article>
+    </div>
+  </section>
+  <section>
+    <h2>Visit us</h2>
+    <div class="card"><p>📍 Sample address, Pune &nbsp;·&nbsp; 🕗 Open daily 8 AM – 10 PM &nbsp;·&nbsp; 📞 Table booking on WhatsApp</p></div>
+  </section>
+  <div class="ban">
+    <h2>Want a 3D website like this?</h2>
+    <p class="sub">This is a demo made by pixel3d.studio. Your business can have one too.</p>
+    <a class="btn" href="https://wa.me/918800002250?text=Hi%20Bhavesh%2C%20I%20saw%20your%20Caf%C3%A9%20demo%20on%20pixel3d.studio%20and%20want%20a%20similar%203D%20website%20for%20my%20business." target="_blank" rel="noopener">Get my website</a>
+  </div>
+</main>
 </div>
-<footer>© ☕ Brew &amp; Bean · Demo by pixel3d.studio</footer>
-<script>
-var ob=document.getElementById("ob"),st=document.getElementById("st"),ry=30,dr=false,lx=0,rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-function sl(css,p){var d=document.createElement("div");d.style.cssText=css;(p||ob).appendChild(d);return d}
-function fr(a){return "translateY(48px) rotateX(68deg) rotateZ("+a+"deg)"}
-var N=30,R=52,i,s,col;
-sl("width:230px;height:230px;left:-115px;top:-115px;border-radius:50%;background:#EFE3D3;border:5px solid #D9C7AE;transform:translateZ(-5px)");
-for(i=0;i<N;i++){s=R*2+i*1.4;col=i%2?"#FFFFFF":"#F3E9DB";sl("width:"+s+"px;height:"+s+"px;left:"+(-s/2)+"px;top:"+(-s/2)+"px;border-radius:50%;background:"+col+";transform:translateZ("+(i*3)+"px)")}
-s=R*2+N*1.4-14;sl("width:"+s+"px;height:"+s+"px;left:"+(-s/2)+"px;top:"+(-s/2)+"px;border-radius:50%;background:radial-gradient(circle,#8A5328,#3B2210);transform:translateZ("+(N*3+1)+"px)");
-sl("width:46px;height:62px;left:-23px;top:-31px;border:9px solid #fff;border-radius:50%;transform:translate3d(92px,0,56px) rotateX(90deg)");
-
-(function lp(){if(!dr&&!rm)ry+=.6;ob.style.transform=fr(ry);requestAnimationFrame(lp)})();
-st.addEventListener("pointerdown",function(e){dr=true;lx=e.clientX;try{st.setPointerCapture(e.pointerId)}catch(x){}});
-st.addEventListener("pointermove",function(e){if(dr){ry+=(e.clientX-lx)*.7;lx=e.clientX}});
-["pointerup","pointercancel"].forEach(function(t){st.addEventListener(t,function(){dr=false})});
-document.querySelectorAll(".card").forEach(function(c){
-c.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform="perspective(800px) rotateX("+(-y*9)+"deg) rotateY("+(x*9)+"deg) translateZ(8px)"});
-c.addEventListener("pointerleave",function(){c.style.transform=""});
-});
-</script></body></html>
+<footer>© Brew &amp; Bean · Demo by pixel3d.studio</footer>
+</body>
+</html>

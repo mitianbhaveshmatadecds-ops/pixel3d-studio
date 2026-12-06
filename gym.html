@@ -1,57 +1,337 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>IronPulse Fitness – 3D demo by pixel3d.studio</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="IronPulse Fitness demo by pixel3d.studio. Explore a gym concept with expert trainers, membership plans and a free trial.">
+<title>IronPulse Fitness – 3D demo by pixel3d.studio</title>
+<script src="assets/experience.js"></script>
 <style>
-:root{--bg:#0E0F13;--tx:#F4F4F6;--mu:#A0A3B0;--ac:#FF4D2E;--bt:#fff;--sh:#9E2A14;--cd:#181A21;--bd:#2A2D38;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
-.wrap{max-width:980px;margin:0 auto;padding:0 20px}
-.demo{background:#0B0E20;color:#fff;font-size:13px;text-align:center;padding:8px 12px}.demo a{color:#67E8F9}
-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
-.logo{font-weight:800;font-size:20px;color:var(--ac)}
-.btn{display:inline-block;padding:13px 24px;border-radius:12px;background:var(--ac);color:var(--bt);text-decoration:none;font-weight:700;border:0;font-size:16px;box-shadow:0 6px 0 var(--sh),0 14px 24px rgba(0,0,0,.25);transition:transform .15s,box-shadow .15s}
-.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--sh)}
-.btn.g{background:transparent;color:var(--tx);border:2px solid var(--ac);box-shadow:none}
-nav .btn{padding:9px 16px;font-size:14px}
-.hero{display:grid;gap:10px;align-items:center;padding:20px 0 50px}
-@media(min-width:780px){.hero{grid-template-columns:1.1fr 1fr}}
-h1{font-size:clamp(34px,7vw,56px);line-height:1.1;margin:0 0 14px}h1 em{font-style:normal;color:var(--ac)}
-.lead{color:var(--mu);font-size:18px;margin:0 0 24px}
-.cta{display:flex;gap:14px;flex-wrap:wrap}
-.stage{height:330px;perspective:800px;position:relative;display:flex;align-items:center;justify-content:center;touch-action:pan-y;cursor:grab}
-.stage:after{content:"";position:absolute;bottom:20px;width:210px;height:24px;border-radius:50%;background:rgba(0,0,0,.4);filter:blur(12px)}
-.obj{position:relative;width:0;height:0;transform-style:preserve-3d}.obj div{position:absolute}
-section{padding:38px 0}
-h2{font-size:30px;margin:0 0 6px}.sub{color:var(--mu);margin:0 0 24px}
-.grid{display:grid;gap:16px}@media(min-width:700px){.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}}
-.card{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:20px;transition:transform .2s;transform-style:preserve-3d}
-.card h3{margin:0 0 4px;font-size:18px}.card p{margin:0;color:var(--mu);font-size:15px}
-.pr{font-size:26px;font-weight:800;color:var(--ac);margin:6px 0}.ic{font-size:36px;margin-bottom:8px}
-.ban{background:var(--cd);border:2px dashed var(--ac);border-radius:18px;padding:26px;text-align:center;margin:30px 0}
-footer{padding:20px 0 40px;text-align:center;color:var(--mu);font-size:14px}
-
-</style></head><body>
-<div class="demo">Demo website by <b>pixel3d.studio</b> · Sample content · <a href="index.html">Back to pixel3d.studio</a></div>
-<div class="wrap">
-<nav><div class="logo">🏋️ IronPulse</div><a class="btn" href="#plans">Join now</a></nav>
-<header class="hero"><div><h1>Build strength. <em>Stay consistent.</em></h1><p class="lead">Modern equipment, expert trainers and plans made for real results. Start with a free trial session today.</p><div class="cta"><a class="btn" href="#plans">See plans</a><a class="btn g" href="#more">Why IronPulse</a></div></div><div class="stage" id="st"><div class="obj" id="ob"></div></div></header>
-<section id="more"><h2>Why IronPulse</h2><p class="sub">Everything you need to reach your goal.</p><div class="grid g3"><div class="card"><div class="ic">💪</div><h3>Expert trainers</h3><p>Personal guidance for every level.</p></div><div class="card"><div class="ic">🏆</div><h3>Modern equipment</h3><p>Clean, safe and always well maintained.</p></div><div class="card"><div class="ic">🥗</div><h3>Diet plans</h3><p>Simple meal plans that fit your life.</p></div></div></section><section id="plans"><h2>Membership plans</h2><p class="sub">Sample plans and prices. Free trial for new members.</p><div class="grid g3"><div class="card"><h3>Monthly</h3><div class="pr">₹1,200</div><p>Gym access and basic guidance.</p></div><div class="card"><h3>Quarterly</h3><div class="pr">₹3,000</div><p>Gym access, trainer help and diet chart.</p></div><div class="card"><h3>Yearly</h3><div class="pr">₹9,999</div><p>Best value with personal training sessions.</p></div></div></section><section><h2>Visit us</h2><div class="card"><p>📍 Sample address, Pune &nbsp;·&nbsp; 🕔 Open daily 5 AM – 10 PM &nbsp;·&nbsp; 📞 Book a free trial on WhatsApp</p></div></section>
-<div class="ban"><h2>Want a 3D website like this?</h2><p class="sub">This is a demo made by pixel3d.studio. Your business can have one too.</p><a class="btn" href="https://wa.me/918800002250?text=Hi%20Bhavesh%2C%20I%20saw%20your%20Gym%20demo%20on%20pixel3d.studio%20and%20want%20a%20similar%203D%20website%20for%20my%20business." target="_blank" rel="noopener">Get my website</a></div>
-</div>
-<footer>© 🏋️ IronPulse · Demo by pixel3d.studio</footer>
-<script>
-var ob=document.getElementById("ob"),st=document.getElementById("st"),ry=30,dr=false,lx=0,rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-function sl(css,p){var d=document.createElement("div");d.style.cssText=css;(p||ob).appendChild(d);return d}
-function fr(a){return "rotateZ(-10deg) rotateX(-16deg) rotateY("+a+"deg)"}
-function cy(x0,x1,r,c){for(var x=x0;x<=x1;x+=3){var e=(x<=x0+2||x>=x1-2);sl("width:"+2*r+"px;height:"+2*r+"px;left:"+(-r)+"px;top:"+(-r)+"px;border-radius:50%;background:"+(e&&r>20?"#3A3E4C":c)+";"+(e&&r>20?"border:5px solid #FF4D2E;":"")+"transform:translateX("+x+"px) rotateY(90deg)")}}
-cy(-100,100,9,"#C9CED8");
-cy(-74,-50,60,"#23262F");cy(50,74,60,"#23262F");
-cy(-98,-77,44,"#2B2F3A");cy(77,98,44,"#2B2F3A");
-
-(function lp(){if(!dr&&!rm)ry+=.6;ob.style.transform=fr(ry);requestAnimationFrame(lp)})();
-st.addEventListener("pointerdown",function(e){dr=true;lx=e.clientX;try{st.setPointerCapture(e.pointerId)}catch(x){}});
-st.addEventListener("pointermove",function(e){if(dr){ry+=(e.clientX-lx)*.7;lx=e.clientX}});
-["pointerup","pointercancel"].forEach(function(t){st.addEventListener(t,function(){dr=false})});
-document.querySelectorAll(".card").forEach(function(c){
-c.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform="perspective(800px) rotateX("+(-y*9)+"deg) rotateY("+(x*9)+"deg) translateZ(8px)"});
-c.addEventListener("pointerleave",function(){c.style.transform=""});
-});
-</script></body></html>
+:root {
+  color-scheme: light;
+  --bg: #f1f2e9;
+  --surface: #fdfdf8;
+  --ink: #1b231c;
+  --muted: #4d594f;
+  --line: #d1d8c9;
+  --accent: #475600;
+  --action: #263408;
+  --action-ink: #f7fbd8;
+  --lime: #dbf670;
+  --feature: #e4eacb;
+  --banner: #18221b;
+  --banner-ink: #eff6e5;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111713;
+  --surface: #1b241d;
+  --ink: #f3f7e9;
+  --muted: #b2c0b3;
+  --line: #3a493b;
+  --accent: #d5ed76;
+  --action: #dbf670;
+  --action-ink: #1b2813;
+  --feature: #253523;
+  --banner: #202d21;
+  --banner-ink: #eff6e5;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+a { color: inherit; }
+:where(a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.wrap { width: min(100% - 40px, 1160px); margin-inline: auto; }
+.studio-bar { background: #151f17; color: #ecf6e8; }
+.studio-bar .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding-block: 9px;
+  font-size: .78rem;
+}
+.studio-bar a { color: #ddf87b; text-underline-offset: .22em; }
+.studio-bar a:focus-visible { outline-color: #ddf87b; }
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; font-size: 1.17rem; font-weight: 850; letter-spacing: -.05em; }
+.brand-mark {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--action);
+  color: var(--action-ink);
+  transform: skewX(-8deg);
+}
+.brand-mark::before { content: ""; width: 10px; height: 14px; border-inline: 2px solid currentColor; transform: skewX(-18deg); }
+.nav-actions, .cta { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 45px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--action);
+  color: var(--action-ink);
+  font-weight: 760;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.button:hover { transform: translateY(-2px); box-shadow: 0 5px 10px #141e1426; }
+.button.secondary { background: transparent; border-color: var(--line); color: var(--ink); }
+.nav-actions .button { min-height: 40px; padding-inline: 12px; font-size: .85rem; }
+.nav-actions .theme-toggle { background: var(--surface); border: 1px solid var(--line); color: var(--ink); min-height: 40px; }
+.theme-toggle[hidden] { display: none; }
+.hero { display: grid; align-items: center; gap: 38px; padding-block: clamp(38px, 7vw, 94px); }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-weight: 850; letter-spacing: -.062em; line-height: 1; }
+h1 { font-size: clamp(3.1rem, 6.7vw, 5.9rem); }
+.hero-tagline { color: var(--ink); font-size: clamp(1.05rem, 2vw, 1.32rem); font-weight: 800; margin-top: 17px; }
+h1 em { color: var(--accent); display: block; font-style: normal; }
+.lead { color: var(--muted); max-width: 36ch; font-size: clamp(1.02rem, 1.65vw, 1.23rem); margin-block: 23px; }
+@media (min-width: 850px) {
+  .hero { grid-template-columns: .93fr 1.07fr; }
+}
+.stage {
+  position: relative;
+  min-width: 0;
+  height: clamp(280px, 43vw, 510px);
+  border-radius: 22px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #233024;
+  box-shadow: 0 16px 34px #0a14092b;
+}
+.stage img, .stage::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage img { display: block; object-fit: cover; object-position: 50% 52%; }
+.stage::after {
+  content: "";
+  background: linear-gradient(146deg, #18241508 35%, #13241558 78%, #142313b8);
+  pointer-events: none;
+}
+.lift-scene {
+  position: absolute;
+  right: 6%;
+  bottom: clamp(25px, 12%, 66px);
+  z-index: 1;
+  width: min(84%, 480px);
+  aspect-ratio: 2 / 1;
+  perspective: 780px;
+  pointer-events: none;
+}
+.lift-tilt, .lift-motion { position: absolute; inset: 0; transform-style: preserve-3d; }
+.lift-tilt {
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform .22s ease-out;
+}
+.lift-motion { animation: lift-float 7.4s ease-in-out infinite; }
+.lift-grip {
+  position: absolute;
+  inset: 42% 7%;
+  border-radius: 999px;
+  background: linear-gradient(#7d8c76, #eff5e8 25%, #aab9a2 47%, #435141 74%, #aabb9e);
+  box-shadow: inset 0 1px 1px #fefffb, 0 4px 14px #0b130e80;
+  transform: translateZ(1px);
+}
+.lift-grip::after {
+  content: "";
+  position: absolute;
+  inset: 0 30%;
+  background:
+    repeating-linear-gradient(48deg, #f2f7e66e 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(-48deg, #23331b89 0 1px, transparent 1px 4px),
+    linear-gradient(#607452, #afbc98 24%, #405037 74%, #708064);
+  border-inline: 2px solid #364730;
+}
+.lift-stack {
+  position: absolute;
+  top: 50%;
+  width: 39%;
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  transform: translateY(-50%);
+}
+.lift-stack.left { left: 0; }
+.lift-stack.right { right: 0; }
+.lift-disc {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #a4bc67;
+  background: #202d20;
+  transform: translateX(var(--plate-offset)) rotateY(90deg) scale(var(--plate-scale, 1));
+}
+.lift-disc:nth-child(1) { --plate-offset: -22%; --plate-scale: .91; }
+.lift-disc:nth-child(2) { --plate-offset: -11%; }
+.lift-disc:nth-child(3) { --plate-offset: 0%; }
+.lift-disc:nth-child(4) { --plate-offset: 11%; }
+.lift-disc:nth-child(5) { --plate-offset: 22%; --plate-scale: .91; }
+.lift-disc:nth-child(even) { background: #d4f278; }
+.lift-disc:first-child, .lift-disc:last-child {
+  border: 2px solid #dcf18d;
+  background:
+    radial-gradient(circle, transparent 0 20%, #26371f 22% 36%, #131f16 37% 52%, #bed866 53% 56%, transparent 57% 65%, #d3e886 66% 67%, #374e2e 69%),
+    repeating-conic-gradient(from 7deg, #233522 0deg 11deg, #34472d 11deg 22deg);
+  box-shadow: inset 0 0 20px #111e14, 0 8px 30px #121b13a1;
+}
+.lift-disc:first-child::before, .lift-disc:last-child::before {
+  content: "";
+  width: 21%;
+  aspect-ratio: 1;
+  border: 2px solid #d0d9b9;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #a4b79c, #4a5b45 50%, #17251b 72%);
+  box-shadow: 0 0 0 4px #213421, 0 0 0 5px #adca6c;
+}
+@keyframes lift-float {
+  0%, 100% { transform: translateY(4px) rotateZ(-22deg) rotateY(-41deg) rotateX(15deg); }
+  50% { transform: translateY(-16px) rotateZ(-15deg) rotateY(-53deg) rotateX(22deg); }
+}
+section { padding-block: clamp(30px, 6vw, 60px); border-top: 1px solid var(--line); }
+h2 { font-size: clamp(2.2rem, 4vw, 3.65rem); }
+h3 { font-size: 1.14rem; line-height: 1.2; }
+.sub { color: var(--muted); margin-top: 9px; }
+.grid { display: grid; gap: 12px; margin-top: 21px; }
+@media (min-width: 690px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.card {
+  padding: clamp(18px, 3vw, 28px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.card p { color: var(--muted); margin-top: 7px; }
+#more .card { border-top: 4px solid var(--accent); }
+#plans .card:nth-child(2) { background: var(--feature); }
+.price { color: var(--accent); font-size: clamp(1.8rem, 3.4vw, 2.7rem); font-weight: 850; letter-spacing: -.055em; line-height: 1.25; margin-top: 13px; }
+.visit { margin-top: 18px; }
+.banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px 24px;
+  flex-wrap: wrap;
+  border-radius: 17px;
+  background: var(--banner);
+  color: var(--banner-ink);
+  padding: clamp(23px, 5vw, 46px);
+}
+.banner h2 { max-width: 21ch; font-size: clamp(1.85rem, 4vw, 3rem); }
+.banner .sub { color: #c3d2bd; }
+.banner .button { background: var(--lime); color: #1b2813; }
+.banner .button:focus-visible { outline-color: var(--lime); }
+footer { padding: 22px 0 30px; text-align: center; color: var(--muted); font-size: .82rem; }
+@media (max-width: 380px) {
+  .wrap { width: calc(100% - 28px); }
+  .site-nav { gap: 8px; }
+  .cta { align-items: stretch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .lift-motion { animation: none; transform: rotateZ(-19deg) rotateY(-45deg) rotateX(16deg); }
+  .lift-tilt, .button { transition: none; }
+  .lift-tilt, .button:hover { transform: none; }
+}
+</style>
+<link rel="stylesheet" href="assets/experience.css">
+</head>
+<body>
+  <div class="studio-bar">
+    <div class="wrap">
+      <span>Demo website by <strong>pixel3d.studio</strong> · Sample content</span>
+      <a href="index.html">Back to pixel3d.studio</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <nav class="site-nav" aria-label="Main navigation">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>IronPulse Fitness</div>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle hidden><span data-theme-label>Dark mode</span></button>
+        <a class="button" href="#plans">Join now</a>
+      </div>
+    </nav>
+    <main>
+      <header class="hero">
+        <div>
+          <h1>IronPulse <em>Fitness</em></h1>
+          <p class="hero-tagline">Build strength. Stay consistent.</p>
+          <p class="lead">Modern equipment, expert trainers and plans made for real results. Start with a free trial session today.</p>
+          <div class="cta">
+            <a class="button" href="#plans">See plans</a>
+            <a class="button secondary" href="#more">Why IronPulse</a>
+          </div>
+        </div>
+        <div class="stage" data-depth-scene>
+          <img src="assets/gym-interior.jpg" alt="Strength training equipment in a modern gym" width="1672" height="941" fetchpriority="high" decoding="async">
+          <div class="lift-scene" aria-hidden="true">
+            <div class="lift-tilt">
+              <div class="lift-motion">
+                <span class="lift-grip"></span>
+                <div class="lift-stack left">
+                  <span class="lift-disc"></span><span class="lift-disc"></span><span class="lift-disc"></span><span class="lift-disc"></span><span class="lift-disc"></span>
+                </div>
+                <div class="lift-stack right">
+                  <span class="lift-disc"></span><span class="lift-disc"></span><span class="lift-disc"></span><span class="lift-disc"></span><span class="lift-disc"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+      <section id="more">
+        <h2>Why IronPulse</h2>
+        <p class="sub">Everything you need to reach your goal.</p>
+        <div class="grid">
+          <article class="card"><h3>Expert trainers</h3><p>Personal guidance for every level.</p></article>
+          <article class="card"><h3>Modern equipment</h3><p>Clean, safe and always well maintained.</p></article>
+          <article class="card"><h3>Diet plans</h3><p>Simple meal plans that fit your life.</p></article>
+        </div>
+      </section>
+      <section id="plans">
+        <h2>Membership plans</h2>
+        <p class="sub">Sample plans and prices. Free trial for new members.</p>
+        <div class="grid">
+          <article class="card"><h3>Monthly</h3><div class="price">₹1,200</div><p>Gym access and basic guidance.</p></article>
+          <article class="card"><h3>Quarterly</h3><div class="price">₹3,000</div><p>Gym access, trainer help and diet chart.</p></article>
+          <article class="card"><h3>Yearly</h3><div class="price">₹9,999</div><p>Best value with personal training sessions.</p></article>
+        </div>
+      </section>
+      <section>
+        <h2>Visit us</h2>
+        <div class="card visit">
+          <p>Sample address, Pune. Open daily 5 AM – 10 PM. Book a free trial on WhatsApp.</p>
+        </div>
+      </section>
+      <aside class="banner">
+        <div>
+          <h2>Want a 3D website like this?</h2>
+          <p class="sub">This is a demo made by pixel3d.studio. Your business can have one too.</p>
+        </div>
+        <a class="button" href="https://wa.me/918800002250?text=Hi%20Bhavesh%2C%20I%20saw%20your%20Gym%20demo%20on%20pixel3d.studio%20and%20want%20a%20similar%203D%20website%20for%20my%20business." target="_blank" rel="noopener">Get my website</a>
+      </aside>
+    </main>
+  </div>
+  <footer>© IronPulse · Demo by pixel3d.studio</footer>
+</body>
+</html>
