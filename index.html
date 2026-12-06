@@ -5,63 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>pixel3d.studio – 3D websites by Bhavesh Matade</title>
 <style>
-:root{--bg:#F5F6FB;--surface:#fff;--text:#0F1226;--muted:#5B6078;--border:#E2E5F0;--a1:#3B82F6;--a2:#7C3AED;--a3:#67E8F9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B0E20;--surface:#161A36;--text:#F1F3FA;--muted:#A3A9C4;--border:#2A2F55;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0B0E20;--surface:#161A36;--text:#F1F3FA;--muted:#A3A9C4;--border:#2A2F55;color-scheme:dark}
+:root{
+  --bg:#F6F5FD;--surface:#fff;--text:#191B34;--muted:#555D76;--border:#DDDFF1;
+  --a1:#4338CA;--a2:#7E22CE;--a3:#8EF3DF;--depth:#39308C;--focus:#5145C8;
+  --stat1:var(--a1);--stat2:var(--a2);--error:#B42335;
+  --teal-bg:#E6FAF4;--teal-text:#115B52;--teal-border:#9ED8CC;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1329;--surface:#171F3C;--text:#F3F2FF;--muted:#B5BDDB;--border:#343E64;--focus:#A5B4FC;--stat1:#A5B4FC;--stat2:#E2BFFF;--error:#FDA4AF;--teal-bg:#123630;--teal-text:#A1F0DC;--teal-border:#3B796D;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D1329;--surface:#171F3C;--text:#F3F2FF;--muted:#B5BDDB;--border:#343E64;--focus:#A5B4FC;--stat1:#A5B4FC;--stat2:#E2BFFF;--error:#FDA4AF;--teal-bg:#123630;--teal-text:#A1F0DC;--teal-border:#3B796D;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
 .wrap{max-width:980px;margin:0 auto;padding:0 20px}
 .btn{display:inline-block;padding:14px 26px;border-radius:12px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;text-decoration:none;font-weight:600;border:0;font-size:16px;cursor:pointer;box-shadow:0 8px 24px rgba(91,92,240,.35);transition:transform .2s}
 .btn:hover{transform:translateY(-2px)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .btn.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);box-shadow:none;color:#fff}
-.top{background:#0B0E20;color:#fff;position:relative;overflow:hidden;border-radius:0 0 32px 32px}
-.top:before,.top:after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
-.top:before{width:340px;height:340px;background:#7C3AED;right:-80px;top:-60px}
-.top:after{width:300px;height:300px;background:#0EA5C4;left:-90px;bottom:-80px;opacity:.4}
+.top{--focus:var(--a3);background:linear-gradient(125deg,#0D1533 7%,#26174B 62%,#112D43 100%);color:#fff;position:relative;overflow:hidden;border-radius:0 0 32px 32px}
+.top:before,.top:after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.47}
+.top:before{width:340px;height:340px;background:#8662F7;right:-80px;top:-60px}
+.top:after{width:300px;height:300px;background:#19AA99;left:-90px;bottom:-80px;opacity:.4}
 .top .wrap{position:relative;z-index:1}
 nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
-.logo{font-weight:700;font-size:20px}.logo span{color:#67E8F9;font-weight:500}
+.logo{font-weight:700;font-size:20px}.logo span{color:var(--a3);font-weight:500}
 nav .btn{padding:10px 18px;font-size:14px}
 .hero{display:grid;gap:20px;align-items:center;padding:28px 0 64px}
 @media(min-width:780px){.hero{grid-template-columns:1.15fr 1fr}}
 .pill{display:inline-block;padding:6px 14px;border:1px solid rgba(255,255,255,.25);border-radius:99px;font-size:13px;background:rgba(255,255,255,.07);margin-bottom:16px}
 h1{font-size:clamp(34px,7vw,56px);line-height:1.1;margin:0 0 16px}
-.grad{background:linear-gradient(135deg,#67E8F9,#A78BFA);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{color:#C4C9E2;font-size:18px;margin:0 0 26px}
+.grad{background:linear-gradient(115deg,var(--a3),#CAB6FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#DCDEF4;font-size:18px;margin:0 0 26px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.trust{margin-top:22px;font-size:14px;color:#A3A9C4}
+.trust{margin-top:22px;font-size:14px;color:#B9C5E3}
 .scene{height:300px;display:flex;align-items:center;justify-content:center;perspective:800px;position:relative}
 .cube{width:130px;height:130px;position:relative;transform-style:preserve-3d;animation:spin 14s linear infinite}
 .cube i{position:absolute;inset:0;border:2px solid rgba(255,255,255,.4);opacity:.93}
-.cube i:nth-child(1){background:#67E8F9;transform:translateZ(65px)}
-.cube i:nth-child(2){background:#3B82F6;transform:rotateY(90deg) translateZ(65px)}
-.cube i:nth-child(3){background:#7C3AED;transform:rotateY(180deg) translateZ(65px)}
-.cube i:nth-child(4){background:#3B82F6;transform:rotateY(-90deg) translateZ(65px)}
-.cube i:nth-child(5){background:#67E8F9;transform:rotateX(90deg) translateZ(65px)}
-.cube i:nth-child(6){background:#7C3AED;transform:rotateX(-90deg) translateZ(65px)}
+.cube i:nth-child(1){background:var(--a3);transform:translateZ(65px)}
+.cube i:nth-child(2){background:#5374F5;transform:rotateY(90deg) translateZ(65px)}
+.cube i:nth-child(3){background:#8751F2;transform:rotateY(180deg) translateZ(65px)}
+.cube i:nth-child(4){background:#5374F5;transform:rotateY(-90deg) translateZ(65px)}
+.cube i:nth-child(5){background:var(--a3);transform:rotateX(90deg) translateZ(65px)}
+.cube i:nth-child(6){background:#8751F2;transform:rotateX(-90deg) translateZ(65px)}
 @keyframes spin{from{transform:rotateX(-24deg) rotateY(0)}to{transform:rotateX(-24deg) rotateY(360deg)}}
 .px{position:absolute;width:14px;height:14px;animation:fl 5s ease-in-out infinite}
-.px:nth-of-type(1){background:#67E8F9;top:30px;right:40px}
-.px:nth-of-type(2){background:#7C3AED;top:90px;left:30px;width:10px;height:10px;animation-delay:1s}
-.px:nth-of-type(3){background:#3B82F6;bottom:50px;right:20px;width:18px;height:18px;animation-delay:2s}
-.px:nth-of-type(4){background:#A78BFA;bottom:30px;left:60px;width:8px;height:8px;animation-delay:3s}
+.px:nth-of-type(1){background:var(--a3);top:30px;right:40px}
+.px:nth-of-type(2){background:#8751F2;top:90px;left:30px;width:10px;height:10px;animation-delay:1s}
+.px:nth-of-type(3){background:#5374F5;bottom:50px;right:20px;width:18px;height:18px;animation-delay:2s}
+.px:nth-of-type(4){background:#CAB6FF;bottom:30px;left:60px;width:8px;height:8px;animation-delay:3s}
 @keyframes fl{50%{transform:translateY(-16px)}}
 @media(prefers-reduced-motion:reduce){.cube,.px{animation:none}.cube{transform:rotateX(-24deg) rotateY(35deg)}}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:-34px;position:relative;z-index:2}
 @media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
 .stat{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;text-align:center;box-shadow:0 10px 30px rgba(15,18,38,.12)}
-.stat b{display:block;font-size:20px;background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat b{display:block;font-size:20px;background:linear-gradient(135deg,var(--stat1),var(--stat2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat span{font-size:13px;color:var(--muted)}
 section{padding:48px 0}
 h2{font-size:30px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 26px}
 .grid{display:grid;gap:16px}
 @media(min-width:700px){.grid.c3{grid-template-columns:repeat(3,1fr)}}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;transition:transform .25s,border-color .25s}
-.card:hover{transform:translateY(-5px);border-color:var(--a1)}
+.card:hover{transform:translateY(-5px);border-color:var(--focus)}
 .card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:15px}
 .ico{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--a1),var(--a2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;margin-bottom:14px}
 .thumb{height:120px;border-radius:12px;margin-bottom:14px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:22px}
-.t1{background:linear-gradient(135deg,#7C3AED,#3B82F6)}.t2{background:linear-gradient(135deg,#0EA5C4,#3B82F6)}.t3{background:linear-gradient(135deg,#3B82F6,#A855F7)}
+.t1{background:linear-gradient(135deg,var(--a2),var(--a1))}.t2{background:linear-gradient(135deg,#0F766E,#254CAA)}.t3{background:linear-gradient(135deg,#414CAB,#7E22CE)}
 .price{font-size:32px;font-weight:700;margin:6px 0}.price small{font-size:14px;color:var(--muted);font-weight:400}
 .card ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
 .pop{border-color:var(--a2);box-shadow:0 12px 34px rgba(124,58,237,.22);position:relative}
@@ -79,7 +86,7 @@ textarea{min-height:90px;resize:vertical}
 .contact a{display:block;text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;overflow-wrap:anywhere}
 .contact a small{display:block;color:var(--muted);font-size:13px}.contact a b{font-size:16px}
 footer{border-top:1px solid var(--border);padding:26px 0 90px;color:var(--muted);font-size:14px;text-align:center}
-.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#25D366;color:#fff;text-decoration:none;font-weight:600;padding:14px 20px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:5}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#087553;color:#fff;text-decoration:none;font-weight:600;padding:14px 20px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:5}
 
 .pay{display:grid;gap:16px}@media(min-width:760px){.pay{grid-template-columns:1fr 1fr}}
 .sum{background:var(--bg);border:1px dashed var(--border);border-radius:12px;padding:14px;display:grid;gap:6px;margin:12px 0}
@@ -87,13 +94,15 @@ footer{border-top:1px solid var(--border);padding:26px 0 90px;color:var(--muted)
 .qr{text-align:center}.qr img{width:100%;max-width:280px;border-radius:14px;border:1px solid var(--border);background:#fff}
 .stack{display:grid;gap:10px;margin-top:14px}.stack .btn{text-align:center}
 .btn.alt{background:var(--bg);color:var(--text);border:1px solid var(--border);box-shadow:none;font-family:inherit}
+#support .btn.alt{background:var(--teal-bg);color:var(--teal-text);border-color:var(--teal-border)}
 details{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:600}details p{margin:10px 0 0;color:var(--muted);font-size:15px}
 .hrs{display:inline-block;padding:6px 14px;border-radius:99px;background:var(--surface);border:1px solid var(--border);font-size:13px;color:var(--muted);margin-bottom:18px}
 button.btn{font-family:inherit}
+#p3 button:disabled{opacity:.65;cursor:wait}
 .apps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.apps .btn{padding:12px 6px;font-size:14px}.or{font-size:13px;color:var(--muted);margin:2px 0 0}
 
-.btn{box-shadow:0 6px 0 #4C3AB8,0 14px 26px rgba(40,30,120,.35)}.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #4C3AB8}
+.btn{box-shadow:0 6px 0 var(--depth),0 14px 26px rgba(40,30,120,.35)}.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--depth)}
 .btn.ghost,.btn.alt{box-shadow:0 5px 0 rgba(120,125,160,.35)}
 .scene{touch-action:pan-y;cursor:grab}.scene:after{content:"";position:absolute;bottom:34px;width:160px;height:22px;border-radius:50%;background:rgba(0,0,0,.5);filter:blur(10px)}
 .thumb{perspective:500px}
@@ -113,18 +122,18 @@ button.btn{font-family:inherit}
 .wz{scroll-margin-top:12px}
 .steps{display:flex;gap:8px;margin-bottom:20px}
 .st{flex:1;text-align:center;font-size:12px;padding:9px 2px;border-radius:12px;background:var(--surface);border:1px solid var(--border);color:var(--muted);transition:all .3s}
-.st.on{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border-color:transparent;box-shadow:0 5px 0 #4C3AB8;transform:translateY(-3px)}
+.st.on{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border-color:transparent;box-shadow:0 5px 0 var(--depth);transform:translateY(-3px)}
 .st.done{color:var(--text);border-color:var(--a1)}
 .panel{display:none}.panel.show{display:block;animation:pin .55s}
 @keyframes pin{from{opacity:0;transform:perspective(800px) rotateY(-22deg) translateX(30px)}to{opacity:1;transform:none}}
 .ph{margin:0 0 14px;font-size:20px}
 .pkg{display:grid;gap:14px;perspective:900px}@media(min-width:700px){.pkg{grid-template-columns:repeat(3,1fr)}}
 .pk{position:relative;cursor:pointer;background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:18px;box-shadow:0 8px 0 rgba(120,125,160,.25);transition:transform .25s,box-shadow .25s,border-color .25s}
-.pk.sel{border-color:var(--a2);box-shadow:0 8px 0 #4C3AB8,0 18px 30px rgba(124,58,237,.25);transform:translateY(-5px) rotateX(4deg)}
+.pk.sel{border-color:var(--a2);box-shadow:0 8px 0 var(--depth),0 18px 30px rgba(124,58,237,.25);transform:translateY(-5px) rotateX(4deg)}
 .pk b{font-size:18px;display:block}.pk .pr{font-size:30px;font-weight:700;margin:4px 0}
 .pk ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:15px}.pk .note{margin:6px 0 0}
 .nav2{display:flex;gap:12px;margin-top:20px}.nav2 .btn{flex:1;text-align:center}
-.err{color:#EF4444;font-size:14px;margin:10px 0 0;min-height:1px}
+.err{color:var(--error);font-size:14px;margin:10px 0 0;min-height:1px}
 .art{height:100px;width:auto;max-width:90%;animation:artfl 4.5s ease-in-out infinite}@keyframes artfl{50%{transform:translateY(-7px)}}@media(prefers-reduced-motion:reduce){.art{animation:none}}.dm{display:block;text-align:center;margin-top:16px}
 </style>
 </head>
@@ -174,9 +183,10 @@ button.btn{font-family:inherit}
 <div class="card"><form onsubmit="return false" style="margin-top:0">
 <label>Your name<input id="wn" autocomplete="name" placeholder="e.g. Rahul Sharma"></label>
 <label>Business name and type<input id="wb" placeholder="e.g. Sai Café, Pune"></label>
+<label>WhatsApp number<input id="wp" type="tel" autocomplete="tel" required aria-describedby="e2"></label>
 <label>What do you need? (optional)<textarea id="wm" placeholder="Colours, features, deadline…"></textarea></label>
 </form></div>
-<p class="err" id="e2"></p>
+<p class="err" id="e2" role="status"></p>
 <div class="nav2"><button class="btn alt" type="button" data-go="1">Back</button><button class="btn" type="button" id="n2">Next</button></div>
 </div>
 
@@ -187,8 +197,10 @@ button.btn{font-family:inherit}
 <div class="pk" role="button" tabindex="0" data-pc="100"><b>Full payment</b><p class="note">Pay 100% now.</p></div>
 </div>
 <div class="sum"><div><span>Package</span><b id="s0"></b></div><div><span>Package total</span><b id="s1"></b></div><div class="now"><span>Pay now</span><span id="s2"></span></div><div><span>Balance on delivery</span><b id="s3"></b></div></div>
-<div class="stack"><button class="btn" type="button" id="n3">Pay now</button><a class="btn alt" id="wo" href="#order" target="_blank" rel="noopener">Order first, pay after free demo</a></div>
-<div class="nav2"><button class="btn alt" type="button" data-go="2">Back</button></div>
+<div class="stack"><button class="btn" type="button" id="n3">Pay now</button><button class="btn alt" type="button" id="wo">Order first, pay after free demo</button></div>
+<p class="note" id="enquiry-status" role="status"></p>
+<a class="note" id="enquiry-whatsapp-link" target="_blank" rel="noopener" hidden>Open WhatsApp</a>
+<div class="nav2"><button class="btn alt" type="button" id="payment-back" data-go="2">Back</button></div>
 </div>
 
 <div class="panel" id="p4">
@@ -260,10 +272,12 @@ button.btn{font-family:inherit}
 <span class="hrs">Support hours: Mon–Sat, 10 AM–8 PM IST</span>
 <div class="pay">
 <div class="card">
-<h3>Raise a support request</h3>
+<h3>Queries and feedback</h3>
 <p class="note" style="margin:8px 0 14px">Question about your order, payment or website? Fill the support form and I will contact you on WhatsApp.</p>
-<div class="stack"><button class="btn" id="gf" type="button">Fill support form</button></div>
-<div id="gw" style="display:none;margin-top:14px"><iframe id="gfr" title="Support form" style="width:100%;height:640px;border:1px solid var(--border);border-radius:12px;background:#fff"></iframe></div>
+<div class="stack">
+<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSewStGAQg-xygyHXctmrRWy2IAws3zTGCxs-IqTeZ10FgzGcA/viewform?usp=header">Customer Query / Support</a>
+<a class="btn alt" href="https://docs.google.com/forms/d/e/1FAIpQLSco8E2rV7oG68THCnPIv5wqGMVuSjpUgcycPOZLmRsHj-XaeA/viewform?usp=header">Customer Feedback</a>
+</div>
 </div>
 <div>
 <details><summary>How long does a website take?</summary><p>Most websites are ready in 3–4 days after the advance payment. For bigger projects I will tell you the exact date before we start.</p></details>
@@ -289,6 +303,7 @@ button.btn{font-family:inherit}
 <footer>© pixel3d.studio · Made by Bhavesh Matade, Pune</footer>
 <a class="fab" id="wa3" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
 
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 var WA="918800002250",UPI="bhaveshmatade951@nyes";
 function $(i){return document.getElementById(i)}
@@ -296,6 +311,13 @@ function inr(n){return "₹"+Number(n).toLocaleString("en-IN")}
 var hi="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Bhavesh, I saw your website pixel3d.studio.");
 ["wa2","wa3"].forEach(function(i){var e=$(i);e.href=hi;e.target="_blank";e.rel="noopener"});
 var pv=6000,pn="Business",pc=50;
+const SUPABASE_URL = "https://xyaovspizvfyphemgbjh.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_B4PJfqxKXXxVQLTnJete8w_LHUfT6-q";
+let enquiryClient;
+let enquiryId;
+let enquirySaved = false;
+let savingEnquiry = false;
+let whatsappOrderUrl;
 function now(){return Math.round(pv*pc/100)}
 function show(n,ns){
 for(var i=1;i<=4;i++){$("p"+i).classList.toggle("show",i===n)}
@@ -307,25 +329,116 @@ var n=now(),q="pa="+UPI+"&pn="+encodeURIComponent("Bhavesh Matade")+"&am="+n+"&c
 $("s0").textContent=pn;$("s1").textContent=inr(pv);$("s2").textContent=inr(n);$("s3").textContent=inr(pv-n);$("amt").textContent=inr(n);
 $("upiBtn").href="upi://pay?"+q;$("gp").href="tez://upi/pay?"+q;$("pp").href="phonepe://pay?"+q;$("pm").href="paytmmp://pay?"+q;
 var nm=$("wn").value.trim()||"-",bz=$("wb").value.trim()||"-",dt=$("wm").value.trim()||"-";
-$("wo").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Bhavesh, I want to order a 3D website.\n\nPackage: "+pn+" ("+inr(pv)+")\nName: "+nm+"\nBusiness: "+bz+"\nDetails: "+dt+"\n\nI will pay after I see the free demo.");
+whatsappOrderUrl="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Bhavesh, I want to order a 3D website.\n\nPackage: "+pn+" ("+inr(pv)+")\nName: "+nm+"\nBusiness: "+bz+"\nDetails: "+dt+"\n\nI will pay after I see the free demo.");
 $("shot").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Bhavesh, I have made the payment for my 3D website.\n\nPackage: "+pn+"\nName: "+nm+"\nBusiness: "+bz+"\nAmount paid: "+inr(n)+(pc<100?" (50% advance)":" (full payment)")+"\n\nI am sharing the screenshot here.");
 }
 function pick(box,fn){
 box.querySelectorAll(".pk").forEach(function(c){
-function go(){box.querySelectorAll(".pk").forEach(function(x){x.classList.remove("sel")});c.classList.add("sel");fn(c);sum()}
+function go(){if(savingEnquiry)return;box.querySelectorAll(".pk").forEach(function(x){x.classList.remove("sel")});c.classList.add("sel");fn(c);sum()}
 c.addEventListener("click",go);c.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});
 });
 }
 pick($("pkgs"),function(c){pv=+c.dataset.v;pn=c.dataset.n});
 pick($("pts"),function(c){pc=+c.dataset.pc});
 $("n1").addEventListener("click",function(){sum();show(2)});
-$("n2").addEventListener("click",function(){
-if(!$("wn").value.trim()||!$("wb").value.trim()){$("e2").textContent="Please enter your name and business name.";return}
-$("e2").textContent="";sum();show(3);
+function whatsappNumber() {
+  return $("wp").value.trim().replace(/[\s()-]/g, "");
+}
+
+$("n2").addEventListener("click", function () {
+  if (!$("wn").value.trim() || !$("wb").value.trim()) {
+    $("e2").textContent = "Please enter your name and business name.";
+    return;
+  }
+  if (!/^\+?[0-9]{7,15}$/.test(whatsappNumber())) {
+    $("wp").setAttribute("aria-invalid", "true");
+    $("e2").textContent = "Please enter a valid WhatsApp number.";
+    $("wp").focus();
+    return;
+  }
+  $("e2").textContent = "";
+  sum();
+  show(3);
 });
-$("n3").addEventListener("click",function(){sum();var im=$("qrimg");if(!im.src)im.src=im.dataset.src;show(4)});
+
+async function saveEnquiry() {
+  if (!enquiryClient) {
+    enquiryClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+    });
+  }
+  if (!enquiryId) enquiryId = crypto.randomUUID();
+  const details = $("wm").value.trim();
+  const { error } = await enquiryClient.from("customer_enquiries").insert({
+    id: enquiryId,
+    customer_name: $("wn").value.trim(),
+    phone: whatsappNumber(),
+    service: pn,
+    message: "Business: " + $("wb").value.trim() + (details ? "\nDetails: " + details : ""),
+    status: "new"
+  });
+  // An earlier attempt may have inserted this same checkout before losing its response.
+  if (error && !(error.code === "23505" && error.message?.includes("customer_enquiries_pkey"))) {
+    throw error;
+  }
+}
+
+async function continueOrder(openWhatsApp) {
+  if (savingEnquiry) return;
+  sum();
+  const status = $("enquiry-status");
+  const link = $("enquiry-whatsapp-link");
+  const orderUrl = whatsappOrderUrl;
+  link.hidden = true;
+  status.textContent = "";
+
+  // Open the tab on the click so an awaited save cannot trigger a popup blocker.
+  const draft = openWhatsApp ? window.open("about:blank", "_blank") : null;
+  if (draft) draft.opener = null;
+
+  if (!enquirySaved) {
+    savingEnquiry = true;
+    $("n3").disabled = $("wo").disabled = $("payment-back").disabled = true;
+    status.textContent = "Saving your enquiry...";
+    try {
+      await saveEnquiry();
+      enquirySaved = true;
+    } catch (error) {
+      if (draft && !draft.closed) draft.close();
+      console.error("Enquiry save failed", error?.code || error?.name);
+      status.textContent = "Could not save your enquiry. Please try again.";
+      return;
+    } finally {
+      savingEnquiry = false;
+      $("n3").disabled = $("wo").disabled = $("payment-back").disabled = false;
+    }
+    status.textContent = "";
+  }
+
+  if (openWhatsApp) {
+    if (draft && !draft.closed) {
+      draft.location.replace(orderUrl);
+    } else {
+      link.href = orderUrl;
+      link.hidden = false;
+      status.textContent = "Enquiry saved. Use the link below to open WhatsApp.";
+    }
+    return;
+  }
+
+  const image = $("qrimg");
+  if (!image.src) image.src = image.dataset.src;
+  show(4);
+}
+
+$("n3").addEventListener("click", () => continueOrder(false));
+$("wo").addEventListener("click", () => continueOrder(true));
 document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){show(+b.dataset.go)})});
 ["wn","wb"].forEach(function(i){$(i).addEventListener("input",function(){$("e2").textContent="";sum()})});
+$("wp").addEventListener("input", function () {
+  this.removeAttribute("aria-invalid");
+  $("e2").textContent = "";
+});
 $("wm").addEventListener("input",sum);
 $("cp").addEventListener("click",function(){
 var b=this;
@@ -333,7 +446,6 @@ try{navigator.clipboard.writeText(UPI).then(function(){b.textContent="Copied!"},
 setTimeout(function(){b.textContent="Copy UPI ID"},2500);
 });
 sum();show(1,true);
-var gb=$("gf");gb.addEventListener("click",function(){var w=$("gw"),f=$("gfr");if(w.style.display==="none"){if(!f.getAttribute("src"))f.src="https://docs.google.com/forms/d/e/1FAIpQLSewStGAQg-xygyHXctmrRWy2IAws3zTGCxs-IqTeZ10FgzGcA/viewform?embedded=true";w.style.display="block";gb.textContent="Hide form"}else{w.style.display="none";gb.textContent="Fill support form"}});
 var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 var cb=document.querySelector(".scene .cube"),sc=document.querySelector(".scene"),ry=35,rx=-24,dr=false,lx=0,ly=0;
 cb.style.animation="none";
