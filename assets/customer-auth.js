@@ -13,10 +13,6 @@
   const changeEmailButton = document.querySelector('#auth-change-email');
   const resendButton = document.querySelector('#auth-resend');
   const status = document.querySelector('#auth-status');
-  const panel = document.querySelector('#auth-panel');
-  const account = document.querySelector('#auth-account');
-  const accountEmail = document.querySelector('#auth-account-email');
-  const signoutButton = document.querySelector('#auth-signout');
   const previewNote = document.querySelector('#auth-preview-note');
   const startButton = startForm.querySelector('button[type="submit"]');
   const verifyButton = codeForm.querySelector('button[type="submit"]');
@@ -28,7 +24,7 @@
   const resendDelay = 60_000;
   const demoEmail = /^[^\s@]+@example\.com$/i;
   previewNote.hidden = !demo;
-  document.querySelectorAll('[data-auth-switch], [data-auth-dashboard]').forEach((link) => {
+  document.querySelectorAll('[data-auth-switch]').forEach((link) => {
     link.href = customer.route(link.getAttribute('href'));
   });
 
@@ -55,7 +51,6 @@
     changeEmailButton.disabled = busy;
     resendButton.disabled = busy || seconds > 0;
     resendButton.textContent = seconds ? resendLabel + ' (' + seconds + 's)' : resendLabel;
-    signoutButton.disabled = busy;
   }
 
   function setBusy(value) {
@@ -80,11 +75,9 @@
     updateButtons();
   }
 
-  function showAccount(email) {
-    resetCodeForm();
-    accountEmail.textContent = email;
-    panel.hidden = true;
-    account.hidden = false;
+  function openDashboard(arrival = '') {
+    stopTimer();
+    window.location.replace(customer.route('dashboard.html' + arrival));
   }
 
   function describeSendError(error) {
@@ -93,7 +86,7 @@
     }
     return isSignup
       ? 'Couldn’t send a code. Check your email address and try again.'
-      : 'Couldn’t send a code. Check your email address or use Sign up if you’re new.';
+      : 'Couldn’t send a code. Check your email address or choose Create an account if you’re new.';
   }
 
   async function sendCode(email, name) {
@@ -186,8 +179,8 @@
     setBusy(true);
     setStatus('Verifying your code…');
     try {
-      let email = selectedEmail;
-      let message = demo ? 'You’re signed in to the preview.' : 'You’re signed in.';
+      const email = selectedEmail;
+      let arrival = isSignup ? '#account-created' : '';
       if (demo) {
         if (token !== '123456') {
           setStatus('That preview code is incorrect. Try 123456.', 'error');
@@ -204,47 +197,17 @@
             : 'Couldn’t verify the code. Check it and try again.', 'error');
           return;
         }
-        email = data.user.email;
         if (isSignup) {
           const createdThisTime = signupAttempt?.id &&
             data.user.user_metadata?.website_signup_attempt_id === signupAttempt.id;
-          message = createdThisTime
-            ? 'Your account is ready. You’re signed in.'
-            : 'This email already has an account. You’re signed in to it.';
+          if (!createdThisTime) arrival = '#existing-account';
         }
       }
       signupAttempt = undefined;
-      showAccount(email);
-      setStatus(message, 'success');
+      setStatus('Opening your dashboard...', 'success');
+      openDashboard(arrival);
     } catch {
       setStatus('Couldn’t connect to the sign-in service. Try again.', 'error');
-    } finally {
-      setBusy(false);
-    }
-    if (!account.hidden) signoutButton.focus();
-  });
-
-  signoutButton.addEventListener('click', async () => {
-    if (busy) return;
-    setBusy(true);
-    try {
-      if (demo) {
-        demoSession('');
-      } else {
-        const auth = await getAuth();
-        const { error } = await auth.signOut({ scope: 'local' });
-        if (error) {
-          setStatus('Couldn’t sign out. Try again.', 'error');
-          return;
-        }
-      }
-      accountEmail.textContent = '';
-      account.hidden = true;
-      panel.hidden = false;
-      setStatus('You’re signed out.', 'success');
-      emailInput.focus();
-    } catch {
-      setStatus('Couldn’t sign out. Try again.', 'error');
     } finally {
       setBusy(false);
     }
@@ -255,14 +218,14 @@
     try {
       if (demo) {
         const email = demoSession();
-        if (email && demoEmail.test(email)) showAccount(email);
+        if (email && demoEmail.test(email)) openDashboard();
         return;
       }
       const auth = await getAuth();
       const { data, error } = await auth.getSession();
       if (error || !data?.session) return;
       const { data: verified, error: verifyError } = await auth.getUser();
-      if (!verifyError && verified?.user?.email) showAccount(verified.user.email);
+      if (!verifyError && verified?.user?.email) openDashboard();
     } catch {
       setStatus('Couldn’t load the sign-in service. Refresh the page to try again.', 'error');
     } finally {

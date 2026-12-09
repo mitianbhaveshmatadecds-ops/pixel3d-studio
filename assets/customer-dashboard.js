@@ -105,6 +105,7 @@
     user = undefined;
     byId('name').textContent = '';
     byId('email').textContent = '';
+    byId('arrival').hidden = true;
     render([]);
     account.hidden = true;
     authGate.hidden = false;
@@ -189,10 +190,17 @@
       byId('email').textContent = user.email;
       loading.hidden = true;
       account.hidden = false;
+      const notice = byId('arrival');
+      if (location.hash === '#account-created') notice.textContent = 'Your account is ready. You’re signed in.';
+      if (location.hash === '#existing-account') notice.textContent = 'This email already has an account. You’re signed in to it.';
+      if (notice.textContent) {
+        notice.hidden = false;
+        history.replaceState(history.state, '', location.pathname + location.search);
+      }
       await refresh();
     } catch {
       clearAccount();
-      liveStatus.textContent = 'Couldn’t load your session. Please try logging in again.';
+      liveStatus.textContent = 'Couldn’t load your session. Please try signing in again.';
     }
   }
   window.addEventListener('pagehide', (event) => { disposed = !event.persisted; });

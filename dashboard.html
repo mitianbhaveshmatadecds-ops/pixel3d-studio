@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="assets/customer-auth.css">
   <link rel="stylesheet" href="assets/customer-dashboard.css">
   <script src="assets/customer-auth-client.js" defer></script>
-  <script src="assets/customer-dashboard.js" defer></script>
+  <script src="assets/customer-dashboard.js?v=2" defer></script>
 </head>
 <body class="customer-auth customer-dashboard" data-auth-page="dashboard">
   <header class="auth-top">
@@ -29,8 +29,8 @@
 
     <section class="dashboard-panel dashboard-gate" id="dashboard-auth" aria-labelledby="dashboard-gate-title" hidden>
       <h1 id="dashboard-gate-title">Customer dashboard</h1>
-      <p>Log in to see your orders and payment updates.</p>
-      <a class="dashboard-button dashboard-button-primary" href="login.html" data-dashboard-login>Log in</a>
+      <p>Sign in to see your orders and payment updates.</p>
+      <a class="dashboard-button dashboard-button-primary" href="login.html" data-dashboard-login>Sign in</a>
     </section>
 
     <div id="dashboard-account" hidden>
@@ -39,7 +39,8 @@
           <p class="dashboard-demo" id="dashboard-demo" hidden>Demo preview · Sample data</p>
           <h1 id="dashboard-title">Customer dashboard</h1>
           <p class="dashboard-greeting"><span id="dashboard-name"></span></p>
-          <a class="dashboard-button dashboard-button-primary" href="index.html#order">Start a new order <span aria-hidden="true">↗</span></a>
+          <p class="dashboard-status" id="dashboard-arrival" role="status" hidden></p>
+          <a class="dashboard-button dashboard-button-primary" href="index.html#order" data-dashboard-route>Start a new order <span aria-hidden="true">↗</span></a>
         </div>
         <div class="dashboard-graphic" aria-hidden="true">
           <div class="dashboard-graphic-tile"><i></i><i></i><i></i></div>
@@ -76,7 +77,7 @@
           <div class="dashboard-empty" id="dashboard-empty" hidden>
             <h3>No orders yet</h3>
             <p>Choose a website package to start your first order.</p>
-            <a href="index.html#order">See packages <span aria-hidden="true">↗</span></a>
+            <a href="index.html#order" data-dashboard-route>See packages <span aria-hidden="true">↗</span></a>
           </div>
         </section>
 

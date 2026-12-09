@@ -7,6 +7,7 @@
 <script src="assets/experience.js"></script>
 <link rel="stylesheet" href="assets/studio.css?v=hero-fit">
 <link rel="stylesheet" href="assets/experience.css">
+<style>.studio-nav .btn[hidden] { display: none; }</style>
 </head>
 <body>
 <header class="top" id="top">
@@ -15,9 +16,9 @@
   <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"></span>pixel3d<span>.studio</span></a>
   <div class="nav-actions">
     <button class="theme-toggle" type="button" data-theme-toggle hidden><span data-theme-label>Dark mode</span></button>
-    <a class="btn ghost" href="login.html">Log in</a>
-    <a class="btn ghost" href="signup.html">Sign up</a>
-    <a class="btn ghost" href="dashboard.html" id="customer-dashboard-link">My dashboard</a>
+    <a class="btn ghost" href="signup.html" id="customer-create-link">Create an account</a>
+    <a class="btn ghost" href="login.html" id="customer-signin-link">Sign in</a>
+    <a class="btn ghost" href="dashboard.html" id="customer-dashboard-link" hidden>My dashboard</a>
     <a class="btn" href="#order">Order now</a>
   </div>
 </nav>
@@ -51,6 +52,8 @@
 <section id="order" class="wz">
 <h2>Order your website</h2>
 <p class="sub">4 easy steps. Takes less than 2 minutes.</p>
+<p class="note" id="checkout-signin-note"><a href="login.html" id="checkout-signin-link">Sign in to track your order</a>.</p>
+<p class="note" id="checkout-dashboard-note" hidden>Track new orders in <a href="dashboard.html" id="checkout-dashboard-link">My dashboard</a>.</p>
 <div class="steps" id="steps"><div class="st">1 Package</div><div class="st">2 Details</div><div class="st">3 Payment</div><div class="st">4 Pay</div></div>
 
 <div class="panel" id="p1">
@@ -82,7 +85,6 @@
 <div class="pk sel" role="button" tabindex="0" data-pc="50"><b>Partial payment</b><p class="note">Pay 50% now and 50% on delivery.</p></div>
 <div class="pk" role="button" tabindex="0" data-pc="100"><b>Full payment</b><p class="note">Pay 100% now.</p></div>
 </div>
-<p class="note">Sign in before placing your order to track it in <a href="dashboard.html" id="checkout-dashboard-link">My dashboard</a>.</p>
 <div class="sum"><div><span>Package</span><b id="s0"></b></div><div><span>Package total</span><b id="s1"></b></div><div class="now"><span>Pay now</span><span id="s2"></span></div><div><span>Balance on delivery</span><b id="s3"></b></div></div>
 <div class="stack"><button class="btn" type="button" id="n3">Pay now</button><button class="btn alt" type="button" id="wo">Order first, pay after free demo</button></div>
 <p class="note" id="enquiry-status" role="status"></p>
@@ -429,10 +431,59 @@ var b=this;
 try{navigator.clipboard.writeText(UPI).then(function(){b.textContent="Copied!"},function(){b.textContent="Copy it from above"})}catch(e){b.textContent="Copy it from above"}
 setTimeout(function(){b.textContent="Copy UPI ID"},2500);
 });
-window.addEventListener("DOMContentLoaded", () => {
+window.addEventListener("DOMContentLoaded", async () => {
   const customer = window.pixel3dCustomer;
-  for (const id of ["customer-dashboard-link", "checkout-dashboard-link", "payment-dashboard-link"]) {
-    $(id).href = customer.route("dashboard.html");
+  const accountLinks = ["customer-create-link", "customer-signin-link", "customer-dashboard-link",
+    "checkout-signin-link", "checkout-dashboard-link", "payment-dashboard-link"];
+  for (const id of accountLinks) $(id).href = customer.route($(id).getAttribute("href"));
+
+  function showAccountLinks(signedIn) {
+    $("customer-create-link").hidden = signedIn;
+    $("customer-signin-link").hidden = signedIn;
+    $("checkout-signin-note").hidden = signedIn;
+    $("customer-dashboard-link").hidden = !signedIn;
+    $("checkout-dashboard-note").hidden = !signedIn;
+  }
+
+  function refreshDemoLinks() {
+    showAccountLinks(Boolean(customer.demoSession()));
+  }
+
+  if (customer.demo) {
+    refreshDemoLinks();
+    window.addEventListener("pageshow", refreshDemoLinks);
+    return;
+  }
+
+  try {
+    const { auth } = await customer.getClient();
+    let accountCheck = 0;
+    async function verifyAccount(session) {
+      const check = ++accountCheck;
+      if (!session) {
+        showAccountLinks(false);
+        return;
+      }
+      try {
+        const { data, error } = await auth.getUser();
+        if (check === accountCheck) showAccountLinks(!error && Boolean(data?.user?.email));
+      } catch {
+        if (check === accountCheck) showAccountLinks(false);
+      }
+    }
+    auth.onAuthStateChange((event, session) => {
+      if (!session) void verifyAccount(null);
+      else if (event === "INITIAL_SESSION" || event === "SIGNED_IN") {
+        window.setTimeout(() => void verifyAccount(session), 0);
+      }
+    });
+    window.addEventListener("pageshow", async (event) => {
+      if (!event.persisted) return;
+      const { data, error } = await auth.getSession();
+      void verifyAccount(error ? null : data?.session);
+    });
+  } catch {
+    showAccountLinks(false);
   }
 });
 sum();show(1,true);
