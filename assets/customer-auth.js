@@ -45,6 +45,7 @@
   let sdkReady;
   let selectedEmail = '';
   let selectedName = '';
+  let signupAttempt;
   let resendTimer;
   let nextSendAt = 0;
   let busy = false;
@@ -149,7 +150,14 @@
     try {
       if (!demo) {
         const options = { shouldCreateUser: isSignup };
-        if (isSignup && name) options.data = { full_name: name };
+        if (isSignup) {
+          if (signupAttempt?.email !== email) {
+            signupAttempt = { email, id: window.crypto.randomUUID() };
+          }
+          // Supabase stores this marker only when creating the account.
+          options.data = { website_signup_attempt_id: signupAttempt.id };
+          if (name) options.data.full_name = name;
+        }
         const auth = await getAuth();
         const { error } = await auth.signInWithOtp({ email, options });
         if (error) {
@@ -226,6 +234,7 @@
     setStatus('Verifying your code…');
     try {
       let email = selectedEmail;
+      let message = demo ? 'You’re signed in to the preview.' : 'You’re signed in.';
       if (demo) {
         if (token !== '123456') {
           setStatus('That preview code is incorrect. Try 123456.', 'error');
@@ -243,9 +252,17 @@
           return;
         }
         email = data.user.email;
+        if (isSignup) {
+          const createdThisTime = signupAttempt?.id &&
+            data.user.user_metadata?.website_signup_attempt_id === signupAttempt.id;
+          message = createdThisTime
+            ? 'Your account is ready. You’re signed in.'
+            : 'This email already has an account. You’re signed in to it.';
+        }
       }
+      signupAttempt = undefined;
       showAccount(email);
-      setStatus(demo ? 'You’re signed in to the preview.' : 'You’re signed in.', 'success');
+      setStatus(message, 'success');
     } catch {
       setStatus('Couldn’t connect to the sign-in service. Try again.', 'error');
     } finally {
