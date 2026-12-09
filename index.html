@@ -17,6 +17,7 @@
     <button class="theme-toggle" type="button" data-theme-toggle hidden><span data-theme-label>Dark mode</span></button>
     <a class="btn ghost" href="login.html">Log in</a>
     <a class="btn ghost" href="signup.html">Sign up</a>
+    <a class="btn ghost" href="dashboard.html" id="customer-dashboard-link">My dashboard</a>
     <a class="btn" href="#order">Order now</a>
   </div>
 </nav>
@@ -66,10 +67,10 @@
 <div class="panel" id="p2">
 <h3 class="ph">Your details</h3>
 <div class="card"><form onsubmit="return false" style="margin-top:0">
-<label>Your name<input id="wn" autocomplete="name" placeholder="e.g. Rahul Sharma"></label>
-<label>Business name and type<input id="wb" placeholder="e.g. Sai Café, Pune"></label>
+<label>Your name<input id="wn" autocomplete="name" maxlength="100" placeholder="e.g. Rahul Sharma"></label>
+<label>Business name and type<input id="wb" maxlength="120" placeholder="e.g. Sai Café, Pune"></label>
 <label>WhatsApp number<input id="wp" type="tel" autocomplete="tel" required aria-describedby="e2"></label>
-<label>What do you need? (optional)<textarea id="wm" placeholder="Colours, features, deadline…"></textarea></label>
+<label>What do you need? (optional)<textarea id="wm" maxlength="1800" placeholder="Colours, features, deadline…"></textarea></label>
 </form></div>
 <p class="err" id="e2" role="status"></p>
 <div class="nav2"><button class="btn alt" type="button" data-go="1">Back</button><button class="btn" type="button" id="n2">Next</button></div>
@@ -81,6 +82,7 @@
 <div class="pk sel" role="button" tabindex="0" data-pc="50"><b>Partial payment</b><p class="note">Pay 50% now and 50% on delivery.</p></div>
 <div class="pk" role="button" tabindex="0" data-pc="100"><b>Full payment</b><p class="note">Pay 100% now.</p></div>
 </div>
+<p class="note">Sign in before placing your order to track it in <a href="dashboard.html" id="checkout-dashboard-link">My dashboard</a>.</p>
 <div class="sum"><div><span>Package</span><b id="s0"></b></div><div><span>Package total</span><b id="s1"></b></div><div class="now"><span>Pay now</span><span id="s2"></span></div><div><span>Balance on delivery</span><b id="s3"></b></div></div>
 <div class="stack"><button class="btn" type="button" id="n3">Pay now</button><button class="btn alt" type="button" id="wo">Order first, pay after free demo</button></div>
 <p class="note" id="enquiry-status" role="status"></p>
@@ -99,6 +101,7 @@
 <div class="stack"><button class="btn alt" id="cp" type="button">Copy UPI ID</button></div></div>
 <p class="note" style="margin-top:10px">If an app button does not open, scan the QR or copy the UPI ID and paste it in your UPI app.</p>
 <div class="stack"><a class="btn" id="shot" href="#order" target="_blank" rel="noopener">I have paid, send screenshot</a></div>
+<p class="note" id="payment-dashboard-note" hidden>Check your balance in <a href="dashboard.html" id="payment-dashboard-link">My dashboard</a> after the studio verifies your payment.</p>
 <div class="nav2"><button class="btn alt" type="button" data-go="3">Back</button></div>
 </div>
 </section>
@@ -198,6 +201,7 @@
 <a class="fab" id="wa3" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
 
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="assets/customer-auth-client.js"></script>
 <script>
 var WA="918800002250",UPI="bhaveshmatade951@nyes";
 function $(i){return document.getElementById(i)}
@@ -210,6 +214,8 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_B4PJfqxKXXxVQLTnJete8w_LHUfT6-q
 let enquiryClient;
 let enquiryId;
 let enquirySaved = false;
+let ownedEnquiry = false;
+let checkoutAttempt;
 let savingEnquiry = false;
 let whatsappOrderUrl;
 function now(){return Math.round(pv*pc/100)}
@@ -223,8 +229,9 @@ var n=now(),q="pa="+UPI+"&pn="+encodeURIComponent("Bhavesh Matade")+"&am="+n+"&c
 $("s0").textContent=pn;$("s1").textContent=inr(pv);$("s2").textContent=inr(n);$("s3").textContent=inr(pv-n);$("amt").textContent=inr(n);
 $("upiBtn").href="upi://pay?"+q;$("gp").href="tez://upi/pay?"+q;$("pp").href="phonepe://pay?"+q;$("pm").href="paytmmp://pay?"+q;
 var nm=$("wn").value.trim()||"-",bz=$("wb").value.trim()||"-",dt=$("wm").value.trim()||"-";
-whatsappOrderUrl="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Bhavesh, I want to order a 3D website.\n\nPackage: "+pn+" ("+inr(pv)+")\nName: "+nm+"\nBusiness: "+bz+"\nDetails: "+dt+"\n\nI will pay after I see the free demo.");
-$("shot").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Bhavesh, I have made the payment for my 3D website.\n\nPackage: "+pn+"\nName: "+nm+"\nBusiness: "+bz+"\nAmount paid: "+inr(n)+(pc<100?" (50% advance)":" (full payment)")+"\n\nI am sharing the screenshot here.");
+var ref=enquiryId ? "\nOrder reference: "+enquiryId : "";
+whatsappOrderUrl="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Bhavesh, I want to order a 3D website.\n\nPackage: "+pn+" ("+inr(pv)+")\nName: "+nm+"\nBusiness: "+bz+"\nDetails: "+dt+""+ref+"\n\nI will pay after I see the free demo.");
+$("shot").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Bhavesh, I have made the payment for my 3D website.\n\nPackage: "+pn+"\nName: "+nm+"\nBusiness: "+bz+"\nAmount paid: "+inr(n)+(pc<100?" (50% advance)":" (full payment)")+""+ref+"\n\nI am sharing the screenshot here.");
 }
 function pick(box, update) {
   const choices = box.querySelectorAll(".pk");
@@ -232,7 +239,7 @@ function pick(box, update) {
     choice.setAttribute("aria-pressed", String(choice.classList.contains("sel")));
 
     function selectChoice() {
-      if (savingEnquiry) return;
+      if (savingEnquiry || ownedEnquiry) return;
       choices.forEach((option) => {
         const selected = option === choice;
         option.classList.toggle("sel", selected);
@@ -274,30 +281,77 @@ $("n2").addEventListener("click", function () {
   show(3);
 });
 
-async function saveEnquiry() {
-  if (!enquiryClient) {
-    enquiryClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
-    });
-  }
-  if (!enquiryId) enquiryId = crypto.randomUUID();
+async function saveEnquiry(openWhatsApp) {
+  const customer = window.pixel3dCustomer;
+  const intent = openWhatsApp ? "free_demo" : "pay_now";
   const details = $("wm").value.trim();
-  const { error } = await enquiryClient.from("customer_enquiries").insert({
+  const row = {
     id: enquiryId,
     customer_name: $("wn").value.trim(),
     phone: whatsappNumber(),
     service: pn,
     message: "Business: " + $("wb").value.trim() + (details ? "\nDetails: " + details : ""),
     status: "new"
+  };
+
+  if (!checkoutAttempt) {
+    let customerId;
+    if (!customer.demo) {
+      const client = await customer.getClient();
+      const { data, error } = await client.auth.getSession();
+      if (error) throw error;
+      customerId = data.session?.user.id;
+    }
+    checkoutAttempt = { intent, service: pn, price: pv, percent: pc, customerId };
+  }
+  if (checkoutAttempt.intent !== intent || checkoutAttempt.service !== pn ||
+      checkoutAttempt.percent !== pc || checkoutAttempt.price !== pv) {
+    throw new Error("checkout_options_changed");
+  }
+
+  if (customer.demo) {
+    const email = customer.demoSession();
+    if (email) customer.demoOrders(email, {
+      id: enquiryId, created_at: new Date().toISOString(), service: pn, status: "new",
+      total_amount: pv, verified_paid_amount: 0, payment_percent: pc, order_intent: intent
+    });
+    return Boolean(email);
+  }
+
+  if (checkoutAttempt.customerId) {
+    const client = await customer.getClient();
+    const session = await client.auth.getSession();
+    if (session.error || session.data.session?.user.id !== checkoutAttempt.customerId) {
+      throw new Error("checkout_session_changed");
+    }
+    const { data, error } = await client.rpc("create_pixel3d_customer_order", {
+      p_enquiry_id: row.id,
+      p_customer_name: row.customer_name,
+      p_phone: row.phone,
+      p_service: row.service,
+      p_message: row.message,
+      p_payment_percent: pc,
+      p_order_intent: intent,
+      p_total_amount: pv
+    });
+    if (error || data !== enquiryId) throw error || new Error("checkout_id_mismatch");
+    return true;
+  }
+
+  enquiryClient ??= window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
   });
-  // An earlier attempt may have inserted this same checkout before losing its response.
+  const { error } = await enquiryClient.from("customer_enquiries").insert(row);
   if (error && !(error.code === "23505" && error.message?.includes("customer_enquiries_pkey"))) {
     throw error;
   }
+  return false;
 }
 
 async function continueOrder(openWhatsApp) {
   if (savingEnquiry) return;
+  if (ownedEnquiry && checkoutAttempt.intent !== (openWhatsApp ? "free_demo" : "pay_now")) return;
+  enquiryId ??= crypto.randomUUID();
   sum();
   const status = $("enquiry-status");
   const link = $("enquiry-whatsapp-link");
@@ -306,7 +360,8 @@ async function continueOrder(openWhatsApp) {
   status.textContent = "";
 
   // Open the tab on the click so an awaited save cannot trigger a popup blocker.
-  const draft = openWhatsApp ? window.open("about:blank", "_blank") : null;
+  const demo = window.pixel3dCustomer.demo;
+  const draft = openWhatsApp && !demo ? window.open("about:blank", "_blank") : null;
   if (draft) draft.opener = null;
 
   if (!enquirySaved) {
@@ -314,18 +369,33 @@ async function continueOrder(openWhatsApp) {
     $("n3").disabled = $("wo").disabled = $("payment-back").disabled = true;
     status.textContent = "Saving your enquiry...";
     try {
-      await saveEnquiry();
+      ownedEnquiry = await saveEnquiry(openWhatsApp);
       enquirySaved = true;
     } catch (error) {
       if (draft && !draft.closed) draft.close();
       console.error("Enquiry save failed", error?.code || error?.name);
-      status.textContent = "Could not save your enquiry. Please try again.";
+      status.textContent = error?.message === "checkout_options_changed" || error?.message === "checkout_session_changed"
+        ? "Please restore your original selections, or reload to start a new checkout."
+        : "Could not save your enquiry. Please try again.";
       return;
     } finally {
       savingEnquiry = false;
-      $("n3").disabled = $("wo").disabled = $("payment-back").disabled = false;
+      $("n3").disabled = ownedEnquiry && checkoutAttempt.intent !== "pay_now";
+      $("wo").disabled = ownedEnquiry && checkoutAttempt.intent !== "free_demo";
+      $("payment-back").disabled = ownedEnquiry;
     }
     status.textContent = "";
+  }
+
+  if (demo) {
+    status.textContent = "Preview order saved. No payment or WhatsApp message was sent.";
+    if (ownedEnquiry) {
+      link.href = "dashboard.html";
+      link.removeAttribute("target");
+      link.textContent = "Open my dashboard";
+      link.hidden = false;
+    }
+    return;
   }
 
   if (openWhatsApp) {
@@ -339,6 +409,7 @@ async function continueOrder(openWhatsApp) {
     return;
   }
 
+  $("payment-dashboard-note").hidden = !ownedEnquiry;
   const image = $("qrimg");
   if (!image.src) image.src = image.dataset.src;
   show(4);
@@ -357,6 +428,12 @@ $("cp").addEventListener("click",function(){
 var b=this;
 try{navigator.clipboard.writeText(UPI).then(function(){b.textContent="Copied!"},function(){b.textContent="Copy it from above"})}catch(e){b.textContent="Copy it from above"}
 setTimeout(function(){b.textContent="Copy UPI ID"},2500);
+});
+window.addEventListener("DOMContentLoaded", () => {
+  const customer = window.pixel3dCustomer;
+  for (const id of ["customer-dashboard-link", "checkout-dashboard-link", "payment-dashboard-link"]) {
+    $(id).href = customer.route("dashboard.html");
+  }
 });
 sum();show(1,true);
 </script>

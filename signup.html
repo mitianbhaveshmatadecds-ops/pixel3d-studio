@@ -10,7 +10,8 @@
   <link rel="stylesheet" href="assets/studio.css?v=hero-fit">
   <link rel="stylesheet" href="assets/experience.css">
   <link rel="stylesheet" href="assets/customer-auth.css">
-  <script src="assets/customer-auth.js?v=2" defer></script>
+  <script src="assets/customer-auth-client.js" defer></script>
+  <script src="assets/customer-auth.js?v=3" defer></script>
 </head>
 <body class="customer-auth" data-auth-page="signup">
   <header class="auth-top">
@@ -59,7 +60,7 @@
         <h1>You’re signed in</h1>
         <p class="auth-description">Signed in as <strong id="auth-account-email"></strong>.</p>
         <div class="auth-account-actions">
-          <a class="auth-button" href="index.html#order">Order your website</a>
+          <a class="auth-button" href="dashboard.html" data-auth-dashboard>Open my dashboard</a>
           <button class="auth-text-action" id="auth-signout" type="button">Sign out</button>
         </div>
       </div>

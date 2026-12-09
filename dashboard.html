@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="View your Pixel3D Studio orders and payment updates.">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self'; connect-src https://xyaovspizvfyphemgbjh.supabase.co; base-uri 'none'; form-action 'none'">
+  <title>Customer dashboard · Pixel3D Studio</title>
+  <script src="assets/experience.js"></script>
+  <link rel="stylesheet" href="assets/studio.css?v=hero-fit">
+  <link rel="stylesheet" href="assets/experience.css">
+  <link rel="stylesheet" href="assets/customer-auth.css">
+  <link rel="stylesheet" href="assets/customer-dashboard.css">
+  <script src="assets/customer-auth-client.js" defer></script>
+  <script src="assets/customer-dashboard.js" defer></script>
+</head>
+<body class="customer-auth customer-dashboard" data-auth-page="dashboard">
+  <header class="auth-top">
+    <div class="auth-top-inner">
+      <a class="logo" href="index.html" aria-label="Pixel3D Studio home"><span class="logo-mark" aria-hidden="true"></span>pixel3d<span>.studio</span></a>
+      <button class="theme-toggle" type="button" data-theme-toggle hidden><span data-theme-label>Dark mode</span></button>
+    </div>
+  </header>
+
+  <main class="dashboard-layout">
+    <p class="dashboard-panel dashboard-gate" id="dashboard-loading" role="status">Loading your dashboard…</p>
+    <noscript><p class="dashboard-panel dashboard-gate">Enable JavaScript to view your orders.</p></noscript>
+
+    <section class="dashboard-panel dashboard-gate" id="dashboard-auth" aria-labelledby="dashboard-gate-title" hidden>
+      <h1 id="dashboard-gate-title">Customer dashboard</h1>
+      <p>Log in to see your orders and payment updates.</p>
+      <a class="dashboard-button dashboard-button-primary" href="login.html" data-dashboard-login>Log in</a>
+    </section>
+
+    <div id="dashboard-account" hidden>
+      <section class="dashboard-hero" aria-labelledby="dashboard-title">
+        <div class="dashboard-hero-copy">
+          <p class="dashboard-demo" id="dashboard-demo" hidden>Demo preview · Sample data</p>
+          <h1 id="dashboard-title">Customer dashboard</h1>
+          <p class="dashboard-greeting"><span id="dashboard-name"></span></p>
+          <a class="dashboard-button dashboard-button-primary" href="index.html#order">Start a new order <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="dashboard-graphic" aria-hidden="true">
+          <div class="dashboard-graphic-tile"><i></i><i></i><i></i></div>
+        </div>
+      </section>
+
+      <dl class="dashboard-metrics" aria-label="Order summary">
+        <div class="dashboard-panel dashboard-metric">
+          <dt>Orders</dt>
+          <dd id="dashboard-orders-count">—</dd>
+        </div>
+        <div class="dashboard-panel dashboard-metric">
+          <dt>In progress</dt>
+          <dd id="dashboard-active-count">—</dd>
+        </div>
+        <div class="dashboard-panel dashboard-metric dashboard-metric-paid">
+          <dt>Total verified payments</dt>
+          <dd id="dashboard-paid-total">—</dd>
+        </div>
+      </dl>
+
+      <div class="dashboard-content">
+        <section class="dashboard-panel dashboard-orders-panel" aria-labelledby="dashboard-orders-title">
+          <div class="dashboard-section-heading">
+            <div>
+              <h2 id="dashboard-orders-title">My orders</h2>
+              <p>Track your website requests and payments.</p>
+            </div>
+            <button class="dashboard-button dashboard-button-secondary" id="dashboard-refresh" type="button">Refresh</button>
+          </div>
+          <p class="dashboard-status" id="dashboard-status" role="status" aria-live="polite"></p>
+          <p class="dashboard-error" id="dashboard-error" role="alert" hidden></p>
+          <div class="dashboard-orders" id="dashboard-orders"></div>
+          <div class="dashboard-empty" id="dashboard-empty" hidden>
+            <h3>No orders yet</h3>
+            <p>Choose a website package to start your first order.</p>
+            <a href="index.html#order">See packages <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+
+        <aside class="dashboard-sidebar" aria-label="Account links">
+          <section class="dashboard-panel dashboard-side-panel" aria-labelledby="dashboard-profile-title">
+            <h2 id="dashboard-profile-title">Your account</h2>
+            <p id="dashboard-email"></p>
+            <button class="dashboard-button dashboard-button-secondary" id="dashboard-signout" type="button">Sign out</button>
+          </section>
+          <section class="dashboard-panel dashboard-side-panel dashboard-support" aria-labelledby="dashboard-support-title">
+            <h2 id="dashboard-support-title">Need help?</h2>
+            <p>Include your order reference when you contact the studio about an order or payment.</p>
+            <a href="index.html#support">Contact support <span aria-hidden="true">↗</span></a>
+            <a href="index.html#work">Explore website demos <span aria-hidden="true">↗</span></a>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

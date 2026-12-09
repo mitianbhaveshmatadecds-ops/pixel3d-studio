@@ -23,26 +23,15 @@
   const resendLabel = resendButton.textContent.trim();
   const isSignup = mode === 'signup';
 
-  const localHosts = new Set(['localhost', '127.0.0.1', '[::1]']);
-  const local = localHosts.has(window.location.hostname);
-  const liveOverride = local && new URLSearchParams(window.location.search).get('auth') === 'live';
-  const demo = local && !liveOverride;
-  const demoStorage = 'pixel3d-web-customer-demo-v1';
-  const authStorage = 'pixel3d-web-customer-auth-v1';
+  const customer = window.pixel3dCustomer;
+  const { demo, demoSession } = customer;
   const resendDelay = 60_000;
   const demoEmail = /^[^\s@]+@example\.com$/i;
   previewNote.hidden = !demo;
+  document.querySelectorAll('[data-auth-switch], [data-auth-dashboard]').forEach((link) => {
+    link.href = customer.route(link.getAttribute('href'));
+  });
 
-  if (liveOverride) {
-    document.querySelectorAll('[data-auth-switch]').forEach((link) => {
-      const url = new URL(link.href);
-      url.searchParams.set('auth', 'live');
-      link.href = url.href;
-    });
-  }
-
-  let client;
-  let sdkReady;
   let selectedEmail = '';
   let selectedName = '';
   let signupAttempt;
@@ -55,44 +44,8 @@
     status.dataset.state = state;
   };
 
-  function loadSdk() {
-    const script = document.createElement('script');
-    script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
-    const ready = new Promise((resolve, reject) => {
-      script.addEventListener('load', resolve, { once: true });
-      script.addEventListener('error', reject, { once: true });
-      document.head.append(script);
-    });
-    return ready.catch((error) => {
-      script.remove();
-      sdkReady = undefined;
-      throw error;
-    });
-  }
-
   async function getAuth() {
-    if (!window.supabase?.createClient) {
-      sdkReady ??= loadSdk();
-      await sdkReady;
-    }
-    if (!client) {
-      client = window.supabase.createClient(
-        'https://xyaovspizvfyphemgbjh.supabase.co',
-        'sb_publishable_B4PJfqxKXXxVQLTnJete8w_LHUfT6-q',
-        { auth: { storageKey: authStorage, detectSessionInUrl: false } }
-      ).auth;
-    }
-    return client;
-  }
-
-  function demoSession(email) {
-    try {
-      if (email === undefined) return window.sessionStorage.getItem(demoStorage);
-      if (email === '') window.sessionStorage.removeItem(demoStorage);
-      else window.sessionStorage.setItem(demoStorage, email);
-    } catch {
-      return null;
-    }
+    return (await customer.getClient()).auth;
   }
 
   function updateButtons() {
