@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Log in securely to your Pixel3D Studio account with an email code.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self'; connect-src https://xyaovspizvfyphemgbjh.supabase.co; base-uri 'none'; form-action 'none'">
+  <title>Log in · Pixel3D Studio</title>
+  <script src="assets/experience.js"></script>
+  <link rel="stylesheet" href="assets/studio.css?v=hero-fit">
+  <link rel="stylesheet" href="assets/experience.css">
+  <link rel="stylesheet" href="assets/customer-auth.css">
+  <script src="assets/customer-auth.js" defer></script>
+</head>
+<body class="customer-auth" data-auth-page="login">
+  <header class="auth-top">
+    <div class="auth-top-inner">
+      <a class="logo" href="index.html" aria-label="Pixel3D Studio home"><span class="logo-mark" aria-hidden="true"></span>pixel3d<span>.studio</span></a>
+      <button class="theme-toggle" type="button" data-theme-toggle hidden><span data-theme-label>Dark mode</span></button>
+    </div>
+  </header>
+
+  <main class="auth-layout">
+    <section class="auth-card" aria-label="Customer account">
+      <nav class="auth-tabs" aria-label="Account pages">
+        <a href="login.html" data-auth-switch aria-current="page">Log in</a>
+        <a href="signup.html" data-auth-switch>Sign up</a>
+      </nav>
+      <p class="auth-notice" id="auth-preview-note" hidden>Demo preview. Try <b>customer@example.com</b> with code <b>123456</b>.</p>
+
+      <div id="auth-panel">
+        <h1>Log in to the studio</h1>
+        <p class="auth-description">We’ll email you a one-time code to sign in.</p>
+
+        <form id="auth-start" class="auth-form">
+          <label for="auth-email">Email address
+            <input type="email" id="auth-email" inputmode="email" autocomplete="email" maxlength="254" required>
+          </label>
+          <button class="auth-button" type="submit">Send login code</button>
+        </form>
+
+        <form id="auth-code-form" class="auth-form" hidden>
+          <p class="auth-note">Enter the code for <strong id="auth-code-email"></strong>.</p>
+          <label for="auth-code">Email code
+            <input type="text" id="auth-code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6,10}" maxlength="10" required>
+          </label>
+          <button class="auth-button" type="submit">Verify and log in</button>
+          <div class="auth-inline-actions">
+            <button class="auth-text-action" id="auth-change-email" type="button">Change email</button>
+            <button class="auth-text-action" id="auth-resend" type="button">Resend code</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="auth-account" hidden>
+        <h1>You’re signed in</h1>
+        <p class="auth-description">Signed in as <strong id="auth-account-email"></strong>.</p>
+        <div class="auth-account-actions">
+          <a class="auth-button" href="index.html#order">Order your website</a>
+          <button class="auth-text-action" id="auth-signout" type="button">Sign out</button>
+        </div>
+      </div>
+      <p class="auth-status" id="auth-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <aside class="auth-art" aria-label="Pixel3D Studio demos">
+      <div class="auth-object" aria-hidden="true"><div class="auth-cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="auth-art-copy">
+        <h2>Websites with depth.</h2>
+        <p>Explore our interactive café, fitness and jewellery demos.</p>
+        <a href="index.html#work">View demos <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>

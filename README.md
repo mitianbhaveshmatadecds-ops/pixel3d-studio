@@ -68,9 +68,9 @@ No installation or build step is needed.
 
 | Package | Starting price | Includes |
 |---------|----------------|----------|
-| **Starter** | ₹3,000 | 1-page 3D website, WhatsApp button, delivery in 3–4 days |
-| **Business** | ₹6,000 | Up to 4 sections, 3D hero and animations, contact form and Google Maps |
-| **Premium** | ₹10,000 | Multi-page 3D website, product or menu showcase, domain setup help |
+| **Starter** | ₹6,000 | 1-page 3D website, WhatsApp button, delivery in 3–4 days |
+| **Business** | ₹12,000 | Up to 4 sections, 3D hero and animations, contact form and Google Maps |
+| **Premium** | ₹20,000 | Multi-page 3D website, product or menu showcase, domain setup help |
 
 Final prices are confirmed with each client before work starts.
 

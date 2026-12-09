@@ -15,6 +15,8 @@
   <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"></span>pixel3d<span>.studio</span></a>
   <div class="nav-actions">
     <button class="theme-toggle" type="button" data-theme-toggle hidden><span data-theme-label>Dark mode</span></button>
+    <a class="btn ghost" href="login.html">Log in</a>
+    <a class="btn ghost" href="signup.html">Sign up</a>
     <a class="btn" href="#order">Order now</a>
   </div>
 </nav>
@@ -53,11 +55,11 @@
 <div class="panel" id="p1">
 <h3 class="ph">Choose your package</h3>
 <div class="pkg" id="pkgs">
-<div class="pk" role="button" tabindex="0" data-v="3000" data-n="Starter" aria-pressed="false" data-depth-scene><span class="package-figure" aria-hidden="true"><span class="package-model"><i></i></span></span><b>Starter</b><div class="pr">₹3,000</div><ul><li>1-page 3D website</li><li>WhatsApp button</li><li>Ready in 3–4 days</li></ul></div>
-<div class="pk sel" role="button" tabindex="0" data-v="6000" data-n="Business" aria-pressed="true" data-depth-scene><span class="tag">Most popular</span><span class="package-figure" aria-hidden="true"><span class="package-model"><i></i><i></i></span></span><b>Business</b><div class="pr">₹6,000</div><ul><li>Up to 4 sections</li><li>3D hero and animations</li><li>Contact form and Maps</li></ul></div>
-<div class="pk" role="button" tabindex="0" data-v="10000" data-n="Premium" aria-pressed="false" data-depth-scene><span class="package-figure" aria-hidden="true"><span class="package-model"><i></i><i></i><i></i></span></span><b>Premium</b><div class="pr">₹10,000</div><ul><li>Multi-page 3D website</li><li>Product or menu showcase</li><li>Domain setup help</li></ul></div>
+<div class="pk" role="button" tabindex="0" data-v="6000" data-n="Starter" aria-pressed="false" data-depth-scene><span class="package-figure" aria-hidden="true"><span class="package-model"><i></i></span></span><b>Starter</b><div class="pr">₹6,000</div><ul><li>1-page 3D website</li><li>WhatsApp button</li><li>Ready in 3–4 days</li></ul></div>
+<div class="pk sel" role="button" tabindex="0" data-v="12000" data-n="Business" aria-pressed="true" data-depth-scene><span class="tag">Most popular</span><span class="package-figure" aria-hidden="true"><span class="package-model"><i></i><i></i></span></span><b>Business</b><div class="pr">₹12,000</div><ul><li>Up to 4 sections</li><li>3D hero and animations</li><li>Contact form and Maps</li></ul></div>
+<div class="pk" role="button" tabindex="0" data-v="20000" data-n="Premium" aria-pressed="false" data-depth-scene><span class="package-figure" aria-hidden="true"><span class="package-model"><i></i><i></i><i></i></span></span><b>Premium</b><div class="pr">₹20,000</div><ul><li>Multi-page 3D website</li><li>Product or menu showcase</li><li>Domain setup help</li></ul></div>
 </div>
-<p class="note" style="margin-top:12px">These are starting prices. The final amount is confirmed with you on WhatsApp.</p>
+<p class="note" style="margin-top:12px">One-time starting prices. We confirm the final quote with you on WhatsApp.</p>
 <div class="nav2"><button class="btn" type="button" id="n1">Next</button></div>
 </div>
 
@@ -202,7 +204,7 @@ function $(i){return document.getElementById(i)}
 function inr(n){return "₹"+Number(n).toLocaleString("en-IN")}
 var hi="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Bhavesh, I saw your website pixel3d.studio.");
 ["wa2","wa3"].forEach(function(i){var e=$(i);e.href=hi;e.target="_blank";e.rel="noopener"});
-var pv=6000,pn="Business",pc=50;
+var pv=12000,pn="Business",pc=50;
 const SUPABASE_URL = "https://xyaovspizvfyphemgbjh.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_B4PJfqxKXXxVQLTnJete8w_LHUfT6-q";
 let enquiryClient;
