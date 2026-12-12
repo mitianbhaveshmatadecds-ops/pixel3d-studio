@@ -218,3 +218,12 @@ footer { padding: 25px 0 83px; border-top: 1px solid var(--border); color: var(-
   .studio-stage, .concept-photo img, .btn, .package-model { transition: none; }
   .package-model { transform: rotateX(20deg) rotateY(-20deg); }
 }
+
+.studio-nav .btn[hidden] { display: none; }
+#order-details-form { margin-top: 0; }
+.order-price-note { margin-top: 12px; }
+.payment-qr-caption { margin: 16px 0 8px; }
+.payment-upi-id { margin: 10px 0 0; }
+.payment-qr-help { margin-top: 10px; }
+.founder-description { margin: 0; }
+.support-description { margin: 8px 0 14px; }

@@ -1,0 +1,2 @@
+# Keep the bundled SDK identical to the published package.
+assets/supabase.js -text -whitespace

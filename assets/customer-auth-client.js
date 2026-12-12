@@ -8,12 +8,13 @@
   const authStorage = 'pixel3d-web-customer-auth-v1';
   const url = 'https://xyaovspizvfyphemgbjh.supabase.co';
   const key = 'sb_publishable_B4PJfqxKXXxVQLTnJete8w_LHUfT6-q';
+  const sdkUrl = new URL('supabase.js?v=2.120.0', document.currentScript.src);
   let client;
   let sdkReady;
 
   function loadSdk() {
     const script = document.createElement('script');
-    script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+    script.src = sdkUrl.href;
     return new Promise((resolve, reject) => {
       script.addEventListener('load', resolve, { once: true });
       script.addEventListener('error', reject, { once: true });
