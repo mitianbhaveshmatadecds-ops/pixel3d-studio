@@ -228,6 +228,11 @@ footer { padding: 25px 0 83px; border-top: 1px solid var(--border); color: var(-
 .founder-description { margin: 0; }
 .support-description { margin: 8px 0 14px; }
 
+.checkout-gate { max-width: 52rem; }
+.checkout-gate h3 { margin: 0 0 .5rem; }
+.checkout-gate .cta { margin: 1rem 0 0; }
+#checkout-status:empty, #checkout-flow[hidden], #checkout-signin-note[hidden], #checkout-retry[hidden] { display: none; }
+
 .concept[data-demo="office"] { --demo-accent: #d4a575; }
 .concept[data-demo="analytics"] { --demo-accent: #4ee2c4; }
 .concept-illustration { aspect-ratio: 16 / 9; display: grid; place-items: center; }

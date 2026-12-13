@@ -1,5 +1,5 @@
 # pixel3d-studio
-Interactive 3D websites for cafés, gyms, jewellery shops and local brands. Portfolio, order flow with UPI partial payment, and five business demos by Bhavesh Matade, Pune.
+Interactive 3D websites for cafés, gyms, jewellery shops and local brands. Portfolio, signed-in checkout and five business demos by Bhavesh Matade, Pune.
 
 # pixel3d.studio 🧊
 
@@ -15,9 +15,9 @@ pixel3d.studio is a freelance web studio by **Bhavesh Matade** (Pune, India). Th
 
 - **Interactive 3D hero** – a rotating 3D cube that visitors can drag and spin, built with pure CSS 3D transforms.
 - **Step-by-step order flow** – clients choose a package, enter their details and pick a payment type in four easy steps.
-- **Flexible payment** – partial payment (50% advance, 50% on delivery) or full payment by UPI. The payment options and QR code appear only after the client clicks **Pay now**.
+- **Signed-in checkout** – customers see prices and payment options after verifying their email.
 - **Pay after demo** – clients can send their order on WhatsApp and pay only after seeing a free demo concept.
-- **Trust section** – 3D flip cards explaining the payment safety, free changes and verified UPI name.
+- **Trust section** – customer support and order tracking information.
 - **Support** – a Google Form for customer queries, plus FAQs.
 - **3D scroll and hover effects** – cards tilt in 3D on hover and slide in as you scroll.
 - **Mobile-first** – designed for phones first, because most customers will open it on mobile.
@@ -55,7 +55,7 @@ Each demo uses sample content and has a button that lets a business owner ask fo
 ## 🚀 Run it locally
 
 1. Download or clone this repository.
-2. Open `index.html` in any modern browser.
+2. Run `python -m http.server 8000 --bind 127.0.0.1`, then open `http://127.0.0.1:8000/` in your browser. The local checkout shows sample pricing after demo sign-in.
 
 No installation or build step is needed.
 
@@ -66,15 +66,9 @@ No installation or build step is needed.
 3. Select the **main** branch and the **/(root)** folder, then click **Save**.
 4. Your site goes live in 1–2 minutes at `https://<your-username>.github.io/<repository-name>/`.
 
-## 📦 Packages offered
+## Packages offered
 
-| Package | Starting price | Includes |
-|---------|----------------|----------|
-| **Starter** | ₹6,000 | 1-page 3D website, WhatsApp button, delivery in 3–4 days |
-| **Business** | ₹12,000 | Up to 4 sections, 3D hero and animations, contact form and Google Maps |
-| **Premium** | ₹20,000 | Multi-page 3D website, product or menu showcase, domain setup help |
-
-Final prices are confirmed with each client before work starts.
+Starter, Business and Premium packages are available in the signed-in checkout. Final quotes are confirmed with each client before the work begins.
 
 ## 🤝 Want a 3D website for your business?
 

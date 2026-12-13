@@ -1,13 +1,17 @@
-var WA="918800002250",UPI="bhaveshmatade951@nyes";
+const WA = "918800002250";
+const customer = window.pixel3dCustomer;
 function $(i){return document.getElementById(i)}
 $("order-details-form").addEventListener("submit", (event) => event.preventDefault());
 function inr(n){return "₹"+Number(n).toLocaleString("en-IN")}
 var hi="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Bhavesh, I saw your website pixel3d.studio.");
 ["wa2","wa3"].forEach(function(i){var e=$(i);e.href=hi;e.target="_blank";e.rel="noopener"});
-var pv=12000,pn="Business",pc=50;
-const SUPABASE_URL = "https://xyaovspizvfyphemgbjh.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_B4PJfqxKXXxVQLTnJete8w_LHUfT6-q";
-let enquiryClient;
+const packageNames = ["Starter", "Business", "Premium"];
+const demoOptions = { prices: { Starter: 5000, Business: 9000, Premium: 15000 } };
+let pv = 0, pn = "Business", pc = 50;
+let checkout;
+let accountId;
+let accountVersion = 0;
+let pendingWhatsApp;
 let enquiryId;
 let enquirySaved = false;
 let ownedEnquiry = false;
@@ -21,8 +25,11 @@ document.querySelectorAll(".st").forEach(function(e,i){e.classList.toggle("on",i
 if(!ns)$("order").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function sum(){
-var n=now(),q="pa="+UPI+"&pn="+encodeURIComponent("Bhavesh Matade")+"&am="+n+"&cu=INR&tn="+encodeURIComponent("pixel3d.studio "+pn);
+if (!checkout) return;
+var n = now();
 $("s0").textContent=pn;$("s1").textContent=inr(pv);$("s2").textContent=inr(n);$("s3").textContent=inr(pv-n);$("amt").textContent=inr(n);
+if (customer.demo) return;
+const q = new URLSearchParams({ pa: checkout.upi_id, pn: checkout.payee, am: n, cu: "INR", tn: "pixel3d.studio " + pn });
 $("upiBtn").href="upi://pay?"+q;$("gp").href="tez://upi/pay?"+q;$("pp").href="phonepe://pay?"+q;$("pm").href="paytmmp://pay?"+q;
 var nm=$("wn").value.trim()||"-",bz=$("wb").value.trim()||"-",dt=$("wm").value.trim()||"-";
 var ref=enquiryId ? "\nOrder reference: "+enquiryId : "";
@@ -35,7 +42,7 @@ function pick(box, update) {
     choice.setAttribute("aria-pressed", String(choice.classList.contains("sel")));
 
     function selectChoice() {
-      if (savingEnquiry || ownedEnquiry) return;
+      if (!checkout || savingEnquiry || ownedEnquiry) return;
       choices.forEach((option) => {
         const selected = option === choice;
         option.classList.toggle("sel", selected);
@@ -54,14 +61,15 @@ function pick(box, update) {
     });
   });
 }
-pick($("pkgs"),function(c){pv=+c.dataset.v;pn=c.dataset.n});
+pick($("pkgs"), (choice) => { pn = choice.dataset.n; pv = checkout.prices[pn]; });
 pick($("pts"),function(c){pc=+c.dataset.pc});
-$("n1").addEventListener("click",function(){sum();show(2)});
+$("n1").addEventListener("click", () => { if (checkout) show(2); });
 function whatsappNumber() {
   return $("wp").value.trim().replace(/[\s()-]/g, "");
 }
 
 $("n2").addEventListener("click", function () {
+  if (!checkout) return;
   if (!$("wn").value.trim() || !$("wb").value.trim()) {
     $("e2").textContent = "Please enter your name and business name.";
     return;
@@ -77,76 +85,48 @@ $("n2").addEventListener("click", function () {
   show(3);
 });
 
-async function saveEnquiry(openWhatsApp) {
-  const customer = window.pixel3dCustomer;
-  const intent = openWhatsApp ? "free_demo" : "pay_now";
-  const details = $("wm").value.trim();
-  const row = {
-    id: enquiryId,
-    customer_name: $("wn").value.trim(),
-    phone: whatsappNumber(),
-    service: pn,
-    message: "Business: " + $("wb").value.trim() + (details ? "\nDetails: " + details : ""),
-    status: "new"
-  };
-
-  if (!checkoutAttempt) {
-    let customerId;
-    if (!customer.demo) {
-      const client = await customer.getClient();
-      const { data, error } = await client.auth.getSession();
-      if (error) throw error;
-      customerId = data.session?.user.id;
-    }
-    checkoutAttempt = { intent, service: pn, price: pv, percent: pc, customerId };
-  }
+async function saveEnquiry(intent) {
+  const attempt = { id: enquiryId, service: pn, price: pv, percent: pc, customerId: accountId, intent };
+  checkoutAttempt ??= attempt;
   if (checkoutAttempt.intent !== intent || checkoutAttempt.service !== pn ||
       checkoutAttempt.percent !== pc || checkoutAttempt.price !== pv) {
     throw new Error("checkout_options_changed");
   }
-
   if (customer.demo) {
-    const email = customer.demoSession();
-    if (email) customer.demoOrders(email, {
-      id: enquiryId, created_at: new Date().toISOString(), service: pn, status: "new",
-      total_amount: pv, verified_paid_amount: 0, payment_percent: pc, order_intent: intent
+    if (customer.demoSession() !== attempt.customerId) throw new Error("checkout_session_changed");
+    customer.demoOrders(attempt.customerId, {
+      id: attempt.id, created_at: new Date().toISOString(), service: attempt.service, status: "new",
+      total_amount: attempt.price, verified_paid_amount: 0, payment_percent: attempt.percent, order_intent: intent
     });
-    return Boolean(email);
+    return;
   }
 
-  if (checkoutAttempt.customerId) {
-    const client = await customer.getClient();
-    const session = await client.auth.getSession();
-    if (session.error || session.data.session?.user.id !== checkoutAttempt.customerId) {
-      throw new Error("checkout_session_changed");
-    }
-    const { data, error } = await client.rpc("create_pixel3d_customer_order", {
-      p_enquiry_id: row.id,
-      p_customer_name: row.customer_name,
-      p_phone: row.phone,
-      p_service: row.service,
-      p_message: row.message,
-      p_payment_percent: pc,
-      p_order_intent: intent,
-      p_total_amount: pv
-    });
-    if (error || data !== enquiryId) throw error || new Error("checkout_id_mismatch");
-    return true;
-  }
+  const details = $("wm").value.trim();
+  const args = {
+    p_enquiry_id: attempt.id,
+    p_customer_name: $("wn").value.trim(),
+    p_phone: whatsappNumber(),
+    p_service: attempt.service,
+    p_message: "Business: " + $("wb").value.trim() + (details ? "\nDetails: " + details : ""),
+    p_payment_percent: attempt.percent,
+    p_order_intent: intent,
+    p_total_amount: attempt.price
+  };
 
-  enquiryClient ??= window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
-  });
-  const { error } = await enquiryClient.from("customer_enquiries").insert(row);
-  if (error && !(error.code === "23505" && error.message?.includes("customer_enquiries_pkey"))) {
-    throw error;
+  const client = await customer.getClient();
+  const { data: session, error: sessionError } = await client.auth.getSession();
+  if (sessionError || !checkout || accountId !== attempt.customerId || session.session?.user.id !== attempt.customerId) {
+    throw new Error("checkout_session_changed");
   }
-  return false;
+  const { data, error } = await client.rpc("create_pixel3d_customer_order", args);
+  if (error || data !== attempt.id) throw error || new Error("checkout_id_mismatch");
 }
 
 async function continueOrder(openWhatsApp) {
-  if (savingEnquiry) return;
-  if (ownedEnquiry && checkoutAttempt.intent !== (openWhatsApp ? "free_demo" : "pay_now")) return;
+  if (!checkout || savingEnquiry) return;
+  const activeAccount = accountId;
+  const intent = openWhatsApp ? "free_demo" : "pay_now";
+  if (ownedEnquiry && checkoutAttempt.intent !== intent) return;
   enquiryId ??= crypto.randomUUID();
   sum();
   const status = $("enquiry-status");
@@ -156,37 +136,46 @@ async function continueOrder(openWhatsApp) {
   status.textContent = "";
 
   // Open the tab on the click so an awaited save cannot trigger a popup blocker.
-  const demo = window.pixel3dCustomer.demo;
-  const draft = openWhatsApp && !demo ? window.open("about:blank", "_blank") : null;
-  if (draft) draft.opener = null;
+  const draft = openWhatsApp && !customer.demo ? window.open("about:blank", "_blank") : null;
+  if (draft) {
+    draft.opener = null;
+    pendingWhatsApp = draft;
+  }
+  const sameAccount = () => checkout && accountId === activeAccount && enquiryId === checkoutAttempt?.id;
 
   if (!enquirySaved) {
     savingEnquiry = true;
     $("n3").disabled = $("wo").disabled = $("payment-back").disabled = true;
     status.textContent = "Saving your enquiry...";
     try {
-      ownedEnquiry = await saveEnquiry(openWhatsApp);
+      await saveEnquiry(intent);
+      if (!sameAccount()) return;
+      ownedEnquiry = true;
       enquirySaved = true;
     } catch (error) {
       if (draft && !draft.closed) draft.close();
+      if (pendingWhatsApp === draft) pendingWhatsApp = undefined;
+      if (!sameAccount()) return;
       console.error("Enquiry save failed", error?.code || error?.name);
       status.textContent = error?.message === "checkout_options_changed" || error?.message === "checkout_session_changed"
         ? "Please restore your original selections, or reload to start a new checkout."
         : "Could not save your enquiry. Please try again.";
       return;
     } finally {
-      savingEnquiry = false;
-      $("n3").disabled = ownedEnquiry && checkoutAttempt.intent !== "pay_now";
-      $("wo").disabled = ownedEnquiry && checkoutAttempt.intent !== "free_demo";
-      $("payment-back").disabled = ownedEnquiry;
+      if (sameAccount()) {
+        savingEnquiry = false;
+        $("n3").disabled = ownedEnquiry && intent !== "pay_now";
+        $("wo").disabled = ownedEnquiry && intent !== "free_demo";
+        $("payment-back").disabled = ownedEnquiry;
+      }
     }
     status.textContent = "";
   }
 
-  if (demo) {
+  if (customer.demo) {
     status.textContent = "Preview order saved. No payment or WhatsApp message was sent.";
     if (ownedEnquiry) {
-      link.href = "dashboard.html";
+      link.href = customer.route("dashboard.html");
       link.removeAttribute("target");
       link.textContent = "Open my dashboard";
       link.hidden = false;
@@ -196,6 +185,7 @@ async function continueOrder(openWhatsApp) {
 
   if (openWhatsApp) {
     if (draft && !draft.closed) {
+      pendingWhatsApp = undefined;
       draft.location.replace(orderUrl);
     } else {
       link.href = orderUrl;
@@ -206,8 +196,7 @@ async function continueOrder(openWhatsApp) {
   }
 
   $("payment-dashboard-note").hidden = !ownedEnquiry;
-  const image = $("qrimg");
-  if (!image.src) image.src = image.dataset.src;
+  $("qrimg").src = checkout.qr_data;
   show(4);
 }
 
@@ -221,63 +210,169 @@ $("wp").addEventListener("input", function () {
 });
 $("wm").addEventListener("input",sum);
 $("cp").addEventListener("click",function(){
+if (!checkout?.upi_id) return;
 var b=this;
-try{navigator.clipboard.writeText(UPI).then(function(){b.textContent="Copied!"},function(){b.textContent="Copy it from above"})}catch(e){b.textContent="Copy it from above"}
+try{navigator.clipboard.writeText(checkout.upi_id).then(function(){b.textContent="Copied!"},function(){b.textContent="Copy it from above"})}catch(e){b.textContent="Copy it from above"}
 setTimeout(function(){b.textContent="Copy UPI ID"},2500);
 });
-window.addEventListener("DOMContentLoaded", async () => {
-  const customer = window.pixel3dCustomer;
-  const accountLinks = ["customer-create-link", "customer-signin-link", "customer-dashboard-link",
-    "checkout-signin-link", "checkout-dashboard-link", "payment-dashboard-link"];
-  for (const id of accountLinks) $(id).href = customer.route($(id).getAttribute("href"));
+function showAccountLinks(signedIn) {
+  $("customer-create-link").hidden = signedIn;
+  $("customer-signin-link").hidden = signedIn;
+  $("checkout-signin-note").hidden = signedIn;
+  $("customer-dashboard-link").hidden = !signedIn;
+  $("checkout-dashboard-note").hidden = !signedIn;
+}
 
-  function showAccountLinks(signedIn) {
-    $("customer-create-link").hidden = signedIn;
-    $("customer-signin-link").hidden = signedIn;
-    $("checkout-signin-note").hidden = signedIn;
-    $("customer-dashboard-link").hidden = !signedIn;
-    $("checkout-dashboard-note").hidden = !signedIn;
+function resetCheckout() {
+  $("checkout-flow").hidden = true;
+  $("checkout-retry").hidden = true;
+  if (pendingWhatsApp && !pendingWhatsApp.closed) pendingWhatsApp.close();
+  pendingWhatsApp = checkout = accountId = enquiryId = checkoutAttempt = whatsappOrderUrl = undefined;
+  enquirySaved = ownedEnquiry = savingEnquiry = false;
+  pn = "Business";
+  pc = 50;
+  pv = 0;
+
+  $("order-details-form").reset();
+  $("wp").removeAttribute("aria-invalid");
+  $("payment-dashboard-note").hidden = true;
+  $("enquiry-whatsapp-link").hidden = true;
+  $("enquiry-whatsapp-link").setAttribute("target", "_blank");
+  $("enquiry-whatsapp-link").textContent = "Open WhatsApp";
+  $("qrimg").removeAttribute("src");
+  $("cp").textContent = "Copy UPI ID";
+  $("n3").disabled = $("wo").disabled = $("payment-back").disabled = false;
+  for (const id of ["upiBtn", "gp", "pp", "pm", "shot", "enquiry-whatsapp-link"]) $(id).removeAttribute("href");
+  for (const id of ["checkout-status", "e2", "enquiry-status", "payment-upi-id", "payment-payee", "s0", "s1", "s2", "s3", "amt"]) $(id).textContent = "";
+  for (const card of document.querySelectorAll("#pkgs .pk, #pts .pk")) {
+    const selected = card.dataset.n === pn || Number(card.dataset.pc) === pc;
+    card.classList.toggle("sel", selected);
+    card.setAttribute("aria-pressed", String(selected));
+    const price = card.querySelector(".pr");
+    if (price) price.textContent = "";
   }
+  show(1, true);
+}
 
-  function refreshDemoLinks() {
-    showAccountLinks(Boolean(customer.demoSession()));
+function revealCheckout(id, options) {
+  accountId = id;
+  checkout = options;
+  pv = options.prices[pn];
+  for (const card of document.querySelectorAll("#pkgs .pk")) {
+    card.querySelector(".pr").textContent = inr(options.prices[card.dataset.n]);
   }
+  $("payment-upi-id").textContent = options.upi_id || "";
+  $("payment-payee").textContent = options.payee || "";
+  $("checkout-status").textContent = "";
+  $("checkout-retry").hidden = true;
+  sum();
+  $("checkout-flow").hidden = false;
+}
 
+function validOptions(options) {
+  return options && packageNames.every((name) =>
+    Number.isSafeInteger(options.prices?.[name]) && options.prices[name] > 0) &&
+    /^[\w.-]+@[\w.-]+$/.test(options.upi_id) &&
+    typeof options.payee === "string" && options.payee.trim() &&
+    /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(options.qr_data);
+}
+
+const accountLinks = ["customer-create-link", "customer-signin-link", "customer-dashboard-link",
+  "checkout-create-link", "checkout-signin-link", "checkout-dashboard-link", "payment-dashboard-link"];
+for (const id of accountLinks) $(id).href = customer.route($(id).getAttribute("href"));
+
+async function initializeCheckout() {
   if (customer.demo) {
-    refreshDemoLinks();
-    window.addEventListener("pageshow", refreshDemoLinks);
+    function refreshDemo() {
+      const email = customer.demoSession();
+      if (checkout && email === accountId) return;
+      resetCheckout();
+      showAccountLinks(Boolean(email));
+      if (email) revealCheckout(email, demoOptions);
+    }
+    refreshDemo();
+    window.addEventListener("pageshow", refreshDemo);
     return;
   }
 
-  try {
-    const { auth } = await customer.getClient();
-    let accountCheck = 0;
-    async function verifyAccount(session) {
-      const check = ++accountCheck;
-      if (!session) {
+  const client = await customer.getClient();
+  async function verifyAccount(session) {
+    const version = ++accountVersion;
+    if (!session || accountId !== session.user.id) resetCheckout();
+    if (!session) {
+      showAccountLinks(false);
+      return;
+    }
+    const alreadyLoaded = Boolean(checkout);
+    if (!alreadyLoaded) {
+      showAccountLinks(false);
+      $("checkout-status").textContent = "Checking your account...";
+    }
+
+    let verified = false;
+    try {
+      const { data, error } = await client.auth.getUser();
+      if (version !== accountVersion) return;
+      const user = data?.user;
+      if (error || user?.id !== session.user.id || !user.email_confirmed_at) {
+        resetCheckout();
         showAccountLinks(false);
         return;
       }
-      try {
-        const { data, error } = await auth.getUser();
-        if (check === accountCheck) showAccountLinks(!error && Boolean(data?.user?.email));
-      } catch {
-        if (check === accountCheck) showAccountLinks(false);
+      verified = true;
+      showAccountLinks(true);
+      if (alreadyLoaded) {
+        $("checkout-flow").hidden = false;
+        return;
+      }
+      $("checkout-status").textContent = "Loading your plans...";
+      const { data: options, error: loadError } = await client.rpc("get_pixel3d_checkout_options");
+      if (version !== accountVersion) return;
+      if (loadError || !validOptions(options)) throw loadError || new Error("invalid_checkout_options");
+      revealCheckout(user.id, options);
+    } catch {
+      if (version !== accountVersion) return;
+      resetCheckout();
+      showAccountLinks(verified);
+      $("checkout-status").textContent = "Checkout is temporarily unavailable. Please try again.";
+      $("checkout-retry").hidden = false;
+    }
+  }
+
+  async function refreshSession() {
+    const { data, error } = await client.auth.getSession();
+    await verifyAccount(error ? null : data?.session);
+  }
+
+  client.auth.onAuthStateChange((event, session) => {
+    if (!session) {
+      void verifyAccount(null);
+    } else if (["INITIAL_SESSION", "SIGNED_IN", "USER_UPDATED"].includes(event)) {
+      if (accountId !== session.user.id) {
+        ++accountVersion;
+        resetCheckout();
+        showAccountLinks(false);
+      }
+      if (event !== "SIGNED_IN" || accountId !== session.user.id) {
+        // Read the account outside the auth event callback.
+        const scheduled = accountVersion;
+        window.setTimeout(() => {
+          if (scheduled === accountVersion) void verifyAccount(session);
+        }, 0);
       }
     }
-    auth.onAuthStateChange((event, session) => {
-      if (!session) void verifyAccount(null);
-      else if (event === "INITIAL_SESSION" || event === "SIGNED_IN") {
-        window.setTimeout(() => void verifyAccount(session), 0);
-      }
-    });
-    window.addEventListener("pageshow", async (event) => {
-      if (!event.persisted) return;
-      const { data, error } = await auth.getSession();
-      void verifyAccount(error ? null : data?.session);
-    });
-  } catch {
-    showAccountLinks(false);
-  }
+  });
+  $("checkout-retry").addEventListener("click", () => void refreshSession());
+  window.addEventListener("pageshow", (event) => {
+    if (!event.persisted) return;
+    $("checkout-flow").hidden = true;
+    void refreshSession();
+  });
+}
+
+show(1, true);
+void initializeCheckout().catch(() => {
+  resetCheckout();
+  showAccountLinks(false);
+  $("checkout-status").textContent = "Checkout is temporarily unavailable. Refresh to try again.";
 });
-sum();show(1,true);
