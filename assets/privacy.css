@@ -1,0 +1,42 @@
+/* Privacy notice only */
+.privacy-page .privacy-layout {
+  width: min(760px, calc(100% - 32px));
+  padding-block: clamp(32px, 6vw, 64px);
+}
+
+.privacy-page .privacy-intro { margin-bottom: clamp(24px, 5vw, 38px); }
+.privacy-page h1 {
+  margin-bottom: 12px;
+  font-size: clamp(2.25rem, 7vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -.05em;
+}
+
+.privacy-page .privacy-intro p,
+.privacy-page .privacy-card p,
+.privacy-page .privacy-list { margin-bottom: .75em; color: var(--muted); }
+
+.privacy-page .privacy-card {
+  margin-top: 16px;
+  padding: clamp(16px, 4vw, 30px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.privacy-page .privacy-requests { border-color: var(--hero-frame); box-shadow: var(--shadow); }
+.privacy-page .privacy-card h2 { margin-bottom: 12px; font-size: clamp(1.28rem, 4vw, 1.65rem); }
+.privacy-page .privacy-card :is(p, ul):last-child { margin-bottom: 0; }
+.privacy-page .privacy-card a:not(.btn) { color: var(--accent); overflow-wrap: anywhere; }
+.privacy-page .privacy-card strong { color: var(--text); }
+.privacy-page .privacy-list { padding-inline-start: 1.35em; }
+.privacy-page .privacy-list li + li { margin-top: .5em; }
+
+.privacy-page .privacy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.privacy-page footer { padding-bottom: 25px; }
