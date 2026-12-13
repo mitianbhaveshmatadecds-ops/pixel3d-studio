@@ -1,11 +1,11 @@
 # pixel3d-studio
-Interactive 3D websites for cafés, gyms, jewellery shops and local brands. Portfolio, order flow with UPI partial payment, and 3 live 3D demos by Bhavesh Matade, Pune.
+Interactive 3D websites for cafés, gyms, jewellery shops and local brands. Portfolio, order flow with UPI partial payment, and five business demos by Bhavesh Matade, Pune.
 
 # pixel3d.studio 🧊
 
 **Interactive 3D websites for cafés, gyms, jewellery shops, coaching classes and local brands.**
 
-pixel3d.studio is a freelance web studio by **Bhavesh Matade** (Pune, India). This repository contains the studio's portfolio and order website, plus three live 3D demo websites that show what a business can get.
+pixel3d.studio is a freelance web studio by **Bhavesh Matade** (Pune, India). This repository contains the studio's portfolio and order website, plus five business demos that show what a business can get.
 
 > Your website, now in 3D. Look premium, stand out from competitors and get more enquiries.
 
@@ -30,6 +30,8 @@ pixel3d.studio is a freelance web studio by **Bhavesh Matade** (Pune, India). Th
 | ☕ **Brew & Bean Café** | A rotating 3D coffee cup, menu cards and a visit section | `cafe.html` |
 | 🏋️ **IronPulse Fitness** | A rotating 3D dumbbell, membership plans and trainers | `gym.html` |
 | 💎 **Aurum Jewels** | A 3D gold ring with a spinning diamond, collections and sparkles | `jewellery.html` |
+| **Northline Workplace** | Small-office and corporate site with workplace services and a project enquiry | `office.html` |
+| **Business Analytics / Admin Panel** | Sample enquiry charts, date filters, pipeline and activity | `analytics.html` |
 
 Each demo uses sample content and has a button that lets a business owner ask for a similar website.
 
