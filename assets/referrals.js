@@ -97,7 +97,7 @@
     showConsent();
   }
 
-  window.pixel3dReferrals = Object.freeze({ setAccount, incoming, clear });
+  window.pixel3dReferrals = Object.freeze({ setAccount, incoming, clear, enabled: () => Boolean(account) });
   restore();
   window.addEventListener("hashchange", receive);
   window.addEventListener("pageshow", event => {
@@ -158,6 +158,15 @@
       "One reward per new customer. We automatically apply one 5% discount per future order. Discounts can’t be combined.",
       "हर नए ग्राहक के लिए एक बार छूट मिलेगी। अगले ऑर्डर पर एक 5% की छूट अपने आप लागू होगी। दो छूट एक साथ नहीं मिलेंगी।"
     );
+    // During rollout, a guest cannot be promised a reward before the server confirms availability.
+    if (!account && !window.pixel3dCustomer?.demo) {
+      title.textContent = account === null ? tr("Invite a business", "बिज़नेस को आमंत्रित करें")
+        : tr("Referrals are not available yet", "रेफ़रल अभी उपलब्ध नहीं हैं");
+      explain.textContent = account === null
+        ? tr("Sign in to check referral availability and see your rewards.", "रेफ़रल की उपलब्धता और अपने रिवॉर्ड देखने के लिए लॉग इन करें।")
+        : tr("You can still explore our work and request a free demo.", "आप हमारे डेमो देख सकते हैं और फ़्री डेमो माँग सकते हैं।");
+      limits.textContent = "";
+    }
     login.textContent = tr("Sign in", "साइन इन करें");
     signup.textContent = tr("Create an account", "खाता बनाएँ");
     login.hidden = signup.hidden = account !== null;

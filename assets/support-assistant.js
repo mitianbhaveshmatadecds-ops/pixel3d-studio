@@ -170,6 +170,11 @@
     message(question, true);
     const row = topic ? topics.find(item => item[0] === topic) : match(question);
     const hinglish = /\b(?:hai|hain|ho|kya|kyu|kaise|kese|karu|kare|karne|karo|khud|milta|milega|milegi|kitna|kitni|chh?oot|mujhe|dost|kab|agle|chalega|lagega|hoga|pe|par|bhi|nahi|nhi)\b/i.test(question);
+    if (row?.[0] === 'referral' && !window.pixel3dReferrals?.enabled() && !window.pixel3dCustomer?.demo) {
+      message(local('Open Refer a business to check whether rewards are available for your account.',
+        'रिवॉर्ड की उपलब्धता देखने के लिए बिज़नेस को रेफ़र करें खोलें।'), false, row);
+      return;
+    }
     if (row) message(hinglish && row[7] ? row[7] : local(row[4], row[5]), false, row);
     else message(local('I can help with Pixel3D services, demos and orders. For anything else, ask the studio directly.', 'मैं Pixel3D की सेवाओं, डेमो और ऑर्डर में मदद कर सकता हूँ। दूसरे सवालों के लिए स्टूडियो से बात करें।'), false, topics.find(item => item[0] === 'help'));
   }
@@ -189,7 +194,7 @@
     message(local('Hi! How can I help with your website? Try a question below, or write in English or Hinglish.', 'नमस्ते! वेबसाइट के बारे में क्या जानना चाहते हैं? नीचे चुनें या अपना सवाल लिखें।'));
     const choices = find('.ph-choices');
     choices.replaceChildren();
-    for (const [key, en, hi] of [['demo','Free demo','मुफ़्त डेमो'], ['price','Pricing','कीमत'], ['delivery','Delivery time','कितना समय'], ['tracking','Track order','ऑर्डर देखें'], ['referral','5% referral','5% रेफ़रल छूट']]) {
+    for (const [key, en, hi] of [['demo','Free demo','मुफ़्त डेमो'], ['price','Pricing','कीमत'], ['delivery','Delivery time','कितना समय'], ['tracking','Track order','ऑर्डर देखें'], ['referral','Referrals','रेफ़रल']]) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.textContent = local(en, hi);
