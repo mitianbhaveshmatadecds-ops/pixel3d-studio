@@ -12,6 +12,8 @@
   const liveStatus = byId('status');
   const refreshButton = byId('refresh');
   const signOutButton = byId('signout');
+  const rewardsPanel = byId('rewards');
+  let rewardRequest = 0;
   const date = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
   const currency = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
   const states = {
@@ -47,10 +49,50 @@
     return element;
   }
 
+  function projectProgress(status) {
+    // The API supplies the current status only. Mark one stage without inferring a history.
+    const normal = ['new', 'contacted', 'approved', 'completed'];
+    const ended = ['rejected', 'cancelled'].includes(status);
+    const stages = ended ? ['new', status] : normal.includes(status) ? normal : [status];
+    const section = node('div', '', 'project-progress');
+    const caption = node('h4', 'Project progress');
+    const list = node('ol');
+    for (const key of stages) {
+      const [label, state] = Object.hasOwn(states, key) ? states[key] : ['Status pending', 'pending'];
+      const step = node('li', label);
+      if (status === key) {
+        step.setAttribute('aria-current', 'step');
+        step.dataset.state = state;
+      }
+      list.append(step);
+    }
+    section.append(caption, list);
+    return section;
+  }
+
+  function documentButton(order) {
+    const button = node('button', 'Download pro forma PDF', 'dashboard-button dashboard-button-primary');
+    button.type = 'button';
+    const owner = user;
+    button.addEventListener('click', () => {
+      if (!owner || owner !== user || disposed || account.hidden || !button.isConnected) return;
+      try {
+        window.pixel3dOrderDocument.download(order, customer.demo);
+      } catch {
+        errorPanel.textContent = 'Couldn’t prepare your PDF. Refresh your orders and try again.';
+        errorPanel.hidden = false;
+      }
+    });
+    return button;
+  }
+
   function renderOrder(order) {
     const amount = Number(order.total_amount);
     const paid = Number(order.verified_paid_amount);
     const price = currency.format(amount);
+    // The RPC returns an already-discounted total. Never use a current reward to reprice an old order.
+    const discount = Number.isSafeInteger(order.discount_amount) && order.discount_amount > 0
+      ? order.discount_amount : 0;
     const [status, orderState] = Object.hasOwn(states, order.status) ? states[order.status] : ['Status pending', 'pending'];
     let payment = ['Payment pending', 'unpaid'];
     if (amount > 0 && paid >= amount) payment = ['Paid and verified', 'paid'];
@@ -76,20 +118,36 @@
     const fields = [
       ['Requested', Number.isNaN(timestamp.getTime()) ? '—' : date.format(timestamp)],
       ['Payment plan', order.payment_percent === 50 ? '50% advance' : 'Full payment'],
-      ['Package price', price],
+      ...(discount ? [
+        ['Original price', currency.format(amount + discount)],
+        ['5% referral discount', currency.format(-discount), 'order-discount'],
+        ['Net amount', price]
+      ] : [['Package price', price]]),
       ['Verified paid', currency.format(paid)],
-      ['Remaining at package price', currency.format(Math.max(0, amount - paid))]
+      [discount ? 'Remaining balance' : 'Remaining at package price', currency.format(Math.max(0, amount - paid))]
     ];
-    for (const [label, value] of fields) {
-      const field = node('div');
+    for (const [label, value, className] of fields) {
+      const field = node('div', '', className);
       field.append(node('dt', label), node('dd', value));
       details.append(field);
     }
-    const support = node('a', 'Ask about this order', 'dashboard-order-label');
+    const actions = node('div', '', 'dashboard-order-actions');
+    if (['new', 'contacted', 'approved', 'completed'].includes(order.status)) {
+      actions.append(documentButton(order));
+    }
+    if (order.status === 'completed') {
+      const review = node('a', 'Leave a review', 'dashboard-button dashboard-button-secondary');
+      review.href = 'https://docs.google.com/forms/d/e/1FAIpQLSco8E2rV7oG68THCnPIv5wqGMVuSjpUgcycPOZLmRsHj-XaeA/viewform?usp=header';
+      review.target = '_blank';
+      review.rel = 'noopener noreferrer';
+      actions.append(review);
+    }
+    const support = node('a', 'Ask about this order', 'dashboard-help-link');
     support.href = 'https://wa.me/918800002250?text=' + encodeURIComponent('Hi, I need help with Pixel3D Studio order ' + order.id + '.');
     support.target = '_blank';
     support.rel = 'noopener';
-    card.append(heading, details, support);
+    actions.append(support);
+    card.append(heading, projectProgress(order.status), details, actions);
     return card;
   }
 
@@ -101,8 +159,39 @@
     byId('paid-total').textContent = currency.format(orders.reduce((sum, order) => sum + Number(order.verified_paid_amount), 0));
   }
 
+  function hideRewards() {
+    ++rewardRequest;
+    rewardsPanel.hidden = true;
+    byId('rewards-available').textContent = '';
+    byId('rewards-pending').textContent = '';
+  }
+
+  async function refreshRewards(owner) {
+    hideRewards();
+    const request = rewardRequest;
+    try {
+      let summary;
+      if (customer.demo) {
+        if (customer.demoSession() !== owner.email) return;
+        summary = window.pixel3dDemoRewards?.summary(owner.email);
+      } else {
+        const { data, error } = await client.rpc('get_pixel3d_referral_summary');
+        if (error) return;
+        summary = data;
+      }
+      if (disposed || user !== owner || request !== rewardRequest || !summary) return;
+      if (![summary.available, summary.pending].every((n) => Number.isSafeInteger(n) && n >= 0)) return;
+      byId('rewards-available').textContent = String(summary.available);
+      byId('rewards-pending').textContent = String(summary.pending);
+      rewardsPanel.hidden = false;
+    } catch {
+      // Older installations can still show orders without the optional rewards RPC.
+    }
+  }
+
   function clearAccount() {
     user = undefined;
+    hideRewards();
     byId('name').textContent = '';
     byId('email').textContent = '';
     byId('arrival').hidden = true;
@@ -118,12 +207,17 @@
     busy = true;
     refreshButton.disabled = true;
     errorPanel.hidden = true;
+    void refreshRewards(user);
     try {
       let orders;
       if (customer.demo) {
         orders = [...customer.demoOrders(user.email), ...sampleOrders];
       } else {
-        const { data, error } = await client.rpc('list_pixel3d_customer_orders');
+        let result = await client.rpc('list_pixel3d_customer_orders_v2');
+        if (['PGRST202', '42883'].includes(result.error?.code)) {
+          result = await client.rpc('list_pixel3d_customer_orders');
+        }
+        const { data, error } = result;
         if (error || !Array.isArray(data)) throw new Error('Dashboard unavailable');
         orders = data;
       }
@@ -176,8 +270,8 @@
           const verified = await client.auth.getUser();
           if (verified.error) throw verified.error;
           user = verified.data.user;
-          client.auth.onAuthStateChange((event) => {
-            if (event === 'SIGNED_OUT') clearAccount();
+          client.auth.onAuthStateChange((event, session) => {
+            if (event === 'SIGNED_OUT' || (user && session?.user?.id !== user.id)) clearAccount();
           });
         }
       }

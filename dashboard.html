@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="View your Pixel3D Studio orders and payment updates.">
   <meta name="robots" content="noindex">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://xyaovspizvfyphemgbjh.supabase.co; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://xyaovspizvfyphemgbjh.supabase.co; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="assets/mark.svg">
   <title>Customer dashboard · Pixel3D Studio</title>
   <script src="assets/experience.js"></script>
   <link rel="stylesheet" href="assets/studio.css?v=hero-fit">
@@ -13,12 +14,17 @@
   <link rel="stylesheet" href="assets/customer-auth.css">
   <link rel="stylesheet" href="assets/customer-dashboard.css">
   <script src="assets/customer-auth-client.js?v=local-sdk" defer></script>
-  <script src="assets/customer-dashboard.js?v=2" defer></script>
+  <script src="assets/referral-demo.js" defer></script>
+  <script src="assets/order-document.js?v=rewards" defer></script>
+  <script src="assets/customer-dashboard.js?v=rewards" defer></script>
+  <link rel="stylesheet" href="assets/account-plus.css?v=rewards">
+  <script defer src="assets/language.js"></script>
 </head>
 <body class="customer-auth customer-dashboard" data-auth-page="dashboard">
   <header class="auth-top">
     <div class="auth-top-inner">
-      <a class="logo" href="index.html" aria-label="Pixel3D Studio home"><span class="logo-mark" aria-hidden="true"></span>pixel3d<span>.studio</span></a>
+      <a class="logo" href="index.html" aria-label="Pixel3D Studio home"><img width="30" height="32" src="assets/mark.svg" alt="">Pixel3D<span>Studio</span></a>
+      <button class="lang" type="button" data-lang>हिंदी</button>
       <button class="theme-toggle" type="button" data-theme-toggle hidden><span data-theme-label>Dark mode</span></button>
     </div>
   </header>
@@ -87,12 +93,21 @@
             <p id="dashboard-email"></p>
             <button class="dashboard-button dashboard-button-secondary" id="dashboard-signout" type="button">Sign out</button>
           </section>
+          <section class="dashboard-panel dashboard-side-panel dashboard-rewards" id="dashboard-rewards" aria-labelledby="dashboard-rewards-title" hidden>
+            <h2 id="dashboard-rewards-title">Referral rewards</h2>
+            <dl>
+              <div><dt>Available 5% rewards</dt><dd id="dashboard-rewards-available"></dd></div>
+              <div><dt>Pending referrals</dt><dd id="dashboard-rewards-pending"></dd></div>
+            </dl>
+            <a class="dashboard-help-link" href="index.html#refer" data-dashboard-route>View referral details <span aria-hidden="true">↗</span></a>
+          </section>
           <section class="dashboard-panel dashboard-side-panel dashboard-support" aria-labelledby="dashboard-support-title">
             <h2 id="dashboard-support-title">Need help?</h2>
             <p>Include your order reference when you contact the studio about an order or payment.</p>
             <a href="index.html#support">Contact support <span aria-hidden="true">↗</span></a>
             <a href="privacy.html#requests">Privacy and data requests <span aria-hidden="true">→</span></a>
             <a href="index.html#work">Explore website demos <span aria-hidden="true">↗</span></a>
+            <a href="index.html#refer" data-dashboard-route>Refer a business <span aria-hidden="true">↗</span></a>
           </section>
         </aside>
       </div>

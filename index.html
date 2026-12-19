@@ -1,60 +1,112 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://xyaovspizvfyphemgbjh.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; media-src 'self'; img-src 'self' data:; connect-src https://xyaovspizvfyphemgbjh.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>pixel3d.studio – 3D websites by Bhavesh Matade</title>
+<title>Pixel3D Studio — Interactive websites &amp; apps in Pune</title>
+<meta name="description" content="Explore 3D websites, shops, QR menus, dashboards and mobile apps by Pixel3D Studio in Pune. Request a free homepage demo.">
+<link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/mark.svg">
 <script src="assets/experience.js"></script>
-<link rel="stylesheet" href="assets/studio.css?v=business-checkout">
+<link rel="stylesheet" href="assets/studio.css?v=agency">
 <link rel="stylesheet" href="assets/experience.css">
+<link rel="stylesheet" href="assets/agency.css">
+<link rel="stylesheet" href="assets/community.css">
+<link rel="stylesheet" href="assets/support-assistant.css">
+<script defer src="assets/sculpture.js"></script>
 </head>
-<body>
-<header class="top" id="top">
-<div class="wrap">
-<nav class="studio-nav" aria-label="Main">
-  <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"></span>pixel3d<span>.studio</span></a>
-  <div class="nav-actions">
-    <button class="theme-toggle" type="button" data-theme-toggle hidden><span data-theme-label>Dark mode</span></button>
-    <a class="btn ghost" href="signup.html" id="customer-create-link">Create an account</a>
-    <a class="btn ghost" href="login.html" id="customer-signin-link">Sign in</a>
-    <a class="btn ghost" href="dashboard.html" id="customer-dashboard-link" hidden>My dashboard</a>
-    <a class="btn" href="#order">Order now</a>
-  </div>
-</nav>
-<div class="hero">
-<div>
-<span class="pill">By Bhavesh Matade · Pune</span>
-<h1><span class="hero-line">Aapki website,</span> <span class="hero-line">ab <span class="grad">3D</span> me</span></h1>
-<p class="lead">Interactive 3D websites for local brands, small offices, cafés, gyms and jewellery shops. Look premium, get more enquiries.</p>
-<div class="cta"><a class="btn" href="#order">Order your website</a><a class="btn ghost" href="#work">See concepts</a></div>
-<div class="trust">Free demo available · Sign in to see plans</div>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" width="0" height="0" aria-hidden="true"><defs>
+<symbol id="brand" viewBox="0 0 40 42"><path fill="#7950ff" d="m20 0 18 10.5-18 10.4L2 10.5Z"/><path fill="#4d29ce" d="M2 13.5 19 23.3V42L2 32.2Z"/><path fill="#916cff" d="M38 13.5 21 23.3v8.2l10-5.8v4.9l-10 5.8V42l17-9.8Z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14.2A9 9 0 0 1 9.8 3.1 9 9 0 1 0 20.8 14.2Z"/></symbol>
+<symbol id="move" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18M6 9l-3 3 3 3m12-6 3 3-3 3M9 6l3-3 3 3M9 18l3 3 3-3"/></symbol>
+<symbol id="bubble" viewBox="0 0 24 24"><path d="M20.9 11.5a9.2 9.2 0 0 1-9.4 9L7 19.6l-5 1.5 1.5-4.8A9.2 9.2 0 1 1 20.9 11.5Z"/><path d="M8 10.5h.1m7.7 0h.1M9 14.5q3 2.7 6 0"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m7 4 13 8-13 8Z"/></symbol>
+<symbol id="insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.8" r=".5"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 22c4-5 8-9 8-13a8 8 0 1 0-16 0c0 4 4 8 8 13Z"/><circle cx="12" cy="9" r="2.6"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12 1v22M1 12h22M4.3 4.3l15.4 15.4m0-15.4L4.3 19.7" stroke-width="3"/></symbol>
+</defs></svg>
+<header class="mast">
+<nav class="wrap bar" aria-label="Main">
+<a class="wordmark" href="#top"><svg class="glyph g-brand" aria-hidden="true"><use href="#brand"/></svg> Pixel3D <span>Studio</span></a>
+<div class="navlist" id="site-menu">
+<a href="#work">Work</a><a href="#services">Services</a><a href="#how">Process</a><a href="#learn">Tech Reels</a><a href="#support">Support</a>
+<a class="ref-nav" href="#refer">Refer a business</a>
+<a href="login.html" id="customer-signin-link">Sign in</a>
 </div>
-<figure class="studio-scene" data-depth-scene>
-  <div class="studio-stage">
-    <div class="studio-artwork">
-      <img class="studio-photo" src="assets/studio-hero.jpg?v=showcase" width="1536" height="1024" alt="A floating desktop browser and phone displaying a 3D architectural website concept" fetchpriority="high">
-    </div>
-  </div>
+<div class="actions">
+<button class="lang" type="button" data-lang aria-label="Switch to Hindi">हिंदी</button>
+<button class="round theme" type="button" data-theme-toggle hidden><svg class="glyph g-moon" aria-hidden="true"><use href="#moon"/></svg> <svg class="glyph g-sun" aria-hidden="true"><use href="#sun"/></svg> <span class="sr" data-theme-label>Dark mode</span></button>
+<a class="enter" href="signup.html" id="customer-create-link">Create account <svg class="glyph g-external" aria-hidden="true"><use href="#external"/></svg></a>
+<a class="enter" href="dashboard.html" id="customer-dashboard-link" hidden>Dashboard <svg class="glyph g-external" aria-hidden="true"><use href="#external"/></svg></a>
+<button class="hamburger" type="button" aria-label="Menu" aria-controls="site-menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</div>
+</nav>
+</header>
+<main>
+<div class="intro">
+<div class="wrap spread">
+<div class="intro-copy">
+<div class="eyebrow"><svg class="glyph g-spark" aria-hidden="true"><use href="#spark"/></svg> Design &amp; development studio</div>
+<h1>We build <br>digital <br><em>experiences.</em></h1>
+<p class="intro-note">Interactive 3D websites, online stores and apps for businesses in Pune and beyond.</p>
+<div class="intro-buttons"><a href="#order" class="btn" data-demo-request>Get Free Demo <svg class="glyph g-arrow" aria-hidden="true"><use href="#arrow"/></svg></a><a href="#work" class="btn ghost">Explore Our Work <svg class="glyph g-down" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</div>
+<figure class="sculpture">
+<div class="orbital">
+<div class="ground"></div>
+<img class="sculpt-preview" src="assets/knot.webp" alt="" width="1100" height="946">
+<canvas id="sculpture" width="1100" height="946" tabindex="0" aria-label="Interactive violet 3D sculpture. Drag or use arrow keys to rotate."></canvas>
+</div>
+<figcaption><svg class="glyph g-move" aria-hidden="true"><use href="#move"/></svg> Drag to rotate</figcaption>
 </figure>
 </div>
 </div>
-</header>
+<div class="wrap body-flow">
+<section id="work">
+<div class="block-head"><div><div class="eyebrow"><svg class="glyph g-spark" aria-hidden="true"><use href="#spark"/></svg> Portfolio</div><h2>Selected work<span>.</span></h2></div>
+<div class="carousel-controls"><button type="button" class="round" data-prev aria-label="Previous demo"><svg class="glyph g-left" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="round" data-next aria-label="Next demo"><svg class="glyph g-arrow" aria-hidden="true"><use href="#arrow"/></svg></button></div></div>
+<div class="showcase" tabindex="0" role="region" aria-label="Interactive sample websites">
+<a class="project" href="cafe.html"><div class="project-img"><img src="assets/cafe-interior.jpg" alt="A cappuccino by the café window" width="860" height="536"><span>Open demo <svg class="glyph g-external" aria-hidden="true"><use href="#external"/></svg></span></div><div class="project-info"><div><h3>Brew &amp; Bean Café</h3><p>Café · Interactive menu</p></div><svg class="glyph g-external" aria-hidden="true"><use href="#external"/></svg></div></a>
+<a class="project" href="gym.html"><div class="project-img"><img src="assets/gym-interior.jpg" alt="Barbell in a strength studio" width="860" height="536"><span>Open demo <svg class="glyph g-external" aria-hidden="true"><use href="#external"/></svg></span></div><div class="project-info"><div><h3>IronPulse Fitness</h3><p>Fitness · Memberships</p></div><svg class="glyph g-external" aria-hidden="true"><use href="#external"/></svg></div></a>
+<a class="project" href="jewellery.html"><div class="project-img"><img src="assets/jewellery-still-life.jpg" alt="A gold ring on velvet and stone" width="860" height="536"><span>Open demo <svg class="glyph g-external" aria-hidden="true"><use href="#external"/></svg></span></div><div class="project-info"><div><h3>Aurum Jewels</h3><p>Jewellery · Catalogue</p></div><svg class="glyph g-external" aria-hidden="true"><use href="#external"/></svg></div></a>
+<a class="project" href="office.html"><div class="project-img"><img src="assets/office-screen.webp" alt="Office website preview" loading="lazy" width="860" height="536"><span>Open demo <svg class="glyph g-external" aria-hidden="true"><use href="#external"/></svg></span></div><div class="project-info"><div><h3>Northline Workplace</h3><p>Corporate · Enquiries</p></div><svg class="glyph g-external" aria-hidden="true"><use href="#external"/></svg></div></a>
+<a class="project" href="analytics.html"><div class="project-img"><img src="assets/analytics-screen.webp" alt="Analytics dashboard preview" loading="lazy" width="860" height="536"><span>Open demo <svg class="glyph g-external" aria-hidden="true"><use href="#external"/></svg></span></div><div class="project-info"><div><h3>Business Analytics</h3><p>Admin panel · Reports</p></div><svg class="glyph g-external" aria-hidden="true"><use href="#external"/></svg></div></a>
 
-<main class="wrap">
-<div class="stats">
-<div class="stat"><b>3D</b><span>Interactive hero</span></div>
-<div class="stat"><b>3–4 days</b><span>Fast delivery</span></div>
-<div class="stat"><b>100%</b><span>Mobile-friendly</span></div>
-<div class="stat"><b>Free</b><span>Demo concept</span></div>
 </div>
+<div class="work-info"><p>Interactive studio concepts. All business names and data are samples.</p><a href="#order" data-demo-request>Get a demo for your business <svg class="glyph g-external" aria-hidden="true"><use href="#external"/></svg></a></div>
+<div id="client-work" data-no-i18n hidden></div>
+</section>
+<section id="services">
+<div class="eyebrow"><svg class="glyph g-spark" aria-hidden="true"><use href="#spark"/></svg> Services</div>
+<div class="split"><div><h2>What we build<span>.</span></h2><p class="sub">Choose a service to see what’s included and discuss your project.</p></div><div class="service-list">
+<details class="service" open><summary><small>01</small>Interactive 3D websites<span aria-hidden="true"></span></summary><p>A mobile-friendly website with 3D visuals, contact forms and WhatsApp enquiries.</p><div><a href="https://wa.me/918800002250" data-service="0" target="_blank" rel="noopener noreferrer">Discuss on WhatsApp <svg class="glyph g-external" aria-hidden="true"><use href="#external"/></svg></a><a href="cafe.html">Explore demo <svg class="glyph g-arrow" aria-hidden="true"><use href="#arrow"/></svg></a></div></details>
+<details class="service" ><summary><small>02</small>E-commerce websites<span aria-hidden="true"></span></summary><p>A searchable product catalogue, cart and checkout tailored to your shop.</p><div><a href="https://wa.me/918800002250" data-service="1" target="_blank" rel="noopener noreferrer">Discuss on WhatsApp <svg class="glyph g-external" aria-hidden="true"><use href="#external"/></svg></a><a href="jewellery.html">View catalogue <svg class="glyph g-arrow" aria-hidden="true"><use href="#arrow"/></svg></a></div></details>
+<details class="service" ><summary><small>03</small>Restaurant QR menus<span aria-hidden="true"></span></summary><p>A scannable menu with categories, item details and mobile ordering options.</p><div><a href="https://wa.me/918800002250" data-service="2" target="_blank" rel="noopener noreferrer">Discuss on WhatsApp <svg class="glyph g-external" aria-hidden="true"><use href="#external"/></svg></a><a href="cafe.html#menu">View menu concept <svg class="glyph g-arrow" aria-hidden="true"><use href="#arrow"/></svg></a></div></details>
+<details class="service" ><summary><small>04</small>Business admin dashboards<span aria-hidden="true"></span></summary><p>Track enquiries, orders and activity with charts and filters built around your workflow.</p><div><a href="https://wa.me/918800002250" data-service="3" target="_blank" rel="noopener noreferrer">Discuss on WhatsApp <svg class="glyph g-external" aria-hidden="true"><use href="#external"/></svg></a><a href="analytics.html">Explore demo <svg class="glyph g-arrow" aria-hidden="true"><use href="#arrow"/></svg></a></div></details>
+<details class="service" ><summary><small>05</small>Custom mobile apps<span aria-hidden="true"></span></summary><p>Plan the customer journey, prototype the key screens and build a mobile app for your business.</p><div><a href="https://wa.me/918800002250" data-service="4" target="_blank" rel="noopener noreferrer">Discuss on WhatsApp <svg class="glyph g-external" aria-hidden="true"><use href="#external"/></svg></a></div></details>
+
+</div></div>
+</section>
+<section id="how">
+<div class="eyebrow"><svg class="glyph g-spark" aria-hidden="true"><use href="#spark"/></svg> Process</div><h2>From brief to launch<span>.</span></h2>
+<div class="flow-steps">
+<article><b>01</b><h3>Tell us your idea</h3><p>Sign in, choose a website package and tell us what your business needs.</p></article>
+<article><b>02</b><h3>See a free demo</h3><p>Choose the pay-after-demo option to review a homepage concept before paying.</p></article>
+<article><b>03</b><h3>Approve and go live</h3><p>Most websites take 3–4 days once work starts. Small changes are free for 7 days after delivery.</p></article>
+</div>
+</section>
 
 <section id="order" class="wz">
-<h2>Order your website</h2>
+<div class="eyebrow"><svg class="glyph g-spark" aria-hidden="true"><use href="#spark"/></svg> Website plans</div><h2>Get your free demo<span>.</span></h2>
 <div class="card checkout-gate" id="checkout-signin-note">
 <h3>Sign in to see pricing and payment options</h3>
 <p>Choose a package, request a free demo and track your order from your account.</p>
-<div class="cta"><a class="btn" href="login.html" id="checkout-signin-link">Sign in</a><a class="btn ghost" href="signup.html" id="checkout-create-link">Create an account</a></div>
+<div class="cta"><a class="btn" href="login.html?next=order" id="checkout-signin-link">Sign in</a><a class="btn ghost" href="signup.html?next=order" id="checkout-create-link">Create an account</a></div>
 </div>
 <p class="note" id="checkout-status" role="status"></p>
 <button class="btn alt" id="checkout-retry" type="button" hidden>Retry loading plans</button>
@@ -62,6 +114,7 @@
 <p class="note" id="checkout-dashboard-note" hidden>Track new orders in <a href="dashboard.html" id="checkout-dashboard-link">My dashboard</a>.</p>
 <div class="steps" id="steps"><div class="st">1 Package</div><div class="st">2 Details</div><div class="st">3 Payment</div><div class="st">4 Pay</div></div>
 
+<p id="referral-saving" hidden>Your 5% referral discount is applied automatically.</p>
 <div class="panel" id="p1">
 <h3 class="ph">Choose your package</h3>
 <div class="pkg" id="pkgs">
@@ -80,7 +133,7 @@
 <label>Your name<input id="wn" autocomplete="name" maxlength="100" placeholder="e.g. Rahul Sharma"></label>
 <label>Business name and type<input id="wb" maxlength="120" placeholder="e.g. Sai Café, Pune"></label>
 <label>WhatsApp number<input id="wp" type="tel" autocomplete="tel" required aria-describedby="e2"></label>
-<label>What do you need? (optional)<textarea id="wm" maxlength="1800" placeholder="Colours, features, deadline…"></textarea></label>
+<label>What do you need? (optional)<textarea id="wm" maxlength="1800" placeholder="Colours, features, deadline…"></textarea></label><div id="referral-consent" hidden></div>
 </form></div>
 <p class="err" id="e2" role="status"></p>
 <div class="nav2"><button class="btn alt" type="button" data-go="1">Back</button><button class="btn" type="button" id="n2">Next</button></div>
@@ -92,8 +145,9 @@
 <div class="pk sel" role="button" tabindex="0" data-pc="50"><b>Partial payment</b><p class="note">Pay 50% now and 50% on delivery.</p></div>
 <div class="pk" role="button" tabindex="0" data-pc="100"><b>Full payment</b><p class="note">Pay 100% now.</p></div>
 </div>
-<div class="sum"><div><span>Package</span><b id="s0"></b></div><div><span>Package total</span><b id="s1"></b></div><div class="now"><span>Pay now</span><span id="s2"></span></div><div><span>Balance on delivery</span><b id="s3"></b></div></div>
+<div class="sum"><div><span>Package</span><b id="s0"></b></div><div id="list-row" hidden><span>Original price</span><b id="list-price"></b></div><div id="discount-row" hidden><span>5% referral discount</span><b id="discount-price"></b></div><div><span>Package total</span><b id="s1"></b></div><div class="now"><span>Pay now</span><span id="s2"></span></div><div><span>Balance on delivery</span><b id="s3"></b></div></div>
 <div class="stack"><button class="btn" type="button" id="n3">Pay now</button><button class="btn alt" type="button" id="wo">Order first, pay after free demo</button></div>
+<button id="demo-advance" class="btn alt" type="button" hidden>Demo only · Simulate a verified advance</button>
 <p class="note" id="enquiry-status" role="status"></p>
 <a class="note" id="enquiry-whatsapp-link" target="_blank" rel="noopener" hidden>Open WhatsApp</a>
 <div class="nav2"><button class="btn alt" type="button" id="payment-back" data-go="2">Back</button></div>
@@ -116,82 +170,34 @@
 </div>
 </section>
 
-<section id="trust">
-<h2>Why you can trust me</h2>
-<p class="sub">I’m a new studio, so every client gets my personal attention.</p>
-<div class="promise-grid">
-  <details class="promise"><summary>Free demo</summary><p>Request a preview of your 3D homepage concept from your account.</p></details>
-  <details class="promise"><summary>Order tracking</summary><p>See your order progress in My dashboard after signing in.</p></details>
-  <details class="promise"><summary>Direct studio support</summary><p>Ask Bhavesh about your project using the support section below.</p></details>
-  <details class="promise"><summary>Free changes</summary><p>Small changes are free for 7 days after delivery. Support on WhatsApp, call and email.</p></details>
+
+<section id="learn">
+<div class="block-head"><div><div class="eyebrow"><svg class="glyph g-spark" aria-hidden="true"><use href="#spark"/></svg> Tech education</div><h2>Pixel3D Tech Explained<span>.</span></h2></div><a class="social" href="https://www.instagram.com/pixel3d.stdio/" target="_blank" rel="noopener noreferrer"><svg class="glyph g-insta" aria-hidden="true"><use href="#insta"/></svg> @pixel3d.stdio <svg class="glyph g-external" aria-hidden="true"><use href="#external"/></svg></a></div>
+<div class="reels">
+<a class="reel" data-reel="verify" href="assets/reels/verify.mp4"><img src="assets/reels/verify.webp" alt="" width="480" height="854" loading="lazy"><div><span>Hinglish · 1 min</span><h3>How does email verification work?</h3><b><svg class="glyph g-play" aria-hidden="true"><use href="#play"/></svg> Play Reel</b></div></a>
+<a class="reel" data-reel="signup" href="assets/reels/signup.mp4"><img src="assets/reels/signup.webp" alt="" width="480" height="854" loading="lazy"><div><span>Hinglish · 1 min</span><h3>What happens when you sign up?</h3><b><svg class="glyph g-play" aria-hidden="true"><use href="#play"/></svg> Play Reel</b></div></a>
+<a class="reel" data-reel="click" href="assets/reels/click.mp4"><img src="assets/reels/click.webp" alt="" width="480" height="854" loading="lazy"><div><span>English · 1 min</span><h3>What happens when you click a website?</h3><b><svg class="glyph g-play" aria-hidden="true"><use href="#play"/></svg> Play Reel</b></div></a>
+
 </div>
 </section>
-
-<section id="services">
-<h2>What you get</h2>
-<p class="sub">Everything your business needs to look premium online.</p>
-<div class="grid c3">
-<div class="card"><div class="ico">3D</div><h3>3D hero section</h3><p>An eye-catching interactive first screen that makes visitors stop and look.</p></div>
-<div class="card"><div class="ico">M</div><h3>Mobile-friendly</h3><p>Smooth on every phone, because most customers will open it on mobile.</p></div>
-<div class="card"><div class="ico">W</div><h3>WhatsApp enquiries</h3><p>A button that sends customers straight to your WhatsApp. No enquiry lost.</p></div>
-</div>
+<dialog id="player" aria-label="Tech Reel"><button type="button" aria-label="Close video" class="round close-player">×</button><video controls playsinline preload="none"></video></dialog>
+<section id="reviews">
+<div class="eyebrow"><svg class="glyph g-spark" aria-hidden="true"><use href="#spark"/></svg> Customer reviews</div>
+<div class="feedback"><div><h2>Worked with us<span>?</span></h2><p>Share your experience with the studio. Reviews are checked against completed projects and published only with permission.</p></div>
+<a class="btn ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSco8E2rV7oG68THCnPIv5wqGMVuSjpUgcycPOZLmRsHj-XaeA/viewform?usp=header" target="_blank" rel="noopener noreferrer">Leave a review <svg class="glyph g-external" aria-hidden="true"><use href="#external"/></svg></a></div>
+<div id="review-list" data-no-i18n hidden></div>
 </section>
-
-<section id="work">
-<h2>Sample concepts</h2>
-<p class="sub">A few styles I can build for you. Want one for your business? Order below.</p>
-<div class="grid c3 concept-grid">
-  <article class="card concept" data-demo="cafe">
-    <a class="concept-photo" href="cafe.html" aria-label="View the Brew &amp; Bean Café demo"><img src="assets/cafe-interior.jpg" alt="A ceramic cappuccino cup by a café window" width="1448" height="1086" loading="lazy"></a>
-    <div class="concept-content"><h3>Brew &amp; Bean Café</h3><p>A warm café demo with a 3D coffee scene and a seasonal menu.</p><a class="concept-link" href="cafe.html">View 3D demo <span aria-hidden="true">↗</span></a></div>
-  </article>
-  <article class="card concept" data-demo="gym">
-    <a class="concept-photo" href="gym.html" aria-label="View the IronPulse Fitness demo"><img src="assets/gym-interior.jpg" alt="A strength studio with a loaded barbell and weight rack" width="1672" height="941" loading="lazy"></a>
-    <div class="concept-content"><h3>IronPulse Fitness</h3><p>A strength studio with a 3D weight scene, memberships and trainers.</p><a class="concept-link" href="gym.html">View 3D demo <span aria-hidden="true">↗</span></a></div>
-  </article>
-  <article class="card concept" data-demo="jewellery">
-    <a class="concept-photo" href="jewellery.html" aria-label="View the Aurum Jewels demo"><img src="assets/jewellery-still-life.jpg" alt="A gold ring displayed on a stone plinth and plum velvet" width="1672" height="941" loading="lazy"></a>
-    <div class="concept-content"><h3>Aurum Jewels</h3><p>A fine jewellery catalogue with a depth effect and product photography.</p><a class="concept-link" href="jewellery.html">View 3D demo <span aria-hidden="true">↗</span></a></div>
-  </article>
-  <article class="card concept" data-demo="office">
-    <a class="concept-photo concept-illustration concept-office" href="office.html" aria-label="View the Northline Workplace corporate demo">
-      <span class="concept-building" aria-hidden="true"><i></i><i></i><i></i></span>
-    </a>
-    <div class="concept-content"><h3>Northline Workplace</h3><p>A small-office and corporate website with workplace services and a project enquiry.</p><a class="concept-link" href="office.html">View corporate demo <span aria-hidden="true">↗</span></a></div>
-  </article>
-  <article class="card concept" data-demo="analytics">
-    <a class="concept-photo concept-illustration concept-analytics" href="analytics.html" aria-label="View the Business Analytics admin panel demo">
-      <span class="concept-chart" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-    </a>
-    <div class="concept-content"><h3>Business Analytics / Admin Panel</h3><p>Explore sample enquiry charts, pipeline activity and date filters in an interactive dashboard.</p><a class="concept-link" href="analytics.html">View admin panel demo <span aria-hidden="true">↗</span></a></div>
-  </article>
-</div>
-</section>
-
-<section id="how">
-<h2>How it works</h2>
-<p class="sub">Simple process, no confusion.</p>
-<div class="grid c3">
-<div class="card"><div class="ico">1</div><h3>Send your details</h3><p>Choose a package and fill your details in the order steps.</p></div>
-<div class="card"><div class="ico">2</div><h3>Get a free demo</h3><p>See a preview of your 3D homepage concept.</p></div>
-<div class="card"><div class="ico">3</div><h3>Go live</h3><p>You approve, I deliver and publish your website on time.</p></div>
-</div>
-</section>
-
+<section id="refer" aria-label="Refer a business" hidden></section>
 <section id="about">
-<div class="card about">
-<div class="av" aria-hidden="true">BM</div>
-<div><h2>Hi, I’m Bhavesh Matade</h2><p class="sub founder-description">I’m a Cyber and Digital Science student from Pune who builds modern 3D websites for local businesses. My promise: honest pricing, on-time delivery and a website you’ll be proud to share.</p></div>
-</div>
+<div class="founder"><div class="monogram" aria-hidden="true">BM</div><div><h2>Hi, I’m Bhavesh Matade</h2><p>I run Pixel3D Studio in Pune and study Cyber and Digital Science. I work directly with you from the first demo to launch.</p></div></div>
 </section>
-
 <section id="support">
-<h2>Support</h2>
+<div class="eyebrow"><svg class="glyph g-spark" aria-hidden="true"><use href="#spark"/></svg> Support</div><h2>Have a question<span>?</span></h2>
 <p class="sub">Help before and after your website goes live.</p>
 <span class="hrs">Support hours: Mon–Sat, 10 AM–8 PM IST</span>
 <div class="pay">
 <div class="card">
-<h3>Queries and feedback</h3>
+<h3>Queries and feedback</h3><button class="inline-action" type="button" data-support-open aria-haspopup="dialog">Ask Pixel <svg class="glyph g-bubble" aria-hidden="true"><use href="#bubble"/></svg></button>
 <p class="note support-description">Question about your order, payment or website? Fill the support form and I will contact you on WhatsApp.</p>
 <div class="stack">
 <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSewStGAQg-xygyHXctmrRWy2IAws3zTGCxs-IqTeZ10FgzGcA/viewform?usp=header">Customer Query / Support</a>
@@ -209,21 +215,27 @@
 </section>
 
 <section id="contact">
-<h2>Contact us</h2>
+<h2>Contact us<span>.</span></h2>
 <p class="sub">Questions? Reach out directly.</p>
 <div class="contact">
 <a href="tel:+918800002250"><small>Call</small><b>+91 88000 02250</b></a>
-<a id="wa2" href="#"><small>WhatsApp</small><b>Chat now</b></a>
+<a id="wa2" href="https://wa.me/918800002250"><small>WhatsApp</small><b>Chat now</b></a>
 <a href="mailto:mitianbhaveshmatadecds@gmail.com"><small>Email</small><b>mitianbhaveshmatadecds@gmail.com</b></a>
 </div>
 </section>
+
+</div>
 </main>
-
-<footer>© pixel3d.studio · Made by Bhavesh Matade, Pune · <a class="note" href="privacy.html">Privacy notice</a></footer>
-<a class="fab" id="wa3" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
-
+<footer><div class="wrap endbar"><span>© Pixel3D Studio · Pune</span><a href="privacy.html">Privacy notice</a><a href="#refer">Refer a business</a><a href="https://www.instagram.com/pixel3d.stdio/" target="_blank" rel="noopener noreferrer">@pixel3d.stdio</a><a href="#top">Back to top ↑</a></div></footer>
+<button type="button" class="ask-pixel" data-support-open aria-haspopup="dialog"><svg class="glyph g-bubble" aria-hidden="true"><use href="#bubble"/></svg> <span>Ask Pixel</span></button>
 <script defer src="assets/supabase.js?v=2.120.0"></script>
 <script defer src="assets/customer-auth-client.js?v=local-sdk"></script>
-<script defer src="assets/order-checkout.js?v=business-demos"></script>
+<script defer src="assets/language.js"></script>
+<script defer src="assets/referral-demo.js"></script>
+<script defer src="assets/referrals.js?v=5"></script>
+<script defer src="assets/order-checkout.js?v=ref5"></script>
+<script defer src="assets/public-work.js"></script>
+<script defer src="assets/agency.js"></script>
+<script defer src="assets/support-assistant.js"></script>
 </body>
 </html>

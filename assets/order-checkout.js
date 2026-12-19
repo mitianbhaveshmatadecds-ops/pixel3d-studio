@@ -4,12 +4,22 @@ function $(i){return document.getElementById(i)}
 $("order-details-form").addEventListener("submit", (event) => event.preventDefault());
 function inr(n){return "₹"+Number(n).toLocaleString("en-IN")}
 var hi="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Bhavesh, I saw your website pixel3d.studio.");
-["wa2","wa3"].forEach(function(i){var e=$(i);e.href=hi;e.target="_blank";e.rel="noopener"});
+["wa2"].forEach(function(i){var e=$(i);e.href=hi;e.target="_blank";e.rel="noopener"});
 const packageNames = ["Starter", "Business", "Premium"];
 const demoOptions = { prices: { Starter: 5000, Business: 9000, Premium: 15000 } };
 let pv = 0, pn = "Business", pc = 50;
 let checkout;
 let accountId;
+let referral = null;
+function savingFor(name) {
+  return referral?.available > 0 ? Math.round(checkout.prices[name] / 20) : 0;
+}
+function netPrice(name) { return checkout.prices[name] - savingFor(name); }
+function setRewards(value) {
+  referral = value;
+  window.pixel3dReferrals?.setAccount(value);
+}
+
 let accountVersion = 0;
 let pendingWhatsApp;
 let enquiryId;
@@ -27,12 +37,17 @@ if(!ns)$("order").scrollIntoView({behavior:"smooth",block:"start"});
 function sum(){
 if (!checkout) return;
 var n = now();
+const saved = savingFor(pn);
+$("list-row").hidden = $("discount-row").hidden = !saved;
+$("list-price").textContent = inr(pv + saved);
+$("discount-price").textContent = "−" + inr(saved);
 $("s0").textContent=pn;$("s1").textContent=inr(pv);$("s2").textContent=inr(n);$("s3").textContent=inr(pv-n);$("amt").textContent=inr(n);
 if (customer.demo) return;
 const q = new URLSearchParams({ pa: checkout.upi_id, pn: checkout.payee, am: n, cu: "INR", tn: "pixel3d.studio " + pn });
 $("upiBtn").href="upi://pay?"+q;$("gp").href="tez://upi/pay?"+q;$("pp").href="phonepe://pay?"+q;$("pm").href="paytmmp://pay?"+q;
 var nm=$("wn").value.trim()||"-",bz=$("wb").value.trim()||"-",dt=$("wm").value.trim()||"-";
 var ref=enquiryId ? "\nOrder reference: "+enquiryId : "";
+if (saved) ref += "\nReferral discount (5%): " + inr(saved) + "\nNet package total: " + inr(pv);
 whatsappOrderUrl="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Bhavesh, I want to order a 3D website.\n\nPackage: "+pn+" ("+inr(pv)+")\nName: "+nm+"\nBusiness: "+bz+"\nDetails: "+dt+""+ref+"\n\nI will pay after I see the free demo.");
 $("shot").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Bhavesh, I have made the payment for my 3D website.\n\nPackage: "+pn+"\nName: "+nm+"\nBusiness: "+bz+"\nAmount paid: "+inr(n)+(pc<100?" (50% advance)":" (full payment)")+""+ref+"\n\nI am sharing the screenshot here.");
 }
@@ -61,7 +76,7 @@ function pick(box, update) {
     });
   });
 }
-pick($("pkgs"), (choice) => { pn = choice.dataset.n; pv = checkout.prices[pn]; });
+pick($("pkgs"), (choice) => { pn = choice.dataset.n; pv = netPrice(pn); });
 pick($("pts"),function(c){pc=+c.dataset.pc});
 $("n1").addEventListener("click", () => { if (checkout) show(2); });
 function whatsappNumber() {
@@ -87,6 +102,7 @@ $("n2").addEventListener("click", function () {
 
 async function saveEnquiry(intent) {
   const attempt = { id: enquiryId, service: pn, price: pv, percent: pc, customerId: accountId, intent };
+  const code = window.pixel3dReferrals?.incoming() || null;
   checkoutAttempt ??= attempt;
   if (checkoutAttempt.intent !== intent || checkoutAttempt.service !== pn ||
       checkoutAttempt.percent !== pc || checkoutAttempt.price !== pv) {
@@ -94,20 +110,23 @@ async function saveEnquiry(intent) {
   }
   if (customer.demo) {
     if (customer.demoSession() !== attempt.customerId) throw new Error("checkout_session_changed");
-    customer.demoOrders(attempt.customerId, {
+    window.pixel3dDemoRewards.place(attempt.customerId, {
       id: attempt.id, created_at: new Date().toISOString(), service: attempt.service, status: "new",
-      total_amount: attempt.price, verified_paid_amount: 0, payment_percent: attempt.percent, order_intent: intent
-    });
+      total_amount: attempt.price, verified_paid_amount: 0, payment_percent: attempt.percent, order_intent: intent,
+      discount_amount: savingFor(attempt.service)
+    }, code);
+    if (code) $("demo-advance").hidden = false;
     return;
   }
 
   const details = $("wm").value.trim();
+  const baseMessage = "Business: " + $("wb").value.trim() + (details ? "\nDetails: " + details : "");
   const args = {
     p_enquiry_id: attempt.id,
     p_customer_name: $("wn").value.trim(),
     p_phone: whatsappNumber(),
     p_service: attempt.service,
-    p_message: "Business: " + $("wb").value.trim() + (details ? "\nDetails: " + details : ""),
+    p_message: baseMessage,
     p_payment_percent: attempt.percent,
     p_order_intent: intent,
     p_total_amount: attempt.price
@@ -118,7 +137,9 @@ async function saveEnquiry(intent) {
   if (sessionError || !checkout || accountId !== attempt.customerId || session.session?.user.id !== attempt.customerId) {
     throw new Error("checkout_session_changed");
   }
-  const { data, error } = await client.rpc("create_pixel3d_customer_order", args);
+  if (referral) args.p_referral_code = code;
+  const rpc = referral ? "create_pixel3d_customer_order_v2" : "create_pixel3d_customer_order";
+  const { data, error } = await client.rpc(rpc, args);
   if (error || data !== attempt.id) throw error || new Error("checkout_id_mismatch");
 }
 
@@ -152,12 +173,20 @@ async function continueOrder(openWhatsApp) {
       if (!sameAccount()) return;
       ownedEnquiry = true;
       enquirySaved = true;
+      window.pixel3dReferrals?.clear();
+      if (referral) window.pixel3dReferrals?.setAccount({
+        ...referral, first_order: false, available: Math.max(0, referral.available - 1)
+      });
     } catch (error) {
       if (draft && !draft.closed) draft.close();
       if (pendingWhatsApp === draft) pendingWhatsApp = undefined;
       if (!sameAccount()) return;
       console.error("Enquiry save failed", error?.code || error?.name);
-      status.textContent = error?.message === "checkout_options_changed" || error?.message === "checkout_session_changed"
+      status.textContent = error?.message === "referral_unavailable"
+        ? "This invite is not valid for this order. Go back and untick the referral code."
+        : error?.message === "checkout_price_changed"
+        ? "Your price has changed. Reload and review the new total before paying."
+        : error?.message === "checkout_options_changed" || error?.message === "checkout_session_changed"
         ? "Please restore your original selections, or reload to start a new checkout."
         : "Could not save your enquiry. Please try again.";
       return;
@@ -200,6 +229,12 @@ async function continueOrder(openWhatsApp) {
   show(4);
 }
 
+$("demo-advance").addEventListener("click", () => {
+  if (!customer.demo || !ownedEnquiry) return;
+  window.pixel3dDemoRewards.advance(accountId, enquiryId);
+  $("demo-advance").hidden = true;
+  $("enquiry-status").textContent = "Demo advance verified. Sign in as the referrer in this tab to see 5% off.";
+});
 $("n3").addEventListener("click", () => continueOrder(false));
 $("wo").addEventListener("click", () => continueOrder(true));
 document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){show(+b.dataset.go)})});
@@ -224,6 +259,9 @@ function showAccountLinks(signedIn) {
 }
 
 function resetCheckout() {
+  setRewards(null);
+  $("referral-saving").hidden = $("demo-advance").hidden = true;
+  $("list-price").textContent = $("discount-price").textContent = "";
   $("checkout-flow").hidden = true;
   $("checkout-retry").hidden = true;
   if (pendingWhatsApp && !pendingWhatsApp.closed) pendingWhatsApp.close();
@@ -254,12 +292,21 @@ function resetCheckout() {
   show(1, true);
 }
 
-function revealCheckout(id, options) {
+function revealCheckout(id, options, rewards) {
+  setRewards(rewards);
   accountId = id;
   checkout = options;
-  pv = options.prices[pn];
+  pv = netPrice(pn);
+  $("referral-saving").hidden = !savingFor(pn);
   for (const card of document.querySelectorAll("#pkgs .pk")) {
-    card.querySelector(".pr").textContent = inr(options.prices[card.dataset.n]);
+    const name = card.dataset.n;
+    const price = card.querySelector(".pr");
+    price.textContent = inr(netPrice(name));
+    if (savingFor(name)) {
+      const original = document.createElement("del");
+      original.textContent = inr(options.prices[name]);
+      price.prepend(original);
+    }
   }
   $("payment-upi-id").textContent = options.upi_id || "";
   $("payment-payee").textContent = options.payee || "";
@@ -288,7 +335,7 @@ async function initializeCheckout() {
       if (checkout && email === accountId) return;
       resetCheckout();
       showAccountLinks(Boolean(email));
-      if (email) revealCheckout(email, demoOptions);
+      if (email) revealCheckout(email, demoOptions, window.pixel3dDemoRewards.summary(email));
     }
     refreshDemo();
     window.addEventListener("pageshow", refreshDemo);
@@ -329,7 +376,15 @@ async function initializeCheckout() {
       const { data: options, error: loadError } = await client.rpc("get_pixel3d_checkout_options");
       if (version !== accountVersion) return;
       if (loadError || !validOptions(options)) throw loadError || new Error("invalid_checkout_options");
-      revealCheckout(user.id, options);
+      const rewardResult = await client.rpc("get_pixel3d_referral_summary");
+      if (version !== accountVersion) return;
+      const rewards = rewardResult.data;
+      const unavailable = ["PGRST202","42883"].includes(rewardResult.error?.code);
+      if (!unavailable && (rewardResult.error || !Number.isSafeInteger(rewards?.available) ||
+          rewards.available < 0 || !/^PX-[A-Z0-9]{10}$/.test(rewards.code))) {
+        throw new Error("reward_status_unavailable");
+      }
+      revealCheckout(user.id, options, unavailable ? false : rewards);
     } catch {
       if (version !== accountVersion) return;
       resetCheckout();

@@ -1,0 +1,157 @@
+#refer .invite-card {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 4vw, 66px);
+  padding: clamp(24px, 4vw, 50px);
+  border-radius: 25px;
+  border: 1px solid var(--border);
+  background: radial-gradient(ellipse at 92% 100%, var(--tint), transparent 72%), var(--mist);
+}
+
+#refer .invite-kicker {
+  display: flex;
+  align-items: center;
+  gap: .65em;
+  margin-bottom: 14px;
+  font-size: .78rem;
+  font-weight: 800;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .09em;
+}
+
+#refer .invite-kicker::before {
+  content: "↗";
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--bg);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 15px;
+}
+
+#refer .invite-title {
+  margin: 0;
+  max-width: 24ch;
+  font-size: clamp(1.6rem, 2.7vw, 2.45rem);
+  letter-spacing: -.043em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+#refer .invite-description, #refer .invite-message {
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 13px 0 0;
+  font-size: 1rem;
+}
+
+#refer .invite-controls, #refer .invite-intro { min-width: 0; }
+#refer .invite-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  padding: clamp(18px, 2.6vw, 30px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 12px 32px rgb(44 29 98 / 6%);
+}
+#refer .invite-message, #refer .invite-limits {
+  font-size: .875rem;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 12px 0 0;
+  overflow-wrap: anywhere;
+}
+#refer .invite-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: .82rem;
+  font-weight: 750;
+  margin-bottom: 15px;
+}
+#refer .invite-counts span {
+  border-radius: 999px;
+  padding: 6px 14px;
+  background: var(--mist);
+}
+#refer .invite-counts .invite-ready { color: var(--mint-text); background: var(--mint-bg); }
+#refer .invite-redeem {
+  color: var(--accent);
+  font-size: 1.05rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -6px 0 10px;
+}
+#refer .invite-redeem:hover { text-decoration: underline; }
+#refer .invite-url {
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 12px;
+  border-radius: 13px;
+  padding: 13px 16px;
+  font: 500 .92rem/1.4 Manrope, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  text-overflow: ellipsis;
+}
+#refer .invite-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+#refer .invite-buttons :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: .8em 1.35em;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  font-weight: 750;
+  font-size: .94rem;
+  line-height: 1.35;
+  background: var(--bg);
+  color: var(--text);
+}
+#refer .invite-buttons .invite-primary { background: var(--primary); color: white; border-color: transparent; }
+#refer .invite-buttons .invite-primary:hover { background: #4c21c1; }
+#refer .invite-buttons .invite-secondary:hover { color: var(--accent); border-color: currentColor; }
+#refer :is(.invite-title, .invite-kicker):lang(hi) { letter-spacing: 0; line-height: 1.33; }
+
+#referral-consent label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--mist);
+  color: var(--text);
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+#referral-consent input[type="checkbox"] {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  margin: 2px 0 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+#referral-consent strong { color: var(--accent); }
+
+@media (max-width: 770px) {
+  #refer .invite-card { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  #refer .invite-title { max-width: none; }
+  #refer .invite-buttons :is(a, button) { padding-inline: 1.15em; }
+  #refer .invite-description { font-size: .93rem; }
+}
+@media (max-width: 470px) {
+  #refer .invite-buttons { width: 100%; }
+  #refer .invite-buttons :is(a, button) { width: 100%; }
+  #refer .invite-card { padding: 20px; }
+}

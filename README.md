@@ -1,84 +1,31 @@
-# pixel3d-studio
-Interactive 3D websites for cafés, gyms, jewellery shops and local brands. Portfolio, signed-in checkout and five business demos by Bhavesh Matade, Pune.
+# Pixel3D Studio
 
-# pixel3d.studio 🧊
+Interactive websites and apps by Bhavesh Matade in Pune, India. The public site uses HTML, CSS and JavaScript on GitHub Pages. Supabase handles customer authentication and signed-in order operations.
 
-**Interactive 3D websites for cafés, gyms, jewellery shops, coaching classes and local brands.**
+## Local preview
 
-pixel3d.studio is a freelance web studio by **Bhavesh Matade** (Pune, India). This repository contains the studio's portfolio and order website, plus five business demos that show what a business can get.
+Run `python -m http.server 8176 --bind 127.0.0.1` from this directory. Open [the homepage](http://127.0.0.1:8176/) or [the dashboard with sample orders](http://127.0.0.1:8176/dashboard.html?preview=1).
 
-> Your website, now in 3D. Look premium, stand out from competitors and get more enquiries.
+On loopback, default demo sign-in uses `customer@example.com` and the sample code `123456`. Use one tab to keep the demo session. Both checkout options save a local sample. They do not submit a real order or start payment. Ordinary contact, social and feedback links still go to external services. Avoid sharing a localhost invite with a client because it only works on the same computer.
 
----
+## Site guide
 
-## ✨ What this website does
+- The homepage has a draggable WebGL sculpture, a static fallback image, reduced motion support, mobile navigation and a light or dark theme. Hindi and English controls cover the main page, checkout, login, signup and customer dashboard. The concept sites, privacy notice and PDF estimate are in English.
+- The five interactive examples are Brew & Bean Café, IronPulse Fitness, Aurum Jewels, Northline Workplace and Business Analytics. These use sample content. The service menu covers 3D websites, e-commerce, restaurant QR menus, business dashboards and mobile apps.
+- Tech Explained plays three studio videos on demand. The social link points to [@pixel3d.stdio](https://www.instagram.com/pixel3d.stdio/).
+- Ask Pixel matches English, Hinglish and Hindi questions to studio FAQ answers on the device. It cannot read customer accounts, contact people or confirm payments. Chat clears on close.
+- Referral codes are linked to signed-in accounts on the server. This tab retains an incoming code during sign-in. Only a new customer who opts in on their first order can credit the referring account. Their first verified payment, including a 50% advance, earns the referrer 5% off their next order. A free demo alone does not qualify. The server automatically applies one available reward per order. Rewards cannot be combined.
+- For portfolio publication, verify a completed project privately and get explicit permission for the exact public credit, URL or text. Add only the approved public fields to the lists in `assets/public-work.js`. Empty lists stay hidden. Never put customer records, proof of purchase or internal notes there.
+- Feedback and query buttons use the existing Google Forms. Support and service links let visitors initiate a WhatsApp conversation.
 
-- **Interactive 3D hero** – a rotating 3D cube that visitors can drag and spin, built with pure CSS 3D transforms.
-- **Step-by-step order flow** – clients choose a package, enter their details and pick a payment type in four easy steps.
-- **Signed-in checkout** – customers see prices and payment options after verifying their email.
-- **Pay after demo** – clients can send their order on WhatsApp and pay only after seeing a free demo concept.
-- **Trust section** – customer support and order tracking information.
-- **Support** – a Google Form for customer queries, plus FAQs.
-- **3D scroll and hover effects** – cards tilt in 3D on hover and slide in as you scroll.
-- **Mobile-first** – designed for phones first, because most customers will open it on mobile.
-- **Light and dark mode** – adapts to the visitor's device theme.
+## Customer flows
 
-## 🎨 3D demo websites
+Guests can browse the portfolio. Website package pricing and UPI options come from the authenticated checkout. Signing in through the demo section returns the customer to the plans. Regular sign-in opens the dashboard. Select Starter, Business or Premium, provide contact details and choose the free-demo or pay-now route. Final pricing is confirmed with the studio.
 
-| Demo | What it shows | File |
-|------|---------------|------|
-| ☕ **Brew & Bean Café** | A rotating 3D coffee cup, menu cards and a visit section | `cafe.html` |
-| 🏋️ **IronPulse Fitness** | A rotating 3D dumbbell, membership plans and trainers | `gym.html` |
-| 💎 **Aurum Jewels** | A 3D gold ring with a spinning diamond, collections and sparkles | `jewellery.html` |
-| **Northline Workplace** | Small-office and corporate site with workplace services and a project enquiry | `office.html` |
-| **Business Analytics / Admin Panel** | Sample enquiry charts, date filters, pipeline and activity | `analytics.html` |
+The dashboard displays order status and studio-verified payments. The downloadable pro forma PDF is a current estimate, with the remaining amount calculated at package price. Ask the studio for the final issued bill or receipt. Completed orders include a feedback link.
 
-Each demo uses sample content and has a button that lets a business owner ask for a similar website.
+The existing SQL migration files remain in `supabase/migrations`. The frontend upgrade requires no new table or migration. Production credentials and privileged keys do not belong in this repo. Deploy only after a separate release approval.
 
-## 🛠️ Tech stack
+## Credits
 
-- **HTML5**, **CSS3** (3D transforms, animations, grid and flexbox)
-- **Vanilla JavaScript** (no frameworks, no libraries)
-- Single-file pages: each page is one self-contained `.html` file, so it loads fast and is easy to host
-- Hosted free on **GitHub Pages**
-
-## 📁 Project structure
-
-```
-├── index.html       # Main portfolio and order website
-├── cafe.html        # Café demo website (3D coffee cup)
-├── gym.html         # Gym demo website (3D dumbbell)
-├── jewellery.html   # Jewellery demo website (3D ring and diamond)
-└── README.md        # This file
-```
-
-## 🚀 Run it locally
-
-1. Download or clone this repository.
-2. Run `python -m http.server 8000 --bind 127.0.0.1`, then open `http://127.0.0.1:8000/` in your browser. The local checkout shows sample pricing after demo sign-in.
-
-No installation or build step is needed.
-
-## 🌐 Deploy on GitHub Pages
-
-1. Go to **Settings → Pages**.
-2. Under **Source**, choose **Deploy from a branch**.
-3. Select the **main** branch and the **/(root)** folder, then click **Save**.
-4. Your site goes live in 1–2 minutes at `https://<your-username>.github.io/<repository-name>/`.
-
-## Packages offered
-
-Starter, Business and Premium packages are available in the signed-in checkout. Final quotes are confirmed with each client before the work begins.
-
-## 🤝 Want a 3D website for your business?
-
-Visit the live website and use the **Order your website** section, or open the **Contact us** section for ways to reach me. You see a free demo concept first and pay the advance only after you approve it.
-
-## 👤 Author
-
-**Bhavesh Matade**
-Founder, pixel3d.studio · Pune, India
-
-## 📄 License
-
-© pixel3d.studio. All rights reserved. The demo websites use sample content only. Please do not copy the studio's branding or design without permission.
+© Pixel3D Studio. See [LICENSE](LICENSE), the [Manrope license](assets/fonts/Manrope-LICENSE.txt) and the [Supabase client license](assets/supabase-LICENSE).

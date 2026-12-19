@@ -22,10 +22,12 @@
   const customer = window.pixel3dCustomer;
   const { demo, demoSession } = customer;
   const resendDelay = 60_000;
+  const next = new URLSearchParams(location.search).get("next");
+  const returnSection = next === "order" || next === "refer" ? next : "";
   const demoEmail = /^[^\s@]+@example\.com$/i;
   previewNote.hidden = !demo;
   document.querySelectorAll('[data-auth-switch]').forEach((link) => {
-    link.href = customer.route(link.getAttribute('href'));
+    link.href = customer.route(link.getAttribute('href') + (returnSection ? '?next=' + returnSection : ''));
   });
 
   let selectedEmail = '';
@@ -77,7 +79,7 @@
 
   function openDashboard(arrival = '') {
     stopTimer();
-    window.location.replace(customer.route('dashboard.html' + arrival));
+    window.location.replace(customer.route(returnSection ? 'index.html#' + returnSection : 'dashboard.html' + arrival));
   }
 
   function describeSendError(error) {
@@ -204,7 +206,7 @@
         }
       }
       signupAttempt = undefined;
-      setStatus('Opening your dashboard...', 'success');
+      setStatus(returnSection === 'refer' ? 'Opening your referrals...' : returnSection === 'order' ? 'Opening your plans...' : 'Opening your dashboard...', 'success');
       openDashboard(arrival);
     } catch {
       setStatus('Couldn’t connect to the sign-in service. Try again.', 'error');
