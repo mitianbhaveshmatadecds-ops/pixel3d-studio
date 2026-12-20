@@ -35,6 +35,7 @@
   let signupAttempt;
   let resendTimer;
   let nextSendAt = 0;
+  let retryAfter = 0;
   let busy = false;
 
   const setStatus = (message, state = 'info') => {
@@ -47,9 +48,10 @@
   }
 
   function updateButtons() {
-    const seconds = Math.max(0, Math.ceil((nextSendAt - Date.now()) / 1000));
-    startButton.disabled = busy;
-    verifyButton.disabled = busy;
+    const seconds = Math.max(0, Math.ceil((Math.max(nextSendAt, retryAfter) - Date.now()) / 1000));
+    const throttled = Date.now() < retryAfter;
+    startButton.disabled = busy || throttled;
+    verifyButton.disabled = busy || throttled;
     changeEmailButton.disabled = busy;
     resendButton.disabled = busy || seconds > 0;
     resendButton.textContent = seconds ? resendLabel + ' (' + seconds + 's)' : resendLabel;
@@ -65,8 +67,24 @@
     resendTimer = undefined;
   }
 
-  function resetCodeForm() {
+  function startTimer() {
     stopTimer();
+    resendTimer = window.setInterval(() => {
+      updateButtons();
+      if (Date.now() >= Math.max(nextSendAt, retryAfter)) stopTimer();
+    }, 1000);
+  }
+
+  function rateLimited(error) {
+    if (error?.status !== 429 && !['over_request_rate_limit', 'over_email_send_rate_limit'].includes(error?.code)) return false;
+    retryAfter = Date.now() + resendDelay;
+    startTimer();
+    setStatus('Too many attempts. Wait at least a minute and try again.', 'error');
+    return true;
+  }
+
+  function resetCodeForm() {
+    if (Date.now() >= retryAfter) stopTimer();
     selectedEmail = '';
     selectedName = '';
     nextSendAt = 0;
@@ -83,16 +101,13 @@
   }
 
   function describeSendError(error) {
-    if (error?.status === 429 || error?.code === 'over_email_send_rate_limit') {
-      return 'Too many attempts. Wait a moment and try again.';
-    }
     return isSignup
       ? 'Couldn’t send a code. Check your email address and try again.'
       : 'Couldn’t send a code. Check your email address or choose Create an account if you’re new.';
   }
 
   async function sendCode(email, name) {
-    if (busy) return;
+    if (busy || Date.now() < retryAfter) return;
     setBusy(true);
     setStatus(demo ? 'Preparing the preview code…' : 'Sending your code…');
     try {
@@ -109,18 +124,14 @@
         const auth = await getAuth();
         const { error } = await auth.signInWithOtp({ email, options });
         if (error) {
-          setStatus(describeSendError(error), 'error');
+          if (!rateLimited(error)) setStatus(describeSendError(error), 'error');
           return;
         }
       }
       selectedEmail = email;
       selectedName = name;
       nextSendAt = Date.now() + resendDelay;
-      stopTimer();
-      resendTimer = window.setInterval(() => {
-        updateButtons();
-        if (Date.now() >= nextSendAt) stopTimer();
-      }, 1000);
+      startTimer();
       codeInput.value = '';
       codeEmail.textContent = email;
       startForm.hidden = true;
@@ -170,7 +181,7 @@
 
   codeForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (busy || !selectedEmail) return;
+    if (busy || !selectedEmail || Date.now() < retryAfter) return;
     const token = codeInput.value.trim();
     if (!/^\d{6,10}$/.test(token)) {
       setStatus('Enter the code from your email.', 'error');
@@ -179,6 +190,7 @@
     }
 
     setBusy(true);
+    codeInput.value = '';
     setStatus('Verifying your code…');
     try {
       const email = selectedEmail;
@@ -192,6 +204,7 @@
       } else {
         const auth = await getAuth();
         const { data, error } = await auth.verifyOtp({ email, token, type: 'email' });
+        if (rateLimited(error)) return;
         if (error || !data?.session || !data.user?.email) {
           const invalidCode = error?.code === 'otp_expired' || error?.status === 403;
           setStatus(invalidCode
@@ -227,7 +240,8 @@
       const { data, error } = await auth.getSession();
       if (error || !data?.session) return;
       const { data: verified, error: verifyError } = await auth.getUser();
-      if (!verifyError && verified?.user?.email) openDashboard();
+      if (!verifyError && verified?.user?.email && verified.user.email_confirmed_at &&
+          verified.user.id === data.session.user.id) openDashboard();
     } catch {
       setStatus('Couldn’t load the sign-in service. Refresh the page to try again.', 'error');
     } finally {
@@ -235,5 +249,16 @@
     }
   }
 
+  window.addEventListener('pagehide', () => {
+    stopTimer();
+    codeInput.value = '';
+    codeEmail.textContent = '';
+    startForm.reset();
+    selectedEmail = selectedName = '';
+    signupAttempt = undefined;
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) location.reload();
+  });
   void restoreAccount();
 })();

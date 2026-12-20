@@ -181,8 +181,9 @@ async function continueOrder(openWhatsApp) {
       if (draft && !draft.closed) draft.close();
       if (pendingWhatsApp === draft) pendingWhatsApp = undefined;
       if (!sameAccount()) return;
-      console.error("Enquiry save failed", error?.code || error?.name);
-      status.textContent = error?.message === "referral_unavailable"
+      status.textContent = error?.code === "PT429" || error?.message === "order_rate_limited"
+        ? "Too many new orders. Wait 10 minutes, then try again."
+        : error?.message === "referral_unavailable"
         ? "This invite is not valid for this order. Go back and untick the referral code."
         : error?.message === "checkout_price_changed"
         ? "Your price has changed. Reload and review the new total before paying."
@@ -395,8 +396,13 @@ async function initializeCheckout() {
   }
 
   async function refreshSession() {
-    const { data, error } = await client.auth.getSession();
-    await verifyAccount(error ? null : data?.session);
+    const request = ++accountVersion;
+    try {
+      const { data, error } = await client.auth.getSession();
+      if (request === accountVersion) await verifyAccount(error ? null : data?.session);
+    } catch {
+      if (request === accountVersion) await verifyAccount(null);
+    }
   }
 
   client.auth.onAuthStateChange((event, session) => {
@@ -418,6 +424,11 @@ async function initializeCheckout() {
     }
   });
   $("checkout-retry").addEventListener("click", () => void refreshSession());
+  window.addEventListener("pagehide", () => {
+    ++accountVersion;
+    $("checkout-flow").hidden = true;
+    showAccountLinks(false);
+  });
   window.addEventListener("pageshow", (event) => {
     if (!event.persisted) return;
     $("checkout-flow").hidden = true;

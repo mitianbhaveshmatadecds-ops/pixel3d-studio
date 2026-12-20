@@ -2,6 +2,9 @@
   'use strict';
   // Translate only known interface copy. Never rebuild forms or send text to a service.
   const strings = {
+  "Too many new orders. Wait 10 minutes, then try again.": "बहुत सारे नए ऑर्डर मिले हैं। 10 मिनट बाद दोबारा कोशिश करें।",
+  "Too many attempts. Wait at least a minute and try again.": "बहुत सारी कोशिशें हुई हैं। कम से कम एक मिनट बाद दोबारा कोशिश करें।",
+  "Please sign in again.": "कृपया दोबारा साइन इन करें।",
   "Work": "हमारा काम",
   "Services": "सेवाएँ",
   "Process": "प्रक्रिया",

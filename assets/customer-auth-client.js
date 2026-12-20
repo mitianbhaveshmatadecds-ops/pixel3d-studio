@@ -6,6 +6,12 @@
   const demo = local && !liveOverride;
   const demoStorage = 'pixel3d-web-customer-demo-v1';
   const authStorage = 'pixel3d-web-customer-auth-v1';
+  // Pages is a static host. Never run account actions inside another page.
+  const embedded = window.top !== window.self;
+  if (embedded) {
+    document.documentElement.hidden = true;
+    document.documentElement.inert = true;
+  }
   const url = 'https://xyaovspizvfyphemgbjh.supabase.co';
   const key = 'sb_publishable_B4PJfqxKXXxVQLTnJete8w_LHUfT6-q';
   const sdkUrl = new URL('supabase.js?v=2.120.0', document.currentScript.src);
@@ -14,6 +20,7 @@
 
   function loadSdk() {
     const script = document.createElement('script');
+    script.integrity = 'sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV';
     script.src = sdkUrl.href;
     return new Promise((resolve, reject) => {
       script.addEventListener('load', resolve, { once: true });
@@ -27,6 +34,7 @@
   }
 
   async function getClient() {
+    if (embedded) throw new Error('Open Pixel3D Studio in its own tab.');
     if (!window.supabase?.createClient) {
       sdkReady ??= loadSdk();
       await sdkReady;

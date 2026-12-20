@@ -124,21 +124,9 @@
   dialog.className = 'pixel-help';
   dialog.setAttribute('data-no-i18n', '');
   dialog.setAttribute('aria-labelledby', 'pixel-help-name');
-  dialog.innerHTML = `
-    <div class="ph-top">
-      <span class="ph-orb" aria-hidden="true">✦</span>
-      <div><strong id="pixel-help-name">Ask Pixel</strong><small class="ph-tag"></small></div>
-      <button type="button" class="ph-close">×</button>
-    </div>
-    <div class="ph-log" role="log" aria-live="polite" aria-relevant="additions" tabindex="0"></div>
-    <div class="ph-choices"></div>
-    <div class="ph-compose">
-      <input class="ph-question" type="text" maxlength="220" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="send">
-      <button type="button" class="ph-send" disabled>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
-      </button>
-    </div>
-    <div class="ph-foot"><span></span><a href="https://wa.me/918800002250" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></div>`;
+  const layout = document.getElementById('pixel-help-layout');
+  if (!layout) return;
+  dialog.append(layout.content.cloneNode(true));
   const find = selector => dialog.querySelector(selector);
   const input = find('.ph-question'), log = find('.ph-log'), send = find('.ph-send');
   function local(en, hi) { return document.documentElement.lang.startsWith('hi') ? hi : en; }

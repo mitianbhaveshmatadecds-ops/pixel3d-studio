@@ -204,6 +204,7 @@
 
   async function refresh() {
     if (busy || !user) return;
+    const owner = user;
     busy = true;
     refreshButton.disabled = true;
     errorPanel.hidden = true;
@@ -214,19 +215,26 @@
         orders = [...customer.demoOrders(user.email), ...sampleOrders];
       } else {
         let result = await client.rpc('list_pixel3d_customer_orders_v2');
+        if (disposed || owner !== user) return;
         if (['PGRST202', '42883'].includes(result.error?.code)) {
           result = await client.rpc('list_pixel3d_customer_orders');
+        }
+        if (disposed || owner !== user) return;
+        if (result.error?.code === '42501' || [401, 403].includes(result.status)) {
+          clearAccount();
+          liveStatus.textContent = 'Please sign in again.';
+          return;
         }
         const { data, error } = result;
         if (error || !Array.isArray(data)) throw new Error('Dashboard unavailable');
         orders = data;
       }
-      if (user && !disposed) {
+      if (owner === user && !disposed) {
         render(orders);
         liveStatus.textContent = 'Orders updated.';
       }
     } catch {
-      if (user && !disposed) {
+      if (owner === user && !disposed) {
         errorPanel.textContent = 'Couldn’t load your orders. Try refreshing.';
         errorPanel.hidden = false;
         empty.hidden = true;
@@ -268,7 +276,9 @@
         if (error) throw error;
         if (data.session) {
           const verified = await client.auth.getUser();
-          if (verified.error) throw verified.error;
+          if (disposed) return;
+          if (verified.error || !verified.data?.user?.email_confirmed_at ||
+              verified.data.user.id !== data.session.user.id) throw new Error('Session changed');
           user = verified.data.user;
           client.auth.onAuthStateChange((event, session) => {
             if (event === 'SIGNED_OUT' || (user && session?.user?.id !== user.id)) clearAccount();
@@ -297,6 +307,14 @@
       liveStatus.textContent = 'Couldn’t load your session. Please try signing in again.';
     }
   }
-  window.addEventListener('pagehide', (event) => { disposed = !event.persisted; });
+  // A page restored from the browser cache may belong to a signed-out account.
+  window.addEventListener('pagehide', () => {
+    disposed = true;
+    clearAccount();
+    liveStatus.textContent = '';
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) location.reload();
+  });
   void start();
 })();
