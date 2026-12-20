@@ -18,6 +18,8 @@
   const verifyButton = codeForm.querySelector('button[type="submit"]');
   const resendLabel = resendButton.textContent.trim();
   const isSignup = mode === 'signup';
+  const consent = document.querySelector('#auth-consent');
+  const consentRow = consent?.closest('.auth-consent');
 
   const customer = window.pixel3dCustomer;
   const { demo, demoSession } = customer;
@@ -37,6 +39,7 @@
   let nextSendAt = 0;
   let retryAfter = 0;
   let busy = false;
+  let approvedSignup;
 
   const setStatus = (message, state = 'info') => {
     status.textContent = message;
@@ -47,19 +50,65 @@
     return (await customer.getClient()).auth;
   }
 
+  function signupDetails() {
+    return { email: emailInput.value.trim().toLowerCase(), name: nameInput.value.trim() };
+  }
+
+  // Permission is local to the current signup and its exact details, never persisted.
+  function permitted(email, name) {
+    if (!isSignup) return true;
+    if (!approvedSignup || !consent?.checked) return false;
+    const details = signupDetails();
+    return approvedSignup.email === details.email && approvedSignup.name === details.name &&
+      (email === undefined || (email === details.email && name === details.name));
+  }
+
+  function clearPermission() {
+    approvedSignup = undefined;
+    if (consent) consent.checked = false;
+  }
+
+  function requirePermission(email, name) {
+    if (permitted(email, name)) return true;
+    clearPermission();
+    setStatus('Please confirm your permission to continue.', 'error');
+    updateButtons();
+    consent?.focus();
+    return false;
+  }
+
   function updateButtons() {
     const seconds = Math.max(0, Math.ceil((Math.max(nextSendAt, retryAfter) - Date.now()) / 1000));
     const throttled = Date.now() < retryAfter;
-    startButton.disabled = busy || throttled;
-    verifyButton.disabled = busy || throttled;
+    const blocked = busy || throttled || !permitted();
+    startButton.disabled = blocked;
+    verifyButton.disabled = blocked;
     changeEmailButton.disabled = busy;
-    resendButton.disabled = busy || seconds > 0;
+    resendButton.disabled = blocked || seconds > 0;
     resendButton.textContent = seconds ? resendLabel + ' (' + seconds + 's)' : resendLabel;
   }
 
   function setBusy(value) {
     busy = value;
+    if (isSignup) {
+      nameInput.readOnly = emailInput.readOnly = busy;
+      if (consent) consent.disabled = busy;
+    }
     updateButtons();
+  }
+
+  if (isSignup) {
+    clearPermission();
+    consent?.addEventListener('change', () => {
+      approvedSignup = consent.checked ? signupDetails() : undefined;
+      updateButtons();
+    });
+    for (const input of [emailInput, nameInput]) {
+      input.addEventListener('input', () => {
+        clearPermission();
+        updateButtons();
+      });
+    }
   }
 
   function stopTimer() {
@@ -92,6 +141,8 @@
     codeEmail.textContent = '';
     codeForm.hidden = true;
     startForm.hidden = false;
+    clearPermission();
+    if (consentRow) startButton.before(consentRow);
     updateButtons();
   }
 
@@ -107,7 +158,7 @@
   }
 
   async function sendCode(email, name) {
-    if (busy || Date.now() < retryAfter) return;
+    if (busy || Date.now() < retryAfter || !requirePermission(email, name)) return;
     setBusy(true);
     setStatus(demo ? 'Preparing the preview code…' : 'Sending your code…');
     try {
@@ -122,18 +173,21 @@
           if (name) options.data.full_name = name;
         }
         const auth = await getAuth();
+        if (!requirePermission(email, name)) return;
         const { error } = await auth.signInWithOtp({ email, options });
         if (error) {
           if (!rateLimited(error)) setStatus(describeSendError(error), 'error');
           return;
         }
       }
+      if (!requirePermission(email, name)) return;
       selectedEmail = email;
       selectedName = name;
       nextSendAt = Date.now() + resendDelay;
       startTimer();
       codeInput.value = '';
       codeEmail.textContent = email;
+      if (consentRow) verifyButton.before(consentRow);
       startForm.hidden = true;
       codeForm.hidden = false;
       setStatus(demo ? 'Use 123456 to continue in preview.' : 'Check your inbox for the sign-in code.', 'success');
@@ -181,7 +235,7 @@
 
   codeForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (busy || !selectedEmail || Date.now() < retryAfter) return;
+    if (busy || !selectedEmail || Date.now() < retryAfter || !requirePermission(selectedEmail, selectedName)) return;
     const token = codeInput.value.trim();
     if (!/^\d{6,10}$/.test(token)) {
       setStatus('Enter the code from your email.', 'error');
@@ -203,6 +257,7 @@
         demoSession(email);
       } else {
         const auth = await getAuth();
+        if (!requirePermission(email, selectedName)) return;
         const { data, error } = await auth.verifyOtp({ email, token, type: 'email' });
         if (rateLimited(error)) return;
         if (error || !data?.session || !data.user?.email) {
@@ -251,6 +306,7 @@
 
   window.addEventListener('pagehide', () => {
     stopTimer();
+    clearPermission();
     codeInput.value = '';
     codeEmail.textContent = '';
     startForm.reset();

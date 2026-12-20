@@ -145,6 +145,32 @@ body.customer-auth {
   font-weight: 500;
 }
 .auth-form input[aria-invalid="true"] { border-color: var(--auth-error); }
+.auth-form .auth-consent {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 3px 10px;
+  align-items: start;
+  line-height: 1.5;
+}
+.auth-form .auth-consent input {
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  padding: 0;
+  accent-color: #633dcc;
+  cursor: pointer;
+}
+.auth-form .auth-consent label {
+  font-weight: 550;
+  cursor: pointer;
+}
+.auth-form .auth-consent a {
+  grid-column: 2;
+  justify-self: start;
+  text-decoration: underline;
+  min-height: 0;
+}
+.auth-form .auth-consent:has(input:not(:checked)) + .auth-button:disabled { cursor: not-allowed; }
 .auth-button {
   display: inline-flex;
   min-height: 47px;

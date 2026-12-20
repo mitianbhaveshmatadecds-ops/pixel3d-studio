@@ -11,17 +11,15 @@
   <script src="assets/experience.js"></script>
   <link rel="stylesheet" href="assets/studio.css?v=hero-fit">
   <link rel="stylesheet" href="assets/experience.css">
-  <link rel="stylesheet" href="assets/customer-auth.css">
+  <link rel="stylesheet" href="assets/customer-auth.css?v=consent1">
   <script src="assets/customer-auth-client.js?v=security1" defer></script>
-  <script src="assets/customer-auth.js?v=security1" defer></script>
+  <script src="assets/customer-auth.js?v=consent1" defer></script>
   <link rel="stylesheet" href="assets/account-plus.css">
-  <script defer src="assets/language.js?v=security1"></script>
 </head>
 <body class="customer-auth" data-auth-page="signup">
   <header class="auth-top">
     <div class="auth-top-inner">
       <a class="logo" href="index.html" aria-label="Pixel3D Studio home"><img width="30" height="32" src="assets/mark.svg" alt="">Pixel3D<span>Studio</span></a>
-      <button class="lang" type="button" data-lang>हिंदी</button>
       <button class="theme-toggle" type="button" data-theme-toggle hidden><span data-theme-label>Dark mode</span></button>
     </div>
   </header>
@@ -45,7 +43,12 @@
           <label for="auth-email">Email address
             <input type="email" id="auth-email" inputmode="email" autocomplete="email" maxlength="254" required>
           </label>
-          <button class="auth-button" type="submit">Send verification code</button>
+          <div class="auth-consent">
+            <input type="checkbox" id="auth-consent" autocomplete="off" required>
+            <label for="auth-consent">I agree to Pixel3D Studio using my name and email to create my account and send verification codes.</label>
+            <a class="auth-text-action" href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy and data requests</a>
+          </div>
+          <button class="auth-button" type="submit" disabled>Send verification code</button>
         </form>
 
         <form id="auth-code-form" class="auth-form" hidden>
@@ -62,7 +65,6 @@
       </div>
 
       <p class="auth-status" id="auth-status" role="status" aria-live="polite"></p>
-      <p class="auth-note"><a class="auth-text-action" href="privacy.html">Privacy and data requests</a></p>
     </section>
 
     <aside class="auth-art" aria-label="Pixel3D Studio demos">

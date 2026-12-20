@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="assets/studio.css?v=agency">
 <link rel="stylesheet" href="assets/experience.css">
 <link rel="stylesheet" href="assets/agency.css">
-<link rel="stylesheet" href="assets/community.css">
+<link rel="stylesheet" href="assets/community.css?v=consent1">
 <link rel="stylesheet" href="assets/support-assistant.css">
 <script defer src="assets/sculpture.js"></script>
 </head>
@@ -40,7 +40,6 @@
 <a href="login.html" id="customer-signin-link">Sign in</a>
 </div>
 <div class="actions">
-<button class="lang" type="button" data-lang aria-label="Switch to Hindi">हिंदी</button>
 <button class="round theme" type="button" data-theme-toggle hidden><svg class="glyph g-moon" aria-hidden="true"><use href="#moon"/></svg> <svg class="glyph g-sun" aria-hidden="true"><use href="#sun"/></svg> <span class="sr" data-theme-label>Dark mode</span></button>
 <a class="enter" href="signup.html" id="customer-create-link">Create account <svg class="glyph g-external" aria-hidden="true"><use href="#external"/></svg></a>
 <a class="enter" href="dashboard.html" id="customer-dashboard-link" hidden>Dashboard <svg class="glyph g-external" aria-hidden="true"><use href="#external"/></svg></a>
@@ -129,8 +128,8 @@
 
 <div class="panel" id="p2">
 <h3 class="ph">Your details</h3>
-<p class="note">See how we use these details in our <a href="privacy.html">privacy notice</a>.</p>
-<div class="card"><form id="order-details-form">
+<p class="note">Review the price before sharing your details. <a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy notice</a></p>
+<div class="card"><form id="order-details-form" novalidate>
 <label>Your name<input id="wn" autocomplete="name" maxlength="100" placeholder="e.g. Rahul Sharma"></label>
 <label>Business name and type<input id="wb" maxlength="120" placeholder="e.g. Sai Café, Pune"></label>
 <label>WhatsApp number<input id="wp" type="tel" autocomplete="tel" required aria-describedby="e2"></label>
@@ -147,10 +146,17 @@
 <div class="pk" role="button" tabindex="0" data-pc="100"><b>Full payment</b><p class="note">Pay 100% now.</p></div>
 </div>
 <div class="sum"><div><span>Package</span><b id="s0"></b></div><div id="list-row" hidden><span>Original price</span><b id="list-price"></b></div><div id="discount-row" hidden><span>5% referral discount</span><b id="discount-price"></b></div><div><span>Package total</span><b id="s1"></b></div><div class="now"><span>Pay now</span><span id="s2"></span></div><div><span>Balance on delivery</span><b id="s3"></b></div></div>
-<div class="stack"><button class="btn" type="button" id="n3">Pay now</button><button class="btn alt" type="button" id="wo">Order first, pay after free demo</button></div>
+<div class="order-permission">
+  <label for="order-consent">
+    <input id="order-consent" form="order-details-form" type="checkbox" required autocomplete="off" aria-describedby="order-consent-note">
+    <span>I agree to share my contact and project details with Pixel3D Studio for this order, including the demo, quote, billing and order updates by email.</span>
+  </label>
+  <p class="note" id="order-consent-note">Choose an option below to submit. Confirm payments separately in your UPI app. <a href="privacy.html#permissions" target="_blank" rel="noopener noreferrer">Privacy notice</a></p>
+</div>
+<div class="stack"><button class="btn" type="button" id="n3" disabled>Pay now</button><button class="btn alt" type="button" id="wo" disabled>Order first, pay after free demo</button></div>
 <button id="demo-advance" class="btn alt" type="button" hidden>Demo only · Simulate a verified advance</button>
 <p class="note" id="enquiry-status" role="status"></p>
-<a class="note" id="enquiry-whatsapp-link" target="_blank" rel="noopener" hidden>Open WhatsApp</a>
+<a class="btn alt" id="enquiry-whatsapp-link" target="_blank" rel="noopener noreferrer" hidden>Open WhatsApp draft</a>
 <div class="nav2"><button class="btn alt" type="button" id="payment-back" data-go="2">Back</button></div>
 </div>
 
@@ -164,7 +170,8 @@
 <p class="payment-upi-id">UPI ID: <b id="payment-upi-id"></b></p>
 <div class="stack"><button class="btn alt" id="cp" type="button">Copy UPI ID</button></div></div>
 <p class="note payment-qr-help">If an app button does not open, scan the QR or copy the UPI ID and paste it in your UPI app.</p>
-<div class="stack"><a class="btn" id="shot" href="#order" target="_blank" rel="noopener">I have paid, send screenshot</a></div>
+<div class="stack"><a class="btn" id="shot" target="_blank" rel="noopener noreferrer">I have paid · Open WhatsApp draft</a></div>
+<p class="note">WhatsApp will receive your name, business, order reference and payment amount to prepare a draft. Attach your receipt and send it only if you choose.</p>
 <p class="note" id="payment-dashboard-note" hidden>Check your balance in <a href="dashboard.html" id="payment-dashboard-link">My dashboard</a> after the studio verifies your payment.</p>
 <div class="nav2"><button class="btn alt" type="button" data-go="3">Back</button></div>
 </div>
@@ -231,10 +238,9 @@
 <button type="button" class="ask-pixel" data-support-open aria-haspopup="dialog"><svg class="glyph g-bubble" aria-hidden="true"><use href="#bubble"/></svg> <span>Ask Pixel</span></button>
 <script defer src="assets/supabase.js?v=2.120.0" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV"></script>
 <script defer src="assets/customer-auth-client.js?v=security1"></script>
-<script defer src="assets/language.js?v=pune1"></script>
 <script defer src="assets/referral-demo.js"></script>
 <script defer src="assets/referrals.js?v=5"></script>
-<script defer src="assets/order-checkout.js?v=security1"></script>
+<script defer src="assets/order-checkout.js?v=consent1"></script>
 <script defer src="assets/public-work.js"></script>
 <script defer src="assets/agency.js"></script>
 <template id="pixel-help-layout">

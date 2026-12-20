@@ -122,7 +122,7 @@
 #refer .invite-buttons .invite-secondary:hover { color: var(--accent); border-color: currentColor; }
 #refer :is(.invite-title, .invite-kicker):lang(hi) { letter-spacing: 0; line-height: 1.33; }
 
-#referral-consent label {
+#referral-consent label, .order-permission label {
   display: flex;
   align-items: flex-start;
   gap: 12px;
@@ -134,7 +134,7 @@
   cursor: pointer;
   overflow-wrap: anywhere;
 }
-#referral-consent input[type="checkbox"] {
+#referral-consent input[type="checkbox"], #order-consent {
   flex: none;
   width: 19px;
   height: 19px;
@@ -143,6 +143,11 @@
   cursor: pointer;
 }
 #referral-consent strong { color: var(--accent); }
+.order-permission .note { margin: 9px 0 0; line-height: 1.5; }
+.order-permission a { color: var(--accent); text-decoration: underline; }
+#order-consent:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+#p3 .stack button:disabled { opacity: .57; cursor: not-allowed; }
+#enquiry-whatsapp-link:not([hidden]) { margin-top: 12px; }
 
 @media (max-width: 770px) {
   #refer .invite-card { grid-template-columns: minmax(0, 1fr); gap: 20px; }

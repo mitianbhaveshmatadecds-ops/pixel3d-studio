@@ -21,13 +21,45 @@ function setRewards(value) {
 }
 
 let accountVersion = 0;
-let pendingWhatsApp;
 let enquiryId;
 let enquirySaved = false;
 let ownedEnquiry = false;
 let checkoutAttempt;
 let savingEnquiry = false;
-let whatsappOrderUrl;
+const orderConsent = $("order-consent");
+let approvedOrder;
+
+// Approval lives only in this page and covers the details the customer reviewed.
+function orderScope() {
+  return JSON.stringify([accountId, pn, pv, pc, $("wn").value, $("wb").value,
+    $("wp").value, $("wm").value, window.pixel3dReferrals?.incoming() || null]);
+}
+function hasOrderPermission() {
+  return orderConsent.checked && approvedOrder === orderScope();
+}
+function updateOrderButtons() {
+  orderConsent.disabled = savingEnquiry || ownedEnquiry;
+  const blocked = savingEnquiry || (!ownedEnquiry && !hasOrderPermission());
+  $("n3").disabled = blocked || (ownedEnquiry && checkoutAttempt.intent !== "pay_now");
+  $("wo").disabled = blocked || ownedEnquiry;
+  $("payment-back").disabled = savingEnquiry || ownedEnquiry;
+}
+function clearOrderPermission() {
+  if (ownedEnquiry) return;
+  approvedOrder = undefined;
+  orderConsent.checked = false;
+  updateOrderButtons();
+}
+orderConsent.addEventListener("change", () => {
+  if (!checkout || ownedEnquiry || savingEnquiry || !$("p3").classList.contains("show")) return;
+  approvedOrder = orderConsent.checked ? orderScope() : undefined;
+  updateOrderButtons();
+});
+$("order-details-form").addEventListener("input", clearOrderPermission);
+window.addEventListener("pagehide", clearOrderPermission);
+window.addEventListener("hashchange", () => {
+  if (approvedOrder && !hasOrderPermission()) clearOrderPermission();
+});
 function now(){return Math.round(pv*pc/100)}
 function show(n,ns){
 for(var i=1;i<=4;i++){$("p"+i).classList.toggle("show",i===n)}
@@ -42,13 +74,19 @@ $("list-row").hidden = $("discount-row").hidden = !saved;
 $("list-price").textContent = inr(pv + saved);
 $("discount-price").textContent = "−" + inr(saved);
 $("s0").textContent=pn;$("s1").textContent=inr(pv);$("s2").textContent=inr(n);$("s3").textContent=inr(pv-n);$("amt").textContent=inr(n);
-if (customer.demo) return;
+}
+function prepareOrderLinks(freeDemo) {
+const n = now();
+const saved = savingFor(pn);
 const q = new URLSearchParams({ pa: checkout.upi_id, pn: checkout.payee, am: n, cu: "INR", tn: "pixel3d.studio " + pn });
-$("upiBtn").href="upi://pay?"+q;$("gp").href="tez://upi/pay?"+q;$("pp").href="phonepe://pay?"+q;$("pm").href="paytmmp://pay?"+q;
 var nm=$("wn").value.trim()||"-",bz=$("wb").value.trim()||"-",dt=$("wm").value.trim()||"-";
 var ref=enquiryId ? "\nOrder reference: "+enquiryId : "";
 if (saved) ref += "\nReferral discount (5%): " + inr(saved) + "\nNet package total: " + inr(pv);
-whatsappOrderUrl="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Bhavesh, I want to order a 3D website.\n\nPackage: "+pn+" ("+inr(pv)+")\nName: "+nm+"\nBusiness: "+bz+"\nDetails: "+dt+""+ref+"\n\nI will pay after I see the free demo.");
+if (freeDemo) {
+  $("enquiry-whatsapp-link").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Bhavesh, I want to order a 3D website.\n\nPackage: "+pn+" ("+inr(pv)+")\nName: "+nm+"\nBusiness: "+bz+"\nDetails: "+dt+""+ref+"\n\nI will pay after I see the free demo.");
+  return;
+}
+$("upiBtn").href="upi://pay?"+q;$("gp").href="tez://upi/pay?"+q;$("pp").href="phonepe://pay?"+q;$("pm").href="paytmmp://pay?"+q;
 $("shot").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Bhavesh, I have made the payment for my 3D website.\n\nPackage: "+pn+"\nName: "+nm+"\nBusiness: "+bz+"\nAmount paid: "+inr(n)+(pc<100?" (50% advance)":" (full payment)")+""+ref+"\n\nI am sharing the screenshot here.");
 }
 function pick(box, update) {
@@ -58,6 +96,7 @@ function pick(box, update) {
 
     function selectChoice() {
       if (!checkout || savingEnquiry || ownedEnquiry) return;
+      if (!choice.classList.contains("sel")) clearOrderPermission();
       choices.forEach((option) => {
         const selected = option === choice;
         option.classList.toggle("sel", selected);
@@ -96,11 +135,13 @@ $("n2").addEventListener("click", function () {
     return;
   }
   $("e2").textContent = "";
+  clearOrderPermission();
   sum();
   show(3);
 });
 
 async function saveEnquiry(intent) {
+  if (!hasOrderPermission()) throw new Error("permission_required");
   const attempt = { id: enquiryId, service: pn, price: pv, percent: pc, customerId: accountId, intent };
   const code = window.pixel3dReferrals?.incoming() || null;
   checkoutAttempt ??= attempt;
@@ -139,49 +180,52 @@ async function saveEnquiry(intent) {
   }
   if (referral) args.p_referral_code = code;
   const rpc = referral ? "create_pixel3d_customer_order_v2" : "create_pixel3d_customer_order";
+  if (!hasOrderPermission() || enquiryId !== attempt.id) throw new Error("permission_required");
   const { data, error } = await client.rpc(rpc, args);
   if (error || data !== attempt.id) throw error || new Error("checkout_id_mismatch");
 }
 
-async function continueOrder(openWhatsApp) {
+async function continueOrder(freeDemo) {
   if (!checkout || savingEnquiry) return;
+  if (!ownedEnquiry && (!hasOrderPermission() || !$("p3").classList.contains("show"))) {
+    clearOrderPermission();
+    $("enquiry-status").textContent = "Review the order and tick the permission box to continue.";
+    orderConsent.focus();
+    return;
+  }
   const activeAccount = accountId;
-  const intent = openWhatsApp ? "free_demo" : "pay_now";
+  const intent = freeDemo ? "free_demo" : "pay_now";
   if (ownedEnquiry && checkoutAttempt.intent !== intent) return;
   enquiryId ??= crypto.randomUUID();
   sum();
   const status = $("enquiry-status");
   const link = $("enquiry-whatsapp-link");
-  const orderUrl = whatsappOrderUrl;
   link.hidden = true;
   status.textContent = "";
 
-  // Open the tab on the click so an awaited save cannot trigger a popup blocker.
-  const draft = openWhatsApp && !customer.demo ? window.open("about:blank", "_blank") : null;
-  if (draft) {
-    draft.opener = null;
-    pendingWhatsApp = draft;
-  }
-  const sameAccount = () => checkout && accountId === activeAccount && enquiryId === checkoutAttempt?.id;
+  const activeId = enquiryId;
+  const sameAccount = () => checkout && accountId === activeAccount && enquiryId === activeId;
 
   if (!enquirySaved) {
     savingEnquiry = true;
-    $("n3").disabled = $("wo").disabled = $("payment-back").disabled = true;
+    updateOrderButtons();
     status.textContent = "Saving your enquiry...";
     try {
       await saveEnquiry(intent);
       if (!sameAccount()) return;
       ownedEnquiry = true;
       enquirySaved = true;
+      approvedOrder = undefined;
       window.pixel3dReferrals?.clear();
       if (referral) window.pixel3dReferrals?.setAccount({
         ...referral, first_order: false, available: Math.max(0, referral.available - 1)
       });
     } catch (error) {
-      if (draft && !draft.closed) draft.close();
-      if (pendingWhatsApp === draft) pendingWhatsApp = undefined;
       if (!sameAccount()) return;
-      status.textContent = error?.code === "PT429" || error?.message === "order_rate_limited"
+      if (!hasOrderPermission()) clearOrderPermission();
+      status.textContent = error?.message === "permission_required"
+        ? "Review the order and tick the permission box to continue."
+        : error?.code === "PT429" || error?.message === "order_rate_limited"
         ? "Too many new orders. Wait 10 minutes, then try again."
         : error?.message === "referral_unavailable"
         ? "This invite is not valid for this order. Go back and untick the referral code."
@@ -194,9 +238,7 @@ async function continueOrder(openWhatsApp) {
     } finally {
       if (sameAccount()) {
         savingEnquiry = false;
-        $("n3").disabled = ownedEnquiry && intent !== "pay_now";
-        $("wo").disabled = ownedEnquiry && intent !== "free_demo";
-        $("payment-back").disabled = ownedEnquiry;
+        updateOrderButtons();
       }
     }
     status.textContent = "";
@@ -213,15 +255,10 @@ async function continueOrder(openWhatsApp) {
     return;
   }
 
-  if (openWhatsApp) {
-    if (draft && !draft.closed) {
-      pendingWhatsApp = undefined;
-      draft.location.replace(orderUrl);
-    } else {
-      link.href = orderUrl;
-      link.hidden = false;
-      status.textContent = "Enquiry saved. Use the link below to open WhatsApp.";
-    }
+  prepareOrderLinks(freeDemo);
+  if (freeDemo) {
+    link.hidden = false;
+    status.textContent = "Demo requested. Opening the optional WhatsApp draft shares your name, business, project details and order summary with WhatsApp. You decide whether to send it.";
     return;
   }
 
@@ -238,7 +275,11 @@ $("demo-advance").addEventListener("click", () => {
 });
 $("n3").addEventListener("click", () => continueOrder(false));
 $("wo").addEventListener("click", () => continueOrder(true));
-document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){show(+b.dataset.go)})});
+document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){
+  if (savingEnquiry) return;
+  clearOrderPermission();
+  show(+b.dataset.go);
+})});
 ["wn","wb"].forEach(function(i){$(i).addEventListener("input",function(){$("e2").textContent="";sum()})});
 $("wp").addEventListener("input", function () {
   this.removeAttribute("aria-invalid");
@@ -265,8 +306,7 @@ function resetCheckout() {
   $("list-price").textContent = $("discount-price").textContent = "";
   $("checkout-flow").hidden = true;
   $("checkout-retry").hidden = true;
-  if (pendingWhatsApp && !pendingWhatsApp.closed) pendingWhatsApp.close();
-  pendingWhatsApp = checkout = accountId = enquiryId = checkoutAttempt = whatsappOrderUrl = undefined;
+  checkout = accountId = enquiryId = checkoutAttempt = undefined;
   enquirySaved = ownedEnquiry = savingEnquiry = false;
   pn = "Business";
   pc = 50;
@@ -277,10 +317,10 @@ function resetCheckout() {
   $("payment-dashboard-note").hidden = true;
   $("enquiry-whatsapp-link").hidden = true;
   $("enquiry-whatsapp-link").setAttribute("target", "_blank");
-  $("enquiry-whatsapp-link").textContent = "Open WhatsApp";
+  $("enquiry-whatsapp-link").textContent = "Open WhatsApp draft";
   $("qrimg").removeAttribute("src");
   $("cp").textContent = "Copy UPI ID";
-  $("n3").disabled = $("wo").disabled = $("payment-back").disabled = false;
+  clearOrderPermission();
   for (const id of ["upiBtn", "gp", "pp", "pm", "shot", "enquiry-whatsapp-link"]) $(id).removeAttribute("href");
   for (const id of ["checkout-status", "e2", "enquiry-status", "payment-upi-id", "payment-payee", "s0", "s1", "s2", "s3", "amt"]) $(id).textContent = "";
   for (const card of document.querySelectorAll("#pkgs .pk, #pts .pk")) {
