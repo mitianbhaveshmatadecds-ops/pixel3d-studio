@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="assets/experience.css">
   <link rel="stylesheet" href="assets/customer-auth.css?v=consent1">
   <script src="assets/customer-auth-client.js?v=security1" defer></script>
-  <script src="assets/customer-auth.js?v=consent1" defer></script>
+  <script src="assets/customer-auth.js?v=permissions1" defer></script>
   <link rel="stylesheet" href="assets/account-plus.css">
 </head>
 <body class="customer-auth" data-auth-page="signup">
@@ -65,6 +65,7 @@
       </div>
 
       <p class="auth-status" id="auth-status" role="status" aria-live="polite"></p>
+      <button id="auth-receipt-retry" type="button" class="auth-button" hidden>Retry saving permission</button>
     </section>
 
     <aside class="auth-art" aria-label="Pixel3D Studio demos">

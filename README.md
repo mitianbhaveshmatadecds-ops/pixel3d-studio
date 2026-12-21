@@ -24,7 +24,13 @@ Guests can browse the portfolio. Website package pricing and UPI options come fr
 
 The dashboard displays order status and studio-verified payments. The downloadable pro forma PDF is a current estimate, with the remaining amount calculated at package price. Ask the studio for the final issued bill or receipt. Completed orders include a feedback link.
 
-The existing SQL migration files remain in `supabase/migrations`. The frontend upgrade requires no new table or migration. Production credentials and privileged keys do not belong in this repo. Deploy only after a separate release approval.
+## Website permission records
+
+Apply `supabase/migrations/20261220010000_pixel3d_permission_receipts.sql` after the earlier migrations and before publishing this frontend. Keep privileged credentials out of this repository. The English notice and both checkboxes use version `2026-12-20.1`. Preserve older notice versions when updating the wording.
+
+Verified website signups submit a receipt after OTP verification. A failed confirmation offers a retry in the same tab. Existing account sign-ins do not create a new receipt. Checkout v3 saves each order and its receipt in one transaction. The older mobile APIs remain unchanged, so the history covers the updated website only. Never infer agreement from an existing account or order.
+
+Signed-in customers can view and withdraw their own permissions. Authorized database administrators should review withdrawals in `pixel3d_web_private.permission_receipts` before using customer information for the withdrawn purpose. Withdrawal records the time and requires manual follow-up for work and email processing. It does not modify payments or cancel orders. Receipts are removed with their associated account or order.
 
 ## Credits
 

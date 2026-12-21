@@ -13,11 +13,11 @@
   <link rel="stylesheet" href="assets/studio.css?v=hero-fit">
   <link rel="stylesheet" href="assets/experience.css">
   <link rel="stylesheet" href="assets/customer-auth.css">
-  <link rel="stylesheet" href="assets/customer-dashboard.css">
+  <link rel="stylesheet" href="assets/customer-dashboard.css?v=permissions1">
   <script src="assets/customer-auth-client.js?v=security1" defer></script>
   <script src="assets/referral-demo.js" defer></script>
   <script src="assets/order-document.js?v=rewards" defer></script>
-  <script src="assets/customer-dashboard.js?v=security1" defer></script>
+  <script src="assets/customer-dashboard.js?v=permissions1" defer></script>
   <link rel="stylesheet" href="assets/account-plus.css?v=rewards">
 </head>
 <body class="customer-auth customer-dashboard" data-auth-page="dashboard">
@@ -110,6 +110,26 @@
           </section>
         </aside>
       </div>
+
+      <section class="dashboard-panel dashboard-orders-panel" id="dashboard-permissions" aria-labelledby="dashboard-permissions-title" hidden>
+        <div class="dashboard-section-heading">
+          <div>
+            <h2 id="dashboard-permissions-title">Your permissions</h2>
+            <p>Review your website permissions. For changes to ongoing work, <a href="privacy.html#requests">contact the studio</a>.</p>
+          </div>
+        </div>
+        <p class="dashboard-status" id="dashboard-permissions-status" role="status" tabindex="-1"></p>
+        <div id="dashboard-permissions-list"></div>
+        <dialog class="dashboard-panel" id="dashboard-permission-dialog" aria-labelledby="permission-question" aria-describedby="dashboard-permission-summary permission-effect">
+          <h3 id="permission-question">Withdraw this permission?</h3>
+          <p id="dashboard-permission-summary"></p>
+          <p id="permission-effect">This records your withdrawal for this permission only. It does not automatically cancel an order, issue a refund or delete your account. Contact the studio about work in progress.</p>
+          <div class="dashboard-order-actions">
+            <button class="dashboard-button dashboard-button-secondary" id="dashboard-permission-cancel" type="button" autofocus>Cancel</button>
+            <button class="dashboard-button dashboard-button-primary" id="dashboard-permission-confirm" type="button">Confirm withdrawal</button>
+          </div>
+        </dialog>
+      </section>
     </div>
   </main>
 </body>

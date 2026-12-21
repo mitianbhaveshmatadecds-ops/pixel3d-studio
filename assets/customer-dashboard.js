@@ -2,6 +2,7 @@
   'use strict';
 
   const customer = window.pixel3dCustomer;
+  const preview = new URLSearchParams(location.search).get('preview') === '1';
   const byId = (id) => document.getElementById('dashboard-' + id);
   const loading = byId('loading');
   const authGate = byId('auth');
@@ -14,6 +15,13 @@
   const signOutButton = byId('signout');
   const rewardsPanel = byId('rewards');
   let rewardRequest = 0;
+  const permissions = byId('permissions');
+  const permissionList = byId('permissions-list');
+  const permissionStatus = byId('permissions-status');
+  const permissionDialog = byId('permission-dialog');
+  let permissionRequest = 0;
+  let selectedPermission;
+  let withdrawing = false;
   const date = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
   const currency = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
   const states = {
@@ -189,8 +197,110 @@
     }
   }
 
+  const purposes = { signup: 'Account signup', free_demo: 'Free demo request', pay_now: 'Pay now order' };
+  const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
+  const permissionTime = new Intl.DateTimeFormat('en-IN', {
+    dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata'
+  });
+
+  function receiptTime(value) {
+    if (typeof value !== 'string' || !Number.isFinite(Date.parse(value))) throw new Error('Invalid time');
+    return permissionTime.format(new Date(value)) + ' IST';
+  }
+
+  function closePermission() {
+    selectedPermission = undefined;
+    if (permissionDialog.open) permissionDialog.close();
+    byId('permission-summary').textContent = '';
+  }
+
+  function permissionRow(receipt, owner) {
+    const { receipt_id, purpose, enquiry_id, granted_at, withdrawn_at, notice_version } = receipt;
+    if (!uuid.test(receipt_id) || !Object.hasOwn(purposes, purpose) ||
+        (purpose === 'signup' ? enquiry_id !== null : !uuid.test(enquiry_id)) ||
+        typeof notice_version !== 'string' || !notice_version) throw new Error('Invalid receipt');
+    const label = purposes[purpose] + (enquiry_id ? ' · ' + enquiry_id.slice(0, 13).toUpperCase() : '');
+    const detail = 'Granted ' + receiptTime(granted_at) + ' · Notice ' + notice_version;
+    const row = node('article', '', 'dashboard-permission');
+    const info = node('div');
+    info.append(node('h3', label), node('p', detail, 'dashboard-order-label'));
+    row.append(info);
+    if (withdrawn_at !== null) {
+      row.append(node('p', 'Withdrawn ' + receiptTime(withdrawn_at), 'permission-withdrawn'));
+    } else {
+      const button = node('button', 'Withdraw permission', 'dashboard-button dashboard-button-secondary permission-withdraw');
+      button.type = 'button';
+      button.setAttribute('aria-label', 'Withdraw permission for ' + label);
+      button.addEventListener('click', () => {
+        if (customer.demo || disposed || user !== owner || withdrawing || !button.isConnected || permissionDialog.open) return;
+        selectedPermission = { owner, receipt, row };
+        byId('permission-summary').textContent = label + ' · ' + detail;
+        permissionDialog.showModal();
+      });
+      row.append(button);
+    }
+    return row;
+  }
+
+  byId('permission-cancel').addEventListener('click', closePermission);
+  permissionDialog.addEventListener('cancel', closePermission);
+  byId('permission-confirm').addEventListener('click', async () => {
+    if (customer.demo || disposed || withdrawing || !permissionDialog.open || !selectedPermission) return;
+    const { owner, receipt, row } = selectedPermission;
+    closePermission();
+    if (owner !== user || !row.isConnected) return;
+    withdrawing = true;
+    permissionStatus.textContent = 'Recording withdrawal…';
+    for (const button of permissionList.querySelectorAll('button')) button.disabled = true;
+    try {
+      const session = await client.auth.getSession();
+      if (disposed || user !== owner) return;
+      if (session.error || session.data.session?.user.id !== owner.id) {
+        clearAccount();
+        return;
+      }
+      const { data, error } = await client.rpc('withdraw_pixel3d_permission', { p_receipt_id: receipt.receipt_id });
+      if (disposed || user !== owner) return;
+      if (error || !data) throw new Error('Withdrawal unavailable');
+      row.replaceWith(permissionRow({ ...receipt, withdrawn_at: data }, owner));
+      permissionStatus.textContent = 'Withdrawal recorded. Contact the studio about any ongoing work.';
+    } catch {
+      if (!disposed && user === owner) permissionStatus.textContent = 'Couldn’t confirm withdrawal. Refresh to check the record.';
+    } finally {
+      withdrawing = false;
+      if (!disposed && user === owner) {
+        for (const button of permissionList.querySelectorAll('button')) button.disabled = false;
+        permissionStatus.focus();
+      }
+    }
+  });
+
+  async function refreshPermissions(owner) {
+    if (customer.demo || preview || withdrawing || disposed || !owner?.id) return;
+    const request = ++permissionRequest;
+    const current = () => !disposed && user === owner && request === permissionRequest;
+    closePermission();
+    permissionList.replaceChildren();
+    permissions.hidden = false;
+    permissionStatus.textContent = 'Loading permissions…';
+    try {
+      const { data, error } = await client.rpc('list_pixel3d_permissions');
+      if (!current()) return;
+      if (error || !Array.isArray(data)) throw new Error('Permissions unavailable');
+      permissionList.replaceChildren(...data.map(receipt => permissionRow(receipt, owner)));
+      permissionStatus.textContent = data.length ? '' : 'No website permissions recorded yet.';
+    } catch {
+      if (current()) permissionStatus.textContent = 'Permissions are unavailable. Use Refresh to try again.';
+    }
+  }
+
   function clearAccount() {
     user = undefined;
+    ++permissionRequest;
+    closePermission();
+    permissions.hidden = true;
+    permissionList.replaceChildren();
+    permissionStatus.textContent = '';
     hideRewards();
     byId('name').textContent = '';
     byId('email').textContent = '';
@@ -209,6 +319,7 @@
     refreshButton.disabled = true;
     errorPanel.hidden = true;
     void refreshRewards(user);
+    void refreshPermissions(user);
     try {
       let orders;
       if (customer.demo) {
@@ -267,7 +378,6 @@
     try {
       if (customer.demo) {
         const email = customer.demoSession();
-        const preview = new URLSearchParams(location.search).get('preview') === '1';
         if (email || preview) user = { email: email || 'customer@example.com', user_metadata: { full_name: 'Demo Customer' } };
         byId('demo').hidden = false;
       } else {

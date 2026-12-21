@@ -369,6 +369,32 @@
 .dashboard-error { color: var(--auth-error); }
 .dashboard-status:empty { margin: 0; }
 
+#dashboard-permissions { margin-top: 16px; }
+#dashboard-permissions a { color: var(--auth-accent); text-underline-offset: 3px; }
+.dashboard-permission {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 22px;
+  padding: 15px 0;
+  border-top: 1px solid var(--auth-border);
+  overflow-wrap: anywhere;
+}
+.dashboard-permission:last-child { padding-bottom: 0; }
+.dashboard-permission h3, #dashboard-permission-dialog h3 { margin: 0; font-size: 1rem; }
+.permission-withdraw { color: var(--dash-danger); }
+.permission-withdrawn { margin: 0; font-size: .85rem; font-weight: 700; color: var(--auth-muted); }
+#dashboard-permission-dialog {
+  width: min(430px, calc(100% - 36px));
+  padding: clamp(18px, 5vw, 26px);
+  color: var(--auth-ink);
+  overflow-wrap: anywhere;
+}
+#dashboard-permission-dialog::backdrop { background: #100a28ad; }
+#dashboard-permission-summary { color: var(--auth-accent); font-weight: 700; }
+#permission-effect { font-size: .9rem; color: var(--auth-muted); }
+
 @media (max-width: 700px) {
   .dashboard-content { grid-template-columns: minmax(0, 1fr); }
   .dashboard-sidebar { grid-template-columns: repeat(2, minmax(0, 1fr)); }

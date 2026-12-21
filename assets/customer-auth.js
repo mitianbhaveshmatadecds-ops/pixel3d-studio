@@ -20,6 +20,9 @@
   const isSignup = mode === 'signup';
   const consent = document.querySelector('#auth-consent');
   const consentRow = consent?.closest('.auth-consent');
+  const receiptRetry = document.querySelector('#auth-receipt-retry');
+  const noticeVersion = '2026-12-20.1';
+  let pendingReceipt;
 
   const customer = window.pixel3dCustomer;
   const { demo, demoSession } = customer;
@@ -54,7 +57,7 @@
     return { email: emailInput.value.trim().toLowerCase(), name: nameInput.value.trim() };
   }
 
-  // Permission is local to the current signup and its exact details, never persisted.
+  // The checkbox is local. Only a verified new signup submits a permission receipt.
   function permitted(email, name) {
     if (!isSignup) return true;
     if (!approvedSignup || !consent?.checked) return false;
@@ -169,7 +172,7 @@
             signupAttempt = { email, id: window.crypto.randomUUID() };
           }
           // Supabase stores this marker only when creating the account.
-          options.data = { website_signup_attempt_id: signupAttempt.id };
+          options.data = { website_signup_attempt_id: signupAttempt.id, website_signup_notice: noticeVersion };
           if (name) options.data.full_name = name;
         }
         const auth = await getAuth();
@@ -233,6 +236,38 @@
     emailInput.focus();
   });
 
+  // A lost response can be retried without requesting another email or using the OTP again.
+  async function saveSignupReceipt() {
+    const pending = pendingReceipt;
+    if (!pending) return;
+    receiptRetry.hidden = true;
+    codeForm.hidden = true;
+    stopTimer();
+    setStatus('Saving your permission…');
+    try {
+      const client = await customer.getClient();
+      const session = await client.auth.getSession();
+      if (pending !== pendingReceipt) return;
+      if (session.error || session.data?.session?.user?.id !== pending.userId) throw new Error('Session changed');
+      const { data, error } = await client.rpc('record_pixel3d_signup_permission', {
+        p_attempt_id: pending.attempt, p_consent: true, p_notice_version: noticeVersion
+      });
+      if (pending !== pendingReceipt) return;
+      if (error || !data) throw new Error('Permission unavailable');
+      pendingReceipt = signupAttempt = undefined;
+      openDashboard('#account-created');
+    } catch {
+      if (pending !== pendingReceipt) return;
+      setStatus('Email verified. We could not confirm that your permission was saved. Retry here or contact the studio.', 'error');
+      receiptRetry.hidden = false;
+    }
+  }
+  receiptRetry?.addEventListener('click', async () => {
+    if (busy || !pendingReceipt) return;
+    setBusy(true);
+    try { await saveSignupReceipt(); } finally { setBusy(false); }
+  });
+
   codeForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (busy || !selectedEmail || Date.now() < retryAfter || !requirePermission(selectedEmail, selectedName)) return;
@@ -270,7 +305,13 @@
         if (isSignup) {
           const createdThisTime = signupAttempt?.id &&
             data.user.user_metadata?.website_signup_attempt_id === signupAttempt.id;
-          if (!createdThisTime) arrival = '#existing-account';
+          if (createdThisTime) {
+            if (!requirePermission(email, selectedName)) return;
+            pendingReceipt = { userId: data.user.id, attempt: signupAttempt.id };
+            await saveSignupReceipt();
+            return;
+          }
+          arrival = '#existing-account';
         }
       }
       signupAttempt = undefined;
@@ -305,6 +346,7 @@
   }
 
   window.addEventListener('pagehide', () => {
+    pendingReceipt = undefined;
     stopTimer();
     clearPermission();
     codeInput.value = '';

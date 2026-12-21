@@ -178,10 +178,12 @@ async function saveEnquiry(intent) {
   if (sessionError || !checkout || accountId !== attempt.customerId || session.session?.user.id !== attempt.customerId) {
     throw new Error("checkout_session_changed");
   }
-  if (referral) args.p_referral_code = code;
-  const rpc = referral ? "create_pixel3d_customer_order_v2" : "create_pixel3d_customer_order";
+  // Store this order and its permission together. Never retry via a legacy API.
   if (!hasOrderPermission() || enquiryId !== attempt.id) throw new Error("permission_required");
-  const { data, error } = await client.rpc(rpc, args);
+  const { data, error } = await client.rpc("create_pixel3d_customer_order_v3", {
+    ...args, p_referral_code: referral ? code : null,
+    p_consent: true, p_notice_version: "2026-12-20.1"
+  });
   if (error || data !== attempt.id) throw error || new Error("checkout_id_mismatch");
 }
 
