@@ -102,6 +102,14 @@ h3{letter-spacing:-.032em;font-size:1.32rem}
 #checkout-dashboard-note{margin-bottom:18px}
 .steps{margin-bottom:22px}
 .social{border:1px solid var(--border);color:var(--text);font-size:.91rem;min-height:45px;padding:11px 17px}
+#learn .block-head{flex-wrap:wrap;gap:16px}
+.studio-channels{display:flex;gap:10px;flex-wrap:wrap;max-width:100%}
+.studio-channels .social{white-space:nowrap;gap:8px}
+@media(max-width:550px){
+ .studio-channels{gap:8px}
+ .studio-channels .social{padding:10px 12px;gap:6px;font-size:.86rem}
+ .studio-channels .g-external{display:none}
+}
 .reel{display:flex;gap:19px;padding:15px;align-items:center;background:var(--mist);color:var(--text);border-radius:20px}
 .reel img{width:38%;height:auto;border-radius:12px;transition:transform .26s}
 .reel:hover img{transform:translateY(-4px)}
