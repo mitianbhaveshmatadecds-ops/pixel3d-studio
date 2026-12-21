@@ -2,6 +2,11 @@
 begin;
 set local lock_timeout = '4s';
 
+-- This schema holds only the four checked routines. The data schema stays closed.
+create schema if not exists pixel3d_consent_private;
+revoke all on schema pixel3d_consent_private from public, anon, authenticated, service_role;
+grant usage on schema pixel3d_consent_private to authenticated;
+
 create table if not exists pixel3d_web_private.permission_notices (
   version text primary key,
   published_at timestamptz not null default clock_timestamp(),
@@ -30,13 +35,15 @@ create unique index if not exists one_website_signup_receipt
   on pixel3d_web_private.permission_receipts(account_id) where purpose = 'signup';
 create index if not exists permission_history_by_account
   on pixel3d_web_private.permission_receipts(account_id, granted_at desc);
+create index if not exists permission_notice_version_idx
+  on pixel3d_web_private.permission_receipts(notice_version);
 alter table pixel3d_web_private.permission_receipts enable row level security;
 revoke all on pixel3d_web_private.permission_receipts, pixel3d_web_private.permission_notices
   from public, anon, authenticated, service_role;
 
 -- Metadata only correlates the new signup. Authorization always comes from
 -- the authenticated session and the verified account on the server.
-create or replace function public.record_pixel3d_signup_permission(
+create or replace function pixel3d_consent_private.record_pixel3d_signup_permission(
   p_attempt_id uuid, p_consent boolean, p_notice_version text
 ) returns uuid language plpgsql security definer set search_path = ''
 as $fn$
@@ -65,7 +72,7 @@ $fn$;
 
 -- Reuse the authoritative price, referral and rate checks in v2. Use the
 -- same lock order so a retry cannot attach a receipt to an older order.
-create or replace function public.create_pixel3d_customer_order_v3(
+create or replace function pixel3d_consent_private.create_pixel3d_customer_order_v3(
   p_enquiry_id uuid, p_customer_name text, p_phone text, p_service text, p_message text,
   p_payment_percent integer, p_order_intent text, p_total_amount integer,
   p_referral_code text, p_consent boolean, p_notice_version text
@@ -106,7 +113,7 @@ begin
 end;
 $fn$;
 
-create or replace function public.list_pixel3d_permissions()
+create or replace function pixel3d_consent_private.list_pixel3d_permissions()
 returns table(receipt_id uuid,purpose text,enquiry_id uuid,notice_version text,
   granted_at timestamptz,withdrawn_at timestamptz)
 language sql stable security definer set search_path = ''
@@ -117,7 +124,7 @@ as $fn$
     order by r.granted_at desc,r.receipt_id;
 $fn$;
 
-create or replace function public.withdraw_pixel3d_permission(p_receipt_id uuid)
+create or replace function pixel3d_consent_private.withdraw_pixel3d_permission(p_receipt_id uuid)
 returns timestamptz language plpgsql security definer set search_path = ''
 as $fn$
 declare
@@ -138,6 +145,46 @@ begin
 end;
 $fn$;
 
+-- Keep exposed RPCs unprivileged. Each implementation checks the caller's
+-- verified identity independently and cannot accept a customer ID from the caller.
+create or replace function public.record_pixel3d_signup_permission(
+  p_attempt_id uuid, p_consent boolean, p_notice_version text
+) returns uuid language sql security invoker set search_path = ''
+as $rpc$
+  select pixel3d_consent_private.record_pixel3d_signup_permission($1,$2,$3);
+$rpc$;
+
+create or replace function public.create_pixel3d_customer_order_v3(
+  p_enquiry_id uuid, p_customer_name text, p_phone text, p_service text, p_message text,
+  p_payment_percent integer, p_order_intent text, p_total_amount integer,
+  p_referral_code text, p_consent boolean, p_notice_version text
+) returns uuid language sql security invoker set search_path = ''
+as $rpc$
+  select pixel3d_consent_private.create_pixel3d_customer_order_v3($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11);
+$rpc$;
+
+create or replace function public.list_pixel3d_permissions()
+returns table(receipt_id uuid,purpose text,enquiry_id uuid,notice_version text,
+  granted_at timestamptz,withdrawn_at timestamptz)
+language sql stable security invoker set search_path = ''
+as $rpc$
+  select * from pixel3d_consent_private.list_pixel3d_permissions();
+$rpc$;
+
+create or replace function public.withdraw_pixel3d_permission(p_receipt_id uuid)
+returns timestamptz language sql security invoker set search_path = ''
+as $rpc$
+  select pixel3d_consent_private.withdraw_pixel3d_permission($1);
+$rpc$;
+
+revoke all on function pixel3d_consent_private.record_pixel3d_signup_permission(uuid,boolean,text),
+  pixel3d_consent_private.create_pixel3d_customer_order_v3(uuid,text,text,text,text,integer,text,integer,text,boolean,text),
+  pixel3d_consent_private.list_pixel3d_permissions(), pixel3d_consent_private.withdraw_pixel3d_permission(uuid)
+  from public, anon, authenticated, service_role;
+grant execute on function pixel3d_consent_private.record_pixel3d_signup_permission(uuid,boolean,text),
+  pixel3d_consent_private.create_pixel3d_customer_order_v3(uuid,text,text,text,text,integer,text,integer,text,boolean,text),
+  pixel3d_consent_private.list_pixel3d_permissions(), pixel3d_consent_private.withdraw_pixel3d_permission(uuid)
+  to authenticated;
 revoke all on function public.record_pixel3d_signup_permission(uuid,boolean,text),
   public.create_pixel3d_customer_order_v3(uuid,text,text,text,text,integer,text,integer,text,boolean,text),
   public.list_pixel3d_permissions(), public.withdraw_pixel3d_permission(uuid)
