@@ -26,6 +26,18 @@ h1 span,h2 span,h3 span,.role a,.text-link{color:var(--accent)}
 .role{font-size:clamp(1rem,1.48vw,1.18rem);font-weight:800;letter-spacing:-.024em}
 .intro,.brief p,.examples p{color:var(--sub);font-size:1.06rem;max-width:46rem;margin-top:1rem}
 .intro{max-width:32rem}
+.channel-name{color:var(--accent);font-weight:750;text-decoration:underline;text-underline-offset:.2em}
+.series{display:grid;grid-template-columns:1fr 1.15fr;gap:7%;padding-block:clamp(2.8rem,6vw,5rem);border-bottom:1px solid var(--edge)}
+.series-label{display:flex;align-items:center;gap:.55rem;font-weight:750;color:var(--sub);font-size:.92rem;margin-bottom:1.12rem}
+.series p{margin:1rem 0 .6rem;max-width:39ch;color:var(--sub)}
+.episodes{margin:0;padding:0;list-style:none}
+.episodes li+li{border-top:1px solid var(--edge)}
+.episodes a{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(.65rem,1.6vw,1.2rem);padding:1.2rem 0;align-items:baseline;line-height:1.45}
+.episodes li:first-child a{padding-top:0}
+.episodes li:last-child a{padding-bottom:0}
+.episode-no,.episodes a>span:last-child{font-weight:800;color:var(--accent)}
+.episodes strong{font-size:1.06rem;letter-spacing:-.018em}
+.episodes small{display:block;margin-top:.35rem;font-size:.92rem;color:var(--sub)}
 .actions{gap:1.6rem;margin-top:1.65rem;flex-wrap:wrap}
 .cta,.text-link{min-height:48px;gap:.65rem;font-size:.95rem;font-weight:800}
 .cta{color:white;background:#6134d9;padding:.85rem 1.25rem;border-radius:.9rem}
@@ -42,7 +54,7 @@ h3{display:flex;justify-content:space-between;gap:.5rem;line-height:1.35;letter-
 .brief .text-link{margin-top:.45rem}
 footer{border-top:1px solid var(--edge);padding-block:2rem;flex-wrap:wrap}
 @media(max-width:790px){
-  .portrait,.brief{grid-template-columns:1fr;gap:1.5rem}
+  .portrait,.brief,.series{grid-template-columns:1fr;gap:1.5rem}
   .portrait{padding-block:2.7rem 2rem}
   .art{max-width:355px;width:85%;justify-self:center}
   .art img{transform:none}

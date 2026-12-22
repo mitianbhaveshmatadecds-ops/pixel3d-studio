@@ -104,6 +104,8 @@ h3{letter-spacing:-.032em;font-size:1.32rem}
 .social{border:1px solid var(--border);color:var(--text);font-size:.91rem;min-height:45px;padding:11px 17px}
 #learn .block-head{flex-wrap:wrap;gap:16px}
 .studio-channels{display:flex;gap:10px;flex-wrap:wrap;max-width:100%}
+.series-intro{max-width:68ch;line-height:1.6;margin:0 0 1.6rem;color:var(--muted)}
+.series-intro a{font-weight:750;text-decoration:underline;text-underline-offset:.18em}
 .studio-channels .social{white-space:nowrap;gap:8px}
 @media(max-width:550px){
  .studio-channels{gap:8px}
